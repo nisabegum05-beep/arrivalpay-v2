@@ -8,6 +8,7 @@ const VALID = {
   officialPage: "https://visa.example/decisions",
   numberPattern: "[0-9]{8}",
   reader: "plain-text",
+  officeInFile: null,
   listType: "period",
   movesMoney: false,
 };
@@ -25,6 +26,8 @@ it.each([
   ["officialPage", "http://visa.example"],
   ["numberPattern", "[0-9"],
   ["reader", 1],
+  ["officeInFile", ""],
+  ["officeInFile", undefined],
   ["listType", "weekly"],
   ["movesMoney", "no"],
 ])("rejects a wrong %s: %j", (field, value) => {

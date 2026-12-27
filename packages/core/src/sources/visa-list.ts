@@ -8,6 +8,7 @@ import {
 } from "../format/hashing.ts";
 import { bytesToHex } from "../format/hex.ts";
 import { merkleRoot } from "../merkle/merkle.ts";
+import { checkHeadings } from "./heading.ts";
 import { LIST_READERS, type ListReader } from "./readers/index.ts";
 import { isNumberOf, type VisaSource } from "./visa-source.ts";
 
@@ -30,7 +31,8 @@ export async function readVisaList(
 ): Promise<VisaList> {
   const read = Object.hasOwn(readers, source.reader) ? readers[source.reader] : undefined;
   if (!read) throw new Error(`There is no list reader with the name "${source.reader}".`);
-  const published = await read(file);
+  const { rows: published, headings = [] } = await read(file);
+  checkHeadings(source, period, headings);
   checkNumbers(published, source);
 
   const office = sourceId(source.id);

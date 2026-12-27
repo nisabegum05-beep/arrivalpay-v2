@@ -21,6 +21,11 @@ describe("the settings in config/sources", () => {
     expect(moving.sort()).toEqual(["test-cz", "test-ie"]);
   });
 
+  it("hold the name that a real office writes on its lists", () => {
+    const names = ids.map((id) => loadVisaSource(id)).filter(({ movesMoney }) => !movesMoney);
+    for (const { id, officeInFile } of names) expect(id).toBe(`ie-${officeInFile?.toLowerCase()}`);
+  });
+
   it("are listed when an office is unknown, and a path is not an office", () => {
     expect(() => loadVisaSource("ie-nowhere")).toThrow(/ie-ankara/);
     expect(() => loadVisaSource("../sources/test-ie")).toThrow(/test-ie/);
@@ -37,19 +42,20 @@ describe("a new country", () => {
       officialPage: null,
       numberPattern: "TL[0-9]{4}",
       reader: "testland-csv",
+      officeInFile: null,
       listType: "period",
       movesMoney: false,
     };
     const testlandCsv: ListReader = (file) =>
-      Promise.resolve(
-        new TextDecoder()
+      Promise.resolve({
+        rows: new TextDecoder()
           .decode(file)
           .split("\n")
           .map((line): ListRow => {
             const [answer, number] = line.split(";");
             return { number: number!, result: answer === "granted" ? "Approved" : "Refused" };
           }),
-      );
+      });
     try {
       writeFileSync(join(folder, "xx-example.json"), JSON.stringify(settings));
       const source = loadVisaSource("xx-example", folder);
@@ -68,7 +74,9 @@ describe("a new country", () => {
   });
 
   it("needs no change elsewhere: shared code names no country, office or reader", () => {
-    const names = ids.map((id) => loadVisaSource(id)).flatMap((s) => [s.id, s.country, s.reader]);
+    const names = ids
+      .map((id) => loadVisaSource(id))
+      .flatMap((s) => [s.id, s.country, s.reader, ...(s.officeInFile ? [s.officeInFile] : [])]);
     // Adjectives do not contain the name of the country, so they are listed here.
     const words = [...new Set([...names, "Irish", "Czech"])];
     const isShared = (path: string) =>

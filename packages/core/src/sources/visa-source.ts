@@ -9,6 +9,8 @@ export type VisaSource = {
   numberPattern: string;
   /** The name of the reader that understands the files of this office. */
   reader: string;
+  /** The name that the office writes on each page of its lists, or null if they have no heading. */
+  officeInFile: string | null;
   /** `period`: each file holds the decisions of some days. `cumulative`: all decisions so far. */
   listType: "period" | "cumulative";
   /** False for real offices: their lists are only checked and never settle a promise. */
@@ -25,6 +27,7 @@ const FIELD_RULES: Record<keyof VisaSource, (value: unknown) => boolean> = {
     value === null || (typeof value === "string" && value.startsWith("https://")),
   numberPattern: (value) => typeof value === "string" && value !== "" && isPattern(value),
   reader: isText,
+  officeInFile: (value) => value === null || isText(value),
   listType: (value) => value === "period" || value === "cumulative",
   movesMoney: (value) => typeof value === "boolean",
 };

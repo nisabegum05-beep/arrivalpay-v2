@@ -14,6 +14,7 @@ const SOURCE: VisaSource = {
   officialPage: null,
   numberPattern: "[0-9]{8}",
   reader: "plain-text",
+  officeInFile: null,
   listType: "period",
   movesMoney: true,
 };
@@ -32,11 +33,17 @@ describe("readVisaList", () => {
   it("gives the same root for the same rows in a PDF and in a text", async () => {
     const pdf = madeUpPdf([
       [
+        { x: 50, y: 800, text: "Decisions for period from 28/12/2026 to 28/12/2026" },
+        { x: 50, y: 780, text: "Mission: Testville" },
         { x: 50, y: 700, text: "00000042" },
         { x: 300, y: 700, text: "Refused" },
       ],
     ]);
-    const fromPdf = await readVisaList({ ...SOURCE, reader: "ireland-pdf" }, pdf, PERIOD);
+    const fromPdf = await readVisaList(
+      { ...SOURCE, reader: "ireland-pdf", officeInFile: "Testville" },
+      pdf,
+      PERIOD,
+    );
     const fromText = await read("00000042 Refused");
     expect(fromPdf.data.root).toBe(fromText.data.root);
     expect(fromPdf.id).not.toBe(fromText.id);

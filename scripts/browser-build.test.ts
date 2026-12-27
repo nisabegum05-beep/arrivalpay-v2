@@ -52,6 +52,8 @@ it("builds both packages for a browser and runs them without Node's globals", as
 
   const pdf = madeUpPdf([
     [
+      { x: 50, y: 800, text: "Decisions for period from 01/02/2027 to 07/02/2027" },
+      { x: 50, y: 780, text: "Mission: Testville" },
       { x: 50, y: 700, text: "00000042" },
       { x: 300, y: 700, text: "Refused" },
     ],
@@ -59,14 +61,14 @@ it("builds both packages for a browser and runs them without Node's globals", as
   writeFileSync(
     join(folder, "run.mjs"),
     `for (const name of ["process", "Buffer", "global"]) globalThis[name] = undefined;
-    const { createRefundFile, parseRefundFile, readVisaList, refundFileText, resultFor, RefundClient } =
+    const { createRefundFile, listPeriod, parseRefundFile, readVisaList, refundFileText, resultFor, RefundClient } =
       await import("./${page}");
     const account = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7";
     const contract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
-    const office = { id: "xx-test", numberPattern: "[0-9]{8}", reader: "ireland-pdf", movesMoney: true };
+    const office = { id: "xx-test", numberPattern: "[0-9]{8}", reader: "ireland-pdf", officeInFile: "Testville", movesMoney: true };
     const terms = { contract, school: account, family: account, amount: 1n, number: "00000042", termEnd: 1 };
     const file = parseRefundFile(refundFileText(createRefundFile(office, terms)));
-    const list = await readVisaList(office, new Uint8Array([${pdf.join()}]), { start: 1, end: 2 });
+    const list = await readVisaList(office, new Uint8Array([${pdf.join()}]), listPeriod("2027-02-01", "2027-02-07"));
     new RefundClient(contract, { address: account, sign: () => Promise.reject() });
     console.log("result:", resultFor(list, file.number));`,
   );

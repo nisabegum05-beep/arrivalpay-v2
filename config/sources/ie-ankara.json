@@ -5,6 +5,7 @@
   "officialPage": "https://www.ireland.ie/en/turkiye/ankara/services/visas/weekly-decision-report/",
   "numberPattern": "[0-9]{8}",
   "reader": "ireland-pdf",
+  "officeInFile": "Ankara",
   "listType": "period",
   "movesMoney": false
 }

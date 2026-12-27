@@ -18,6 +18,7 @@ export const OFFICE: VisaSource = {
   officialPage: null,
   numberPattern: "[0-9]{8}",
   reader: "plain-text",
+  officeInFile: null,
   listType: "period",
   movesMoney: true,
 };

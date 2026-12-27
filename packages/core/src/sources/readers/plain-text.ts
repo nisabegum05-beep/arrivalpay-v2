@@ -2,8 +2,8 @@ import type { ListRow } from "../../format/hashing.ts";
 import { rowsFromLines } from "./text-rows.ts";
 
 /** Reads a text file with one row per line. The made-up offices use it. */
-export function readPlainText(file: Uint8Array): Promise<ListRow[]> {
-  return Promise.resolve(rowsFromLines(decode(file).split(/\r?\n/)));
+export function readPlainText(file: Uint8Array): Promise<{ rows: ListRow[] }> {
+  return Promise.resolve({ rows: rowsFromLines(decode(file).split(/\r?\n/)) });
 }
 
 function decode(file: Uint8Array): string {

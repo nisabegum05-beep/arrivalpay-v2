@@ -15,7 +15,8 @@ function row(y: number, number: string, result: string, resultY = y): Cell[] {
     { x: 50, y, text: number },
   ];
 }
-const read = (...cells: Cell[]) => readIrelandPdf(madeUpPdf([[...HEADINGS, ...cells]]));
+const read = async (...cells: Cell[]) =>
+  (await readIrelandPdf(madeUpPdf([[...HEADINGS, ...cells]]))).rows;
 
 describe("readIrelandPdf", () => {
   it("reads the rows of every page from top to bottom and skips the headings", async () => {
@@ -23,7 +24,10 @@ describe("readIrelandPdf", () => {
       [...HEADINGS, ...row(660, "00000042", "Refused"), ...row(700, "00000017", "Approved")],
       [...HEADINGS, ...row(700, "00001234", "Approved")],
     ]);
-    expect(await readIrelandPdf(file)).toEqual([
+    const { rows, headings } = await readIrelandPdf(file);
+    const heading = { office: "Testville", firstDay: "2027-02-01", lastDay: "2027-02-07" };
+    expect(headings).toEqual([heading, heading]);
+    expect(rows).toEqual([
       { number: "00000017", result: "Approved" },
       { number: "00000042", result: "Refused" },
       { number: "00001234", result: "Approved" },

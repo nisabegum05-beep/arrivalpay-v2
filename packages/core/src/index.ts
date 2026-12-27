@@ -6,6 +6,7 @@ export * from "./merkle/merkle.ts";
 export * from "./payment-request/request.ts";
 export * from "./refund-file/compare.ts";
 export * from "./refund-file/refund-file.ts";
+export * from "./sources/heading.ts";
 export * from "./sources/period.ts";
 export * from "./sources/readers/index.ts";
 export * from "./sources/visa-list.ts";

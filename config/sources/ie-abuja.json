@@ -5,6 +5,7 @@
   "officialPage": "https://www.ireland.ie/en/nigeria/abuja/services/visas/weekly-decision-reports/",
   "numberPattern": "[0-9]{8}",
   "reader": "ireland-pdf",
+  "officeInFile": "Abuja",
   "listType": "period",
   "movesMoney": false
 }
