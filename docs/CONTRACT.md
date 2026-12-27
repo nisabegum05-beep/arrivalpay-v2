@@ -78,6 +78,9 @@ A list must start after the promise was signed, and it may end at most one day f
 announcement is used up by one withdrawal, whatever its amount. A new announcement replaces the old
 one and starts the wait again.
 
+No call returns the announcement. `readPendingWithdrawal` in `packages/stellar` reads it from the
+contract instance, so a family can see that money may leave the reserve.
+
 ## Errors
 
 The codes start above 100 because the token contract uses low codes, such as 13 for a missing

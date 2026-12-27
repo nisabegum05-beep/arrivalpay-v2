@@ -34,7 +34,7 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 | ---------------------- | -------------------------------------------------------- |
 | `contracts/arrivalpay` | The Soroban contract                                     |
 | `packages/core`        | Pure logic: no network, no Node API, runs in a browser   |
-| `packages/stellar`     | Everything that talks to the network                     |
+| `packages/stellar`     | Everything that talks to the network. Runs in a browser  |
 | `scripts`              | Thin commands. They call the packages, no business rules |
 | `config/sources`       | One settings file for each visa office                   |
 | `test-vectors`         | Expected hashes that the Rust and TypeScript tests share |
@@ -58,11 +58,19 @@ the contract. `docs/ORIGIN.md` lists the files that come from the earlier Arriva
   vector does not match, fix the code and never the vector.
 - Write the test first. Do not change an expected result to make a test pass.
 
+- Both packages run in a browser and never see a secret key: whoever signs is passed in as a
+  `Signer`. `scripts/browser-build.test.ts` builds them for a browser and runs the result.
+- Send contract calls through `SigningSession`. After any doubt it looks for the transaction on chain
+  and sends nothing new until the result is known.
+- Every error of the contract has a sentence in `packages/stellar/src/errors/contract-error.ts`.
+
 ## Privacy
 
 These never go into the repository, logs, error messages or test output:
 
 - secret keys and `.env` files
+- the content of a refund file: its number and salt prove who the application belongs to. The raw
+  text of a failed simulation repeats them, so it is never passed on
 - official visa decision files or text taken from them
 - real application numbers, or the leaf or proof of a real row: a short number is easy to
   recover from its hash
