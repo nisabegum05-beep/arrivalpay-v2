@@ -16,7 +16,7 @@ Everything runs on Stellar Testnet.
 | `npm run format`                                                                         | Rewrite files in the project format                                                         |
 | `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                           |
 | `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust |
-| `npm run check:ankara`                                                                   | Check a row of a real list on chain, without showing it (example: Ireland)                  |
+| `npm run check:onchain`                                                                  | Check a row of a real list on chain, without showing it (example: Ireland)                  |
 | `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`   |
 | `npm run list:check -- --source cz-losangeles`                                           | Check a cumulative list on web pages (example: Czechia). Takes 40 seconds                   |
 | `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                         |

@@ -51,7 +51,7 @@ The first five need only Node 24 or newer and Git. The README names the tools fo
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- | ----------- |
 | `npm run demo`                                       | Four refund examples, first days and a swap                                                            | `RESULT: every example ended as it should.` | 27 Dec 2026 |
 | `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                             | See [Official lists](#official-lists)       | 27 Dec 2026 |
-| `npm run check:ankara`                               | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland) | `row: yes / changed row: no`                | 27 Dec 2026 |
+| `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland) | `row: yes / changed row: no`                | 27 Dec 2026 |
 | `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 415 tests passed                            | 27 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                     | `No secret keys found.`                     | 27 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                              | 93 tests passed                             | 27 Dec 2026 |
@@ -229,7 +229,7 @@ Outside the demo:
 | Money to a student without a request (`sendToStudent`)                  | [Transaction](https://stellar.expert/explorer/testnet/tx/77677afba3968c6cb663241e9328818a2dd11cf5c6b394af8ff1b12b06d53193) | 27 Dec 2026, 18:26 |
 | A new trustline through the session of the account (`prepareTrustline`) | [Transaction](https://stellar.expert/explorer/testnet/tx/fd4116ea4f1d3526bd54f37940b3cf59529ad1b5a472b1a35bbf3a8b3d79fc72) | 27 Dec 2026, 19:27 |
 | Renewing a stored list with the command in [CONTRACT.md](CONTRACT.md)   | [Transaction](https://stellar.expert/explorer/testnet/tx/9636ee043025a5003052a8017ee89bc1502a5e425ae07143494dc7df18941733) | 27 Dec 2026, 17:02 |
-| A row of a real list, checked on chain and not sent                     | `npm run check:ankara`                                                                                                     | 27 Dec 2026        |
+| A row of a real list, checked on chain and not sent                     | `npm run check:onchain`                                                                                                    | 27 Dec 2026        |
 
 ## Tested only with a stand-in network
 

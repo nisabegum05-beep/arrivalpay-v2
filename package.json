@@ -20,7 +20,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
     "demo": "node scripts/demo.ts",
     "setup:testnet": "node scripts/setup-testnet.ts",
-    "check:ankara": "node scripts/check-ankara.ts",
+    "check:onchain": "node scripts/check-onchain.ts",
     "list:check": "node scripts/list-check.ts",
     "scan:secrets": "node scripts/scan-secrets.ts"
   },
