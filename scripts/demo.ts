@@ -2,6 +2,7 @@ import { SHORT_TIMES, STANDARD_TIMES } from "@arrivalpay/stellar";
 import { ireland, type Timing } from "./demo/ireland.ts";
 import { firstDays } from "./demo/first-days.ts";
 import { czechia, emptyReserve } from "./demo/other-examples.ts";
+import { swapExample } from "./demo/swap.ts";
 import { shortTimes } from "./demo/short-times.ts";
 import { FeeBook, type Print, Story } from "./demo/story.ts";
 import { createWorlds, type World } from "./demo/world.ts";
@@ -69,14 +70,19 @@ async function run(): Promise<void> {
   );
   // Starts only now, so that it cannot slow down the refund.
   let untilNewSchool = 0;
-  others.push(
-    later(
-      (print) => new Story("FIRST DAYS · Plain payments, no contract", fees, print, "firstDays"),
-      async (story) => {
-        untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: czech });
-      },
-    ),
+  const payments = later(
+    (print) => new Story("FIRST DAYS · Plain payments, no contract", fees, print, "firstDays"),
+    async (story) => {
+      untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: czech });
+    },
   );
+  const swap = later(
+    (print) => new Story("XLM INTO TESTUSD · At a made-up rate", fees, print, "firstDays"),
+    async (story) => {
+      if (!(await payments).error) await swapExample(story, visitors);
+    },
+  );
+  others.push(payments, swap);
   show("The other examples are running at the same time. They follow here ...");
   for (const other of others) {
     const { lines, error } = await other;

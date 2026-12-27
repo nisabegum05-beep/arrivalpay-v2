@@ -1,7 +1,10 @@
 import type { IssuedAsset } from "@arrivalpay/core";
 import {
   type InvocationResult,
+  loadOwnAccount,
   network,
+  newestLedger,
+  prepareClassic,
   type Signer,
   SigningSession,
   sorobanServer,
@@ -109,6 +112,25 @@ export function deployAssetContract(payer: Keypair, asset: IssuedAsset): Promise
     asset: new Asset(asset.code, asset.issuer),
   });
   return session.run("create asset contract", operation);
+}
+
+/** Offers the asset for XLM, so that there is something to swap with. `price` is XLM for one unit. */
+export async function offerAsset(
+  issuer: Keypair,
+  asset: IssuedAsset,
+  { amount, price }: { amount: string; price: string },
+): Promise<InvocationResult> {
+  const operation = Operation.manageSellOffer({
+    selling: new Asset(asset.code, asset.issuer),
+    buying: Asset.native(),
+    amount,
+    price,
+  });
+  return new SigningSession(keypairSigner(issuer)).send(async () => {
+    const ledger = await newestLedger();
+    const account = await loadOwnAccount(issuer.publicKey());
+    return prepareClassic("offer", account, operation, { fee: Number(FEE_PER_OPERATION), ledger });
+  });
 }
 
 /** Signs with a key that a script holds in memory. A web page passes its wallet instead. */

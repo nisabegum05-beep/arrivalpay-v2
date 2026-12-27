@@ -2,6 +2,7 @@ import { displayAmount, formatAmount, type IssuedAsset } from "@arrivalpay/core"
 import {
   type ContractTimes,
   deployContract,
+  type InvocationResult,
   network,
   readBalance,
   RefundClient,
@@ -13,6 +14,7 @@ import {
   deployAssetContract,
   fundAccount,
   keypairSigner,
+  offerAsset,
 } from "../lib/testnet-setup.ts";
 import { type Balances, confirmed, type FeeBook } from "./story.ts";
 
@@ -46,6 +48,8 @@ export type Visitors = {
   address: (who: Visitor) => string;
   student: SigningSession;
   balance: (address: string) => Promise<string>;
+  /** Lets this demo itself sell TESTUSD for XLM, because no market knows its made-up asset. */
+  offer: (terms: { amount: string; price: string }) => Promise<InvocationResult>;
 };
 export type Demo<Name extends string> = { worlds: Record<Name, World>; visitors: Visitors };
 
@@ -100,6 +104,7 @@ export async function createWorlds<Name extends string>(
       address: (who) => visitors[who].publicKey(),
       student: new SigningSession(keypairSigner(visitors.student)),
       balance: (address) => shownBalance(asset, address),
+      offer: (terms) => offerAsset(issuer, asset, terms),
     },
   };
 }

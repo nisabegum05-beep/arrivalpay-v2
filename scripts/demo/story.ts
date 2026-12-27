@@ -4,6 +4,8 @@ import {
   type InvocationResult,
   SorobanError,
   type SorobanErrorCode,
+  StellarError,
+  type StellarErrorCode,
   transactionUrl,
 } from "@arrivalpay/stellar";
 
@@ -15,7 +17,7 @@ type FeeKind = "setup" | "daily" | "firstDays";
 const FEE_TITLES: Record<FeeKind, string> = {
   setup: "Setup, once for each contract",
   daily: "Daily use, all examples together",
-  firstDays: "First days, plain payments without the contract",
+  firstDays: "First days and the swap, without the contract",
 };
 /** Everyone in daily use, in this order. Who paid nothing is shown too: that is a result as well. */
 const DAILY_PARTIES = [
@@ -27,7 +29,7 @@ const DAILY_PARTIES = [
   "caller of settle",
   "caller of expire",
 ];
-const FIRST_DAYS_PARTIES = ["family", "student"];
+const FIRST_DAYS_PARTIES = ["family", "student", "seller of TESTUSD"];
 const nothingYet = (parties: string[]) => new Map(parties.map((who) => [who, 0n]));
 
 /** What each party paid to the network, with the setup apart from daily use. */
@@ -82,14 +84,19 @@ export class Story {
   }
 
   /**
-   * Shows that the contract blocks a call. Nothing is sent, so there is no link. The word "refused"
+   * Shows that the contract or the client blocks a call. Nothing is sent, so there is no link. The word "refused"
    * is kept for visas.
    */
-  async blocked(text: string, expected: SorobanErrorCode, call: Promise<unknown>): Promise<void> {
+  async blocked(
+    text: string,
+    expected: SorobanErrorCode | StellarErrorCode,
+    call: Promise<unknown>,
+  ): Promise<void> {
     try {
       await call;
     } catch (error) {
-      if (!(error instanceof SorobanError) || error.code !== expected) throw error;
+      const isKnown = error instanceof SorobanError || error instanceof StellarError;
+      if (!isKnown || error.code !== expected) throw error;
       this.print(`  Blocked, as it should be: ${text}\n    ${error.message}`);
       return;
     }

@@ -1,5 +1,5 @@
 import type { Horizon } from "@stellar/stellar-sdk";
-import { StellarError } from "../errors/stellar-error.ts";
+import { safeError, StellarError } from "../errors/stellar-error.ts";
 import { horizon } from "./horizon.ts";
 import { sorobanServer } from "./rpc.ts";
 import { sleep } from "./sleep.ts";
@@ -12,6 +12,12 @@ const LOOK_AGAIN_MS = 1_000;
  * come from another server, so a transaction that was just confirmed can still be missing there.
  */
 export async function newestLedger(): Promise<Horizon.ServerApi.LedgerRecord> {
+  return waitForHorizon().catch((error: unknown) => {
+    throw safeError(error);
+  });
+}
+
+async function waitForHorizon(): Promise<Horizon.ServerApi.LedgerRecord> {
   const { sequence } = await sorobanServer.getLatestLedger();
   for (let look = 1; look <= MAX_LOOKS; look++) {
     const { records } = await horizon.ledgers().order("desc").limit(1).call();

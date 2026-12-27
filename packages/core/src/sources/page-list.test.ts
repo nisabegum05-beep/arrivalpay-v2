@@ -80,6 +80,11 @@ describe("pages that changed", () => {
   it.each<[string, () => Uint8Array[], RegExp]>([
     ["another title", change("Visa Denied", "Visa approved"), /Page 2.*title "Visa Denied"/],
     ["no body", change("article_body", "content"), /Page 2.*structure/],
+    [
+      "a second body, of which only one would be read",
+      change("</article>", '</article><div class="article_body"></div>'),
+      /Page 2.*structure/,
+    ],
     ["no end", change("</article>", ""), /Page 2.*structure/],
     ["no rows", () => pages(APPROVED, []), /Page 2.*no application numbers/],
     ["an unknown line", () => pages(APPROVED, [...DENIED, "Pending"]), /Page 2: Line 3/],

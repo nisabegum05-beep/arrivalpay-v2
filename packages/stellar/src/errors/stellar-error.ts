@@ -11,6 +11,9 @@ export type StellarErrorCode =
   | "LOW_BALANCE"
   | "RECIPIENT"
   | "NOT_CHECKED"
+  | "NO_TRUSTLINE"
+  | "NO_OFFER"
+  | "RATE_CHANGED"
   | "NETWORK";
 
 export class StellarError extends Error {

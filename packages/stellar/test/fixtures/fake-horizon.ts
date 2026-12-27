@@ -54,6 +54,8 @@ export function fakeHorizon(state: {
   behind?: () => number;
   /** The clock of the network in unix seconds, if it differs from this computer. */
   clock?: number;
+  /** What the offers of the network would give now, one answer for each time it is asked. */
+  offers?: string[][];
 }) {
   const page = (records: Payment[], size: number, number: number): Promise<unknown> => {
     if (number === state.brokenPage) return Promise.reject(new Error("offline"));
@@ -90,6 +92,12 @@ export function fakeHorizon(state: {
     return builder as never;
   });
   vi.spyOn(sorobanServer, "getLatestLedger").mockResolvedValue({ sequence: SEQUENCE } as never);
+  const offers = [...(state.offers ?? [[]])];
+  vi.spyOn(horizon, "strictSendPaths").mockImplementation(() => {
+    const amounts = (offers.length > 1 ? offers.shift() : offers[0]) ?? [];
+    const records = amounts.map((destination_amount) => ({ destination_amount, path: [] }));
+    return { call: () => Promise.resolve({ records }) } as never;
+  });
   vi.spyOn(horizon, "fetchBaseFee").mockResolvedValue(100);
   vi.spyOn(horizon, "loadAccount").mockImplementation((address) => {
     const account = state.accounts?.[address];

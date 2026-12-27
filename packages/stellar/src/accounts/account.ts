@@ -94,3 +94,22 @@ export async function loadAccount(
     throw safeError(error);
   }
 }
+
+/** Loads an account that must exist. `missing` says what to do if it does not. */
+export async function loadExisting(
+  address: string,
+  missing: () => Error,
+): Promise<Horizon.AccountResponse> {
+  try {
+    return await horizon.loadAccount(address);
+  } catch (error) {
+    throw httpStatus(error) === 404 ? missing() : safeError(error);
+  }
+}
+
+export function loadOwnAccount(address: string): Promise<Horizon.AccountResponse> {
+  return loadExisting(
+    address,
+    () => new StellarError("ACCOUNT_MISSING", "Your account does not exist yet."),
+  );
+}
