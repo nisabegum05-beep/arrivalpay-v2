@@ -8,6 +8,7 @@ mod errors;
 mod events;
 mod hashing;
 mod lists;
+mod payouts;
 mod promises;
 mod reserve;
 mod storage;
@@ -19,8 +20,9 @@ extern crate std;
 mod test;
 
 use errors::Error;
+use payouts::Evidence;
 use promises::Terms;
-use types::{Config, RefundPromise, School, Setup, VisaList, VisaResult};
+use types::{Config, PromiseStatus, RefundPromise, School, Setup, VisaList, VisaResult};
 
 /// One contract belongs to one agent. Nobody can upgrade it or change its addresses.
 #[contract]
@@ -99,6 +101,47 @@ impl ArrivalPay {
             confirmations: 0,
         };
         lists::confirm(&env, &checker, list)
+    }
+
+    /// Called by anyone who holds the refund file, without a signature. Proves the decision on an
+    /// application with its row in a confirmed list. An approval closes the promise. A refusal pays
+    /// the full amount to the recorded family from the reserve, and the school then owes it to the
+    /// agent. If the reserve is too low, the refusal is recorded and the call can be repeated once
+    /// there is money; the first call that finds enough is paid. The number becomes public.
+    /// Fails with `NotFound`, `AlreadySettled`, `Expired`, `ListNotConfirmed`, `WrongSource`,
+    /// `OldList`, `InvalidProof` or, for a refusal that is already recorded, `NotEnoughMoney`.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "each one is part of the public call"
+    )]
+    pub fn settle(
+        env: Env,
+        school: Address,
+        code: BytesN<32>,
+        num: Bytes,
+        salt: BytesN<32>,
+        result: VisaResult,
+        list_id: BytesN<32>,
+        proof: Vec<BytesN<32>>,
+    ) -> Result<PromiseStatus, Error> {
+        let evidence = Evidence {
+            num,
+            salt,
+            result,
+            list_id,
+            proof,
+        };
+        payouts::settle(&env, &school, &code, evidence)
+    }
+
+    /// Called by any payer, usually the school, whose signature covers this one transfer. The
+    /// recipient and the amount come from the promise: the family, or the reserve if the agent's
+    /// money has already paid the family, with a fee once the grace time is over. Closes the
+    /// promise and returns the amount paid.
+    /// Fails with `NotFound`, `AlreadyClosed` or, if the sum is too large to exist,
+    /// `NotEnoughMoney`.
+    pub fn pay(env: Env, payer: Address, school: Address, code: BytesN<32>) -> Result<i128, Error> {
+        payouts::pay(&env, &payer, &school, &code)
     }
 
     /// Tells anyone whether a confirmed list holds this row. Changes nothing.

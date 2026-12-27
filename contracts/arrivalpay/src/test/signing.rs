@@ -1,8 +1,10 @@
 //! One exact signature at a time. No test may use `mock_all_auths`: it signs whatever the
 //! contract asks for, so it hides a wrong permission.
 
+use core::fmt::Debug;
+
 use soroban_sdk::testutils::{MockAuth, MockAuthInvoke};
-use soroban_sdk::{Address, ConversionError, InvokeError, Val, Vec};
+use soroban_sdk::{Address, InvokeError, Val, Vec};
 
 use super::setup::Deployment;
 use crate::errors::Error;
@@ -13,30 +15,31 @@ pub type Outcome<T> = Result<T, Option<Error>>;
 /// Who signed, and the arguments that the signature covers.
 pub type Signature<'a> = Option<(&'a Address, Vec<Val>)>;
 
-type Raw<T> = Result<Result<T, ConversionError>, Result<Error, InvokeError>>;
+type Raw<T, C> = Result<Result<T, C>, Result<Error, InvokeError>>;
 
-pub fn call_signed<T>(
+pub fn call_signed<T, C: Debug>(
     d: &Deployment,
     function: &str,
     signature: Signature,
-    call: impl FnOnce(&ArrivalPayClient) -> Raw<T>,
+    call: impl FnOnce(&ArrivalPayClient) -> Raw<T, C>,
 ) -> Outcome<T> {
-    let result = match signature {
-        None => call(&d.contract.mock_auths(&[])),
-        Some((address, args)) => {
-            let invoke = MockAuthInvoke {
-                contract: &d.contract.address,
-                fn_name: function,
-                args,
-                sub_invokes: &[],
-            };
-            let auth = MockAuth {
-                address,
-                invoke: &invoke,
-            };
-            call(&d.contract.mock_auths(&[auth]))
-        }
+    let Some((address, args)) = signature else {
+        return outcome(call(&d.contract.mock_auths(&[])));
     };
+    let invoke = MockAuthInvoke {
+        contract: &d.contract.address,
+        fn_name: function,
+        args,
+        sub_invokes: &[],
+    };
+    let auth = MockAuth {
+        address,
+        invoke: &invoke,
+    };
+    outcome(call(&d.contract.mock_auths(&[auth])))
+}
+
+pub fn outcome<T, C: Debug>(result: Raw<T, C>) -> Outcome<T> {
     match result {
         Ok(value) => Ok(value.unwrap()),
         Err(error) => Err(error.ok()),

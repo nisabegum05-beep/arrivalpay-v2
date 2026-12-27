@@ -57,7 +57,7 @@ pub fn check_row(
 }
 
 /// A list that nobody confirmed is not stored, so it is reported the same way.
-fn read_confirmed(env: &Env, list_id: &BytesN<32>) -> Result<VisaList, Error> {
+pub fn read_confirmed(env: &Env, list_id: &BytesN<32>) -> Result<VisaList, Error> {
     storage::read_list(env, list_id)
         .filter(|list| list.confirmations.count_ones() >= CONFIRMATIONS_NEEDED)
         .ok_or(Error::ListNotConfirmed)

@@ -1,7 +1,7 @@
 use soroban_sdk::{Address, BytesN, Env};
 
 use crate::errors::Error;
-use crate::events::{LimitSet, PromiseSigned};
+use crate::events::{LimitSet, PromiseClosed, PromiseSigned};
 use crate::types::{PromiseStatus, RefundPromise, School, Setup};
 use crate::{auth, storage};
 
@@ -60,6 +60,23 @@ pub fn sign(env: &Env, school: &Address, code: &BytesN<32>, terms: Terms) -> Res
     }
     .publish(env);
     Ok(())
+}
+
+/// Keeps the record, so that the code can never be used again, and frees the school's room.
+pub fn close(env: &Env, school: &Address, code: &BytesN<32>, promise: RefundPromise) {
+    let School { limit, open_total } = storage::read_school(env, school);
+    let open_total = open_total - promise.amount;
+    storage::write_school(env, school, &School { limit, open_total });
+    let promise = RefundPromise {
+        status: PromiseStatus::Closed,
+        ..promise
+    };
+    storage::write_promise(env, school, code, &promise);
+    PromiseClosed {
+        school: school.clone(),
+        code: code.clone(),
+    }
+    .publish(env);
 }
 
 fn check_terms(env: &Env, setup: &Setup, school: &Address, terms: &Terms) -> Result<(), Error> {

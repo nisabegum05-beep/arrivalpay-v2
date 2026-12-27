@@ -32,3 +32,48 @@ pub struct PromiseSigned {
     pub amount: i128,
     pub term_end: u64,
 }
+
+#[contractevent]
+pub struct RefusalRecorded {
+    #[topic]
+    pub school: Address,
+    #[topic]
+    pub code: BytesN<32>,
+    #[topic]
+    pub family: Address,
+    pub list_id: BytesN<32>,
+    pub amount: i128,
+}
+
+#[contractevent]
+pub struct FamilyPaid {
+    #[topic]
+    pub school: Address,
+    #[topic]
+    pub code: BytesN<32>,
+    #[topic]
+    pub family: Address,
+    /// This contract when the agent's reserve paid, otherwise whoever called `pay`.
+    pub payer: Address,
+    pub amount: i128,
+}
+
+#[contractevent]
+pub struct AgentRepaid {
+    #[topic]
+    pub school: Address,
+    #[topic]
+    pub code: BytesN<32>,
+    pub payer: Address,
+    pub amount: i128,
+    /// Paid on top of `amount` because the grace time was over.
+    pub fee: i128,
+}
+
+#[contractevent]
+pub struct PromiseClosed {
+    #[topic]
+    pub school: Address,
+    #[topic]
+    pub code: BytesN<32>,
+}

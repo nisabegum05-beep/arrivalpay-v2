@@ -17,6 +17,8 @@ pub enum DataKey {
     Agent,
     Checkers,
     Config,
+    /// The sum of all promises in `OwedToFamily`.
+    OwedToFamilyTotal,
     List(BytesN<32>),
     School(Address),
     /// The school is part of the key, so nobody else can occupy its code.
@@ -40,6 +42,17 @@ pub fn read_setup(env: &Env) -> Setup {
         checkers: read_fixed(env, &DataKey::Checkers),
         config: read_fixed(env, &DataKey::Config),
     }
+}
+
+pub fn read_owed_to_families(env: &Env) -> i128 {
+    let instance = env.storage().instance();
+    instance.get(&DataKey::OwedToFamilyTotal).unwrap_or(0)
+}
+
+pub fn write_owed_to_families(env: &Env, total: i128) {
+    let instance = env.storage().instance();
+    instance.set(&DataKey::OwedToFamilyTotal, &total);
+    extend_instance(env);
 }
 
 pub fn read_list(env: &Env, list_id: &BytesN<32>) -> Option<VisaList> {

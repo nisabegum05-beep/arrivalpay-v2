@@ -1,12 +1,17 @@
 mod config;
 mod confirmations;
+mod evidence;
 mod hashing;
 mod life;
 mod limits;
 mod lists;
+mod money;
 mod offers;
+mod payments;
 mod promises;
 mod reserve;
+mod settlement;
+mod settling;
 mod setup;
 mod signing;
 mod vectors;
