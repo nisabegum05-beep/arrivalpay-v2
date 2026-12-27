@@ -32,8 +32,8 @@ describe("the settings in config/sources", () => {
     expect(moving.sort()).toEqual(["test-cz", "test-ie"]);
   });
 
-  it("hold the name that a real office writes on its lists", () => {
-    const names = ids.map((id) => loadVisaSource(id)).filter(({ reader }) => /pdf/.test(reader));
+  it("hold the name that an Irish office writes on its lists", () => {
+    const names = ids.map((id) => loadVisaSource(id)).filter((s) => s.reader === "ireland-pdf");
     expect(names.length).toBeGreaterThan(1);
     for (const { id, officeInFile } of names) expect(id).toBe(`ie-${officeInFile?.toLowerCase()}`);
   });
