@@ -16,6 +16,7 @@ pub struct Deployment<'a> {
     pub env: Env,
     pub contract: ArrivalPayClient<'a>,
     pub token: Address,
+    pub issuer: Address,
     pub agent: Address,
     pub checkers: [Address; 3],
 }
@@ -36,7 +37,10 @@ pub fn standard_config() -> Config {
 /// No signature is prepared here. Each test gives exactly the ones it is about.
 pub fn deploy<'a>() -> Deployment<'a> {
     let env = Env::default();
-    let [token, agent, a, b, c] = core::array::from_fn(|_| Address::generate(&env));
+    let [issuer, agent, a, b, c] = core::array::from_fn(|_| Address::generate(&env));
+    let token = env
+        .register_stellar_asset_contract_v2(issuer.clone())
+        .address();
     let checkers = [a, b, c];
     let list = Vec::from_array(&env, checkers.clone());
     let id = env.register(ArrivalPay, (&token, &agent, &list, standard_config()));
@@ -44,6 +48,7 @@ pub fn deploy<'a>() -> Deployment<'a> {
         contract: ArrivalPayClient::new(&env, &id),
         env,
         token,
+        issuer,
         agent,
         checkers,
     }

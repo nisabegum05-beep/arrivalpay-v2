@@ -8,6 +8,8 @@ mod errors;
 mod events;
 mod hashing;
 mod lists;
+mod promises;
+mod reserve;
 mod storage;
 mod types;
 
@@ -17,7 +19,8 @@ extern crate std;
 mod test;
 
 use errors::Error;
-use types::{Config, Setup, VisaList, VisaResult};
+use promises::Terms;
+use types::{Config, RefundPromise, School, Setup, VisaList, VisaResult};
 
 /// One contract belongs to one agent. Nobody can upgrade it or change its addresses.
 #[contract]
@@ -43,6 +46,35 @@ impl ArrivalPay {
         if let Err(error) = config::init(&env, &setup) {
             panic_with_error!(&env, error);
         }
+    }
+
+    /// Called by the agent. Sets how much the open promises of the school may add up to, and only
+    /// affects new promises: it may be lower than what is already open.
+    /// Fails with `InvalidTerms` for a negative limit.
+    pub fn set_limit(env: Env, school: Address, limit: i128) -> Result<(), Error> {
+        promises::set_limit(&env, &school, limit)
+    }
+
+    /// Called by the school, whose signature is its promise to refund `amount` to `family` if this
+    /// visa office refuses the application behind `code`. Stores the promise and adds it to the
+    /// school's open total. No money moves.
+    /// Fails with `InvalidTerms`, `AlreadyExists` or `LimitExceeded`.
+    pub fn promise(
+        env: Env,
+        school: Address,
+        source: BytesN<32>,
+        code: BytesN<32>,
+        family: Address,
+        amount: i128,
+        term_end: u64,
+    ) -> Result<(), Error> {
+        let terms = Terms {
+            source,
+            family,
+            amount,
+            term_end,
+        };
+        promises::sign(&env, &school, &code, terms)
     }
 
     /// Called by a checker, with its signature, to say that the published list has this
@@ -91,5 +123,24 @@ impl ArrivalPay {
     /// Read by anyone. Returns the addresses, times and rates fixed at deployment.
     pub fn get_config(env: Env) -> Setup {
         storage::read_setup(&env)
+    }
+
+    /// Read by anyone. Closed promises stay readable. Fails with `NotFound`.
+    pub fn get_promise(
+        env: Env,
+        school: Address,
+        code: BytesN<32>,
+    ) -> Result<RefundPromise, Error> {
+        storage::read_promise(&env, &school, &code).ok_or(Error::NotFound)
+    }
+
+    /// Read by anyone. A school without a limit has zero for both values.
+    pub fn get_school(env: Env, school: Address) -> School {
+        storage::read_school(&env, &school)
+    }
+
+    /// Read by anyone. Returns the money that is ready in the contract.
+    pub fn get_reserve(env: Env) -> i128 {
+        reserve::balance(&env)
     }
 }

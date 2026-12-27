@@ -50,3 +50,36 @@ pub enum VisaResult {
     Approved = 1,
     Refused = 2,
 }
+
+#[contracttype]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PromiseStatus {
+    Signed,
+    /// The refusal is proven, but the reserve could not pay the family yet.
+    OwedToFamily,
+    /// The family has its money and the school owes it to the agent.
+    OwedToAgent,
+    Closed,
+}
+
+/// Stored under the school and the code. It never holds the application number.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RefundPromise {
+    pub source: BytesN<32>,
+    pub family: Address,
+    pub amount: i128,
+    pub signed_at: u64,
+    pub term_end: u64,
+    /// When the agent's money went to the family, or 0 before that.
+    pub agent_paid_at: u64,
+    pub status: PromiseStatus,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct School {
+    /// The most that the open promises of the school may add up to.
+    pub limit: i128,
+    pub open_total: i128,
+}

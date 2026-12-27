@@ -1,12 +1,11 @@
-//! Confirming a made-up list with one exact signature at a time. No test may use
-//! `mock_all_auths`: it signs whatever the contract asks for, so it hides a wrong permission.
+//! Confirming a made-up list.
 
-use soroban_sdk::testutils::{Ledger as _, MockAuth, MockAuthInvoke};
+use soroban_sdk::testutils::Ledger as _;
 use soroban_sdk::{Address, BytesN, IntoVal};
 
 use super::setup::Deployment;
+use super::signing::{call_signed, Outcome};
 use super::vectors::{bytes32, lists, vectors, List};
-use crate::errors::Error;
 use crate::hashing;
 
 const DAY: u64 = 86_400;
@@ -48,48 +47,30 @@ impl Published {
     }
 }
 
-/// Calls as `checker` with the signature of `signer` over the arguments in `signed`.
-/// `Err(None)` means the network refused the call, as it does without the right signature.
+/// Calls as `checker` with the signature of `signer` over the list in `signed`.
 pub fn confirm_signed(
     d: &Deployment,
     checker: &Address,
     list: &Published,
     signer: Option<(&Address, &Published)>,
-) -> Result<BytesN<32>, Option<Error>> {
-    let args =
-        |l: &Published| (checker, &l.source, &l.file, &l.root, l.start, l.end).into_val(&d.env);
-    let invoke = signer.map(|(address, signed)| {
-        let invoke = MockAuthInvoke {
-            contract: &d.contract.address,
-            fn_name: "confirm_list",
-            args: args(signed),
-            sub_invokes: &[],
-        };
-        (address, invoke)
+) -> Outcome<BytesN<32>> {
+    let signature = signer.map(|(address, l)| {
+        let signed = (checker, &l.source, &l.file, &l.root, l.start, l.end);
+        (address, signed.into_val(&d.env))
     });
-    let auths: std::vec::Vec<MockAuth> = invoke
-        .iter()
-        .map(|(address, invoke)| MockAuth { address, invoke })
-        .collect();
-    let call = d.contract.mock_auths(&auths).try_confirm_list(
-        checker,
-        &list.source,
-        &list.file,
-        &list.root,
-        &list.start,
-        &list.end,
-    );
-    match call {
-        Ok(id) => Ok(id.unwrap()),
-        Err(error) => Err(error.ok()),
-    }
+    call_signed(d, "confirm_list", signature, |contract| {
+        contract.try_confirm_list(
+            checker,
+            &list.source,
+            &list.file,
+            &list.root,
+            &list.start,
+            &list.end,
+        )
+    })
 }
 
-pub fn confirm(
-    d: &Deployment,
-    checker: &Address,
-    list: &Published,
-) -> Result<BytesN<32>, Option<Error>> {
+pub fn confirm(d: &Deployment, checker: &Address, list: &Published) -> Outcome<BytesN<32>> {
     confirm_signed(d, checker, list, Some((checker, list)))
 }
 

@@ -5,10 +5,10 @@
 //! The rent for the contract code is far higher than for a record. Only the deployer pays it, when
 //! the contract is created, so that it never lands on a family that makes the next call.
 
-use soroban_sdk::{contracttype, panic_with_error, BytesN, Env, IntoVal, TryFromVal, Val};
+use soroban_sdk::{contracttype, panic_with_error, Address, BytesN, Env, IntoVal, TryFromVal, Val};
 
 use crate::errors::Error;
-use crate::types::{Setup, VisaList};
+use crate::types::{RefundPromise, School, Setup, VisaList};
 
 #[contracttype]
 #[derive(Clone)]
@@ -18,6 +18,9 @@ pub enum DataKey {
     Checkers,
     Config,
     List(BytesN<32>),
+    School(Address),
+    /// The school is part of the key, so nobody else can occupy its code.
+    Promise(Address, BytesN<32>),
 }
 
 pub fn write_setup(env: &Env, setup: &Setup) {
@@ -47,6 +50,35 @@ pub fn read_list(env: &Env, list_id: &BytesN<32>) -> Option<VisaList> {
 
 pub fn write_list(env: &Env, list_id: &BytesN<32>, list: &VisaList) {
     write_record(env, &DataKey::List(list_id.clone()), list);
+}
+
+/// A school that the agent never gave a limit has a limit of zero.
+pub fn read_school(env: &Env, school: &Address) -> School {
+    let stored = env.storage().persistent();
+    stored
+        .get(&DataKey::School(school.clone()))
+        .unwrap_or(School {
+            limit: 0,
+            open_total: 0,
+        })
+}
+
+pub fn write_school(env: &Env, address: &Address, school: &School) {
+    write_record(env, &DataKey::School(address.clone()), school);
+}
+
+pub fn read_promise(env: &Env, school: &Address, code: &BytesN<32>) -> Option<RefundPromise> {
+    env.storage()
+        .persistent()
+        .get(&DataKey::Promise(school.clone(), code.clone()))
+}
+
+pub fn write_promise(env: &Env, school: &Address, code: &BytesN<32>, promise: &RefundPromise) {
+    write_record(
+        env,
+        &DataKey::Promise(school.clone(), code.clone()),
+        promise,
+    );
 }
 
 /// The constructor writes these values, so they can only be missing if it never ran.
