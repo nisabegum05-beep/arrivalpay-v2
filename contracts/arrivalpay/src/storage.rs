@@ -1,6 +1,9 @@
-//! The only place that touches storage. Every write extends the contract and the written record
-//! to the longest life the network allows. No rule may depend on that life: an archived record
-//! can be restored, so an expired entry never means that something did not happen.
+//! The only place that touches storage. Every write extends the contract instance and the written
+//! record to the longest life the network allows. No rule may depend on that life: an archived
+//! record can be restored, so an expired entry never means that something did not happen.
+//!
+//! The rent for the contract code is far higher than for a record. Only the deployer pays it, when
+//! the contract is created, so that it never lands on a family that makes the next call.
 
 use soroban_sdk::{contracttype, panic_with_error, BytesN, Env, IntoVal, TryFromVal, Val};
 
@@ -23,7 +26,8 @@ pub fn write_setup(env: &Env, setup: &Setup) {
     instance.set(&DataKey::Agent, &setup.agent);
     instance.set(&DataKey::Checkers, &setup.checkers);
     instance.set(&DataKey::Config, &setup.config);
-    extend_instance(env);
+    let longest = env.storage().max_ttl();
+    instance.extend_ttl(longest, longest); // the instance and the code
 }
 
 pub fn read_setup(env: &Env) -> Setup {
@@ -61,7 +65,12 @@ fn write_record<V: IntoVal<Env, Val>>(env: &Env, key: &DataKey, value: &V) {
     extend_instance(env);
 }
 
+/// `instance().extend_ttl` would extend the code as well.
 fn extend_instance(env: &Env) {
     let longest = env.storage().max_ttl();
-    env.storage().instance().extend_ttl(longest, longest);
+    env.deployer().extend_ttl_for_contract_instance(
+        env.current_contract_address(),
+        longest,
+        longest,
+    );
 }

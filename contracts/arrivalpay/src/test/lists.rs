@@ -1,8 +1,8 @@
-use soroban_sdk::testutils::storage::{Instance as _, Persistent as _};
-use soroban_sdk::testutils::{Address as _, Events as _, Ledger as _};
+use soroban_sdk::testutils::{Address as _, Events as _};
 use soroban_sdk::{Address, Bytes, BytesN, Event as _, Vec};
 
 use super::confirmations::{confirm, confirm_signed, confirmations, Published};
+use super::life::{code_life, instance_life, max_life, pass_ledgers, record_life};
 use super::setup::{deploy, merkle_proof, source_id, standard_config};
 use super::vectors::{bytes32, other, vectors};
 use crate::errors::Error;
@@ -197,32 +197,20 @@ fn the_event_names_the_list_and_a_repeated_confirmation_has_none() {
 }
 
 #[test]
-fn every_confirmation_extends_the_storage_to_the_maximum() {
+fn a_confirmation_extends_the_instance_and_the_list_but_not_the_code() {
     let d = deploy();
     let (list, _) = Published::first(&d);
-    let ttls = || {
-        d.env.as_contract(&d.contract.address, || {
-            let key = DataKey::List(list.id(&d));
-            let storage = d.env.storage();
-            (
-                storage.instance().get_ttl(),
-                storage.persistent().get_ttl(&key),
-                storage.max_ttl(),
-            )
-        })
-    };
-    let assert_full = || {
-        let (instance, record, max) = ttls();
-        assert_eq!((instance, record), (max, max));
-    };
+    let key = DataKey::List(list.id(&d));
+    let max = max_life(&d);
+    assert_eq!((code_life(&d), instance_life(&d)), (max, max));
 
     confirm(&d, &d.checkers[0], &list).unwrap();
-    assert_full();
-    d.env
-        .ledger()
-        .with_mut(|ledger| ledger.sequence_number += 1_000);
-    let (instance, record, max) = ttls();
-    assert_eq!((instance, record), (max - 1_000, max - 1_000));
+    assert_eq!(record_life(&d, &key), max);
+
+    pass_ledgers(&d, 1_000);
+    let before = [code_life(&d), instance_life(&d), record_life(&d, &key)];
+    assert_eq!(before, [max - 1_000; 3]);
     confirm(&d, &d.checkers[0], &list).unwrap();
-    assert_full();
+    let after = [code_life(&d), instance_life(&d), record_life(&d, &key)];
+    assert_eq!(after, [max - 1_000, max, max]);
 }
