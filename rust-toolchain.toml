@@ -1,0 +1,6 @@
+# Pinned because a different compiler can produce a different Wasm hash for the same source.
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32v1-none"]
