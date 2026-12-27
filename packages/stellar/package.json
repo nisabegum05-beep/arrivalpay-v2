@@ -1,0 +1,11 @@
+{
+  "name": "@arrivalpay/stellar",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@arrivalpay/core": "0.1.0"
+  }
+}
