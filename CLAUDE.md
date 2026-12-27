@@ -36,6 +36,9 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 - `--locked` keeps cargo from changing `Cargo.lock`, which holds the soroban-sdk helper crates at
   30.0.0 to match the SDK.
 - Stellar CLI 30.0.1. The SDK refuses to build Wasm with an older CLI or with plain `cargo build`.
+- `overrides` in `package.json` holds axios at 1.22.0. Stellar SDK 17.4.0 asks for exactly 1.20.0, which
+  has two known problems. Our code never loads axios, because the SDK uses `fetch`, but it is installed
+  with the SDK. Remove the override when the SDK brings 1.22.0 or newer.
 
 ## Folders
 
