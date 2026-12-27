@@ -16,21 +16,14 @@ const NO_STELLAR = {
 };
 const NO_NODE = {
   regex: `^(node:.*|${builtinModules.join("|")})$`,
-  message: "core must also run in a browser.",
+  message: "The packages must also run in a browser.",
 };
 const NO_NETWORK_SDK = {
   regex: "^@stellar/stellar-sdk(?!/base$)",
   message: "core may use only @stellar/stellar-sdk/base, the part without network clients.",
 };
-const NODE_AND_NETWORK_GLOBALS = [
-  "fetch",
-  "XMLHttpRequest",
-  "WebSocket",
-  "EventSource",
-  "Buffer",
-  "process",
-  "global",
-];
+const NODE_GLOBALS = ["Buffer", "process", "global"];
+const NETWORK_GLOBALS = ["fetch", "XMLHttpRequest", "WebSocket", "EventSource"];
 
 /** `refund` and `first-days` stay separate so that a fault in one cannot stop the other. */
 function noSibling(sibling) {
@@ -54,22 +47,30 @@ export default defineConfig(
     languageOptions: { parserOptions: { projectService: true } },
   },
   {
+    files: ["packages/**/*.ts"],
+    // A caller decides what to show. A refund file or a list must never end up in a log.
+    rules: { "no-console": "error" },
+  },
+  {
     files: ["packages/core/**/*.ts"],
     rules: {
       ...restrictImports(NO_SCRIPTS, NO_STELLAR, NO_NODE, NO_NETWORK_SDK),
-      "no-restricted-globals": ["error", ...NODE_AND_NETWORK_GLOBALS],
+      "no-restricted-globals": ["error", ...NODE_GLOBALS, ...NETWORK_GLOBALS],
     },
   },
   {
     files: ["packages/stellar/**/*.ts"],
-    rules: restrictImports(NO_SCRIPTS),
+    rules: {
+      ...restrictImports(NO_SCRIPTS, NO_NODE),
+      "no-restricted-globals": ["error", ...NODE_GLOBALS],
+    },
   },
   {
     files: ["packages/stellar/src/refund/**/*.ts"],
-    rules: restrictImports(NO_SCRIPTS, noSibling("first-days")),
+    rules: restrictImports(NO_SCRIPTS, NO_NODE, noSibling("first-days")),
   },
   {
     files: ["packages/stellar/src/first-days/**/*.ts"],
-    rules: restrictImports(NO_SCRIPTS, noSibling("refund")),
+    rules: restrictImports(NO_SCRIPTS, NO_NODE, noSibling("refund")),
   },
 );

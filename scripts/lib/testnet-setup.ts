@@ -2,12 +2,11 @@ import { type IssuedAsset } from "@arrivalpay/core";
 import {
   horizon,
   network,
-  pollResult,
-  sorobanServer,
-  transactionHash,
-  type TransactionResult,
+  type InvocationResult,
+  type Signer,
+  SigningSession,
 } from "@arrivalpay/stellar";
-import { Asset, BASE_FEE, type Keypair, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Asset, type Keypair, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
 
 const FRIENDBOT_TIMEOUT_MS = 45_000;
 const VALID_FOR_SECONDS = 60;
@@ -51,20 +50,23 @@ export function issueAsset(
 export async function deployAssetContract(
   payer: Keypair,
   asset: IssuedAsset,
-): Promise<TransactionResult & { contractId: string }> {
-  const source = await sorobanServer.getAccount(payer.publicKey());
-  const transaction = new TransactionBuilder(source, {
-    fee: BASE_FEE,
-    networkPassphrase: network.passphrase,
-  })
-    .addOperation(Operation.createStellarAssetContract({ asset: toSdkAsset(asset) }))
-    .setTimeout(VALID_FOR_SECONDS)
-    .build();
-  const prepared = await sorobanServer.prepareTransaction(transaction);
-  prepared.sign(payer);
-  await sorobanServer.sendTransaction(prepared);
-  const result = await pollResult(transactionHash(prepared));
+): Promise<InvocationResult & { contractId: string }> {
+  const session = new SigningSession(keypairSigner(payer));
+  const operation = Operation.createStellarAssetContract({ asset: toSdkAsset(asset) });
+  const result = await session.run("create asset contract", operation);
   return { ...result, contractId: toSdkAsset(asset).contractId(network.passphrase) };
+}
+
+/** Signs with a key that a script holds in memory. A web page passes its wallet instead. */
+export function keypairSigner(key: Keypair): Signer {
+  return {
+    address: key.publicKey(),
+    sign: ({ xdr }) => {
+      const transaction = TransactionBuilder.fromXDR(xdr, network.passphrase);
+      transaction.sign(key);
+      return Promise.resolve(transaction.toXDR());
+    },
+  };
 }
 
 async function submitClassic(signer: Keypair, operation: ClassicOperation): Promise<string> {

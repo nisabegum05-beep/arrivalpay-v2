@@ -33,6 +33,12 @@ describe("contract error code mapping", () => {
     for (const code of [10, 13]) expect(contractError(code).code).toBe("INVALID_RESPONSE");
   });
 
+  it("explains the token errors that a payment can meet", () => {
+    const error = (code: number) => safeSimulationError(`HostError: Error(Contract, #${code})`);
+    expect(error(10).code).toBe("TOKEN_BALANCE");
+    expect(error(13).code).toBe("TOKEN_TRUSTLINE");
+  });
+
   it("falls back to a simulation-failed error when no contract code is present", () => {
     expect(safeSimulationError("some unrelated RPC failure").code).toBe("SIMULATION_FAILED");
   });

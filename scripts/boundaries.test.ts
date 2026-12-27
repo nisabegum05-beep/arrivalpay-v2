@@ -31,6 +31,8 @@ describe("import boundaries", () => {
     ["core → Node module without prefix", CORE, "fs"],
     ["core → full Stellar SDK, which contains network clients", CORE, "@stellar/stellar-sdk"],
     ["core → Stellar SDK RPC client", CORE, "@stellar/stellar-sdk/rpc"],
+    ["stellar → Node module", NETWORK, "node:fs"],
+    ["refund → Node module", REFUND, "crypto"],
     ["stellar → scripts", NETWORK, "../../../../scripts/demo.ts"],
     ["refund → first-days", REFUND, "../first-days/pay.ts"],
     ["first-days → refund", FIRST_DAYS, "../refund/settle.ts"],
@@ -46,6 +48,10 @@ describe("import boundaries", () => {
       expect(await violations(CORE, code)).toEqual(["no-restricted-globals"]);
     },
   );
+
+  it.each(["Buffer.from('a')", "process.exit()"])("rejects %s in stellar too", async (code) => {
+    expect(await violations(REFUND, code)).toEqual(["no-restricted-globals"]);
+  });
 
   it.each([
     ["stellar → core", NETWORK, "@arrivalpay/core"],

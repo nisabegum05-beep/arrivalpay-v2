@@ -1,4 +1,5 @@
 import {
+  Account,
   BASE_FEE,
   Contract,
   rpc,
@@ -7,26 +8,39 @@ import {
   TransactionBuilder,
   type xdr,
 } from "@stellar/stellar-sdk";
-import { formatAmount } from "@arrivalpay/core";
-import { safeSimulationError, SorobanError } from "../errors/contract-error.ts";
-import { sorobanServer } from "./rpc.ts";
-import { network } from "./testnet.ts";
+import { displayAmount, formatAmount } from "@arrivalpay/core";
 import {
-  transactionHash,
-  type TransactionResult,
-  verifySignedTransaction,
-} from "./transactions.ts";
+  NETWORK_BUSY,
+  safeContractError,
+  safeSimulationError,
+  SorobanError,
+} from "../errors/contract-error.ts";
+import { sorobanServer } from "./rpc.ts";
+import { sleep } from "./sleep.ts";
+import { VALID_FOR_SECONDS } from "./submission.ts";
+import { network } from "./testnet.ts";
+import { transactionHash } from "./transactions.ts";
 
 /** 1 XLM. A fee above this points to a wrong estimate, so nothing is offered for signing. */
-const MAX_FEE_STROOPS = 10_000_000n;
+export const MAX_FEE_STROOPS = 10_000_000n;
+/** A simulation needs a source account but does not look it up, so no real one is asked for. */
+const NO_ACCOUNT = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
+const MAX_SIMULATIONS = 5;
+const SIMULATE_AGAIN_MS = 2_000;
+
+type SorobanOperation = xdr.Operation;
 
 export type PreparedInvocation = {
   method: string;
   xdr: string;
   sourceAddress: string;
-  hash?: string;
-  expiresAt?: number;
-  fee?: string;
+  hash: string;
+  /** Unix seconds after which the transaction can no longer run. */
+  expiresAt: number;
+  /** The highest fee it can cost, in XLM. */
+  fee: string;
+  /** What the call would return now, such as the amount that `pay` takes. */
+  expected: unknown;
 };
 
 async function loadAccount(address: string) {
@@ -40,32 +54,24 @@ async function loadAccount(address: string) {
   }
 }
 
-/** Simulates a call and returns it ready to sign. Throws before any signature if it would fail. */
-export async function prepareWrite(
-  contractId: string,
+/** Simulates an operation and returns it ready to sign. Throws before any signature if it would fail. */
+export async function prepareInvocation(
   method: string,
-  args: xdr.ScVal[],
+  operation: SorobanOperation,
   sourceAddress: string,
+  feeLimit = MAX_FEE_STROOPS,
 ): Promise<PreparedInvocation> {
-  const account = await loadAccount(sourceAddress);
-  const tx = new TransactionBuilder(account, {
-    fee: BASE_FEE,
-    networkPassphrase: network.passphrase,
-  })
-    .addOperation(new Contract(contractId).call(method, ...args))
-    .setTimeout(180)
-    .build();
-  let prepared: Transaction;
-  try {
-    prepared = await sorobanServer.prepareTransaction(tx);
-  } catch (error) {
-    throw safeSimulationError(String((error as Error)?.message ?? error));
-  }
-  if (BigInt(prepared.fee) > MAX_FEE_STROOPS)
+  const unprepared = build(await loadAccount(sourceAddress), operation);
+  const simulation = await simulate(unprepared);
+  // The network runs a simulation without signatures and only lists who must sign. Without this
+  // check, a call that belongs to somebody else would be sent, fail and still cost its fee.
+  if (simulation.result?.auth.some(({ credentials }) => !isSender(credentials)))
     throw new SorobanError(
-      "SIMULATION_FAILED",
-      "The estimated network fee exceeds the 1 XLM limit.",
+      "OTHER_SIGNATURE",
+      "This action needs the signature of another account. Switch to the account it belongs to.",
     );
+  const prepared = rpc.assembleTransaction(unprepared, simulation).build();
+  if (BigInt(prepared.fee) > feeLimit) throw feeError(simulation, feeLimit);
   return {
     method,
     xdr: prepared.toXDR(),
@@ -73,86 +79,62 @@ export async function prepareWrite(
     hash: transactionHash(prepared),
     expiresAt: Number(prepared.timeBounds?.maxTime),
     fee: formatAmount(BigInt(prepared.fee)),
+    expected: simulation.result && scValToNative(simulation.result.retval),
   };
 }
 
-/** Read-only. The viewer must be a funded account only because simulation needs a source account. */
+/** Calls a contract without sending anything. */
 export async function simulateRead(
   contractId: string,
   method: string,
-  args: xdr.ScVal[],
-  viewerAddress: string,
+  args: xdr.ScVal[] = [],
 ): Promise<unknown> {
-  const account = await loadAccount(viewerAddress);
-  const tx = new TransactionBuilder(account, {
-    fee: BASE_FEE,
-    networkPassphrase: network.passphrase,
-  })
-    .addOperation(new Contract(contractId).call(method, ...args))
-    .setTimeout(30)
+  const call = new Contract(contractId).call(method, ...args);
+  const { result } = await simulate(build(new Account(NO_ACCOUNT, "0"), call));
+  if (!result) throw new SorobanError("INVALID_RESPONSE", "The contract returned no result.");
+  return scValToNative(result.retval);
+}
+
+function build(source: Account, operation: SorobanOperation): Transaction {
+  return new TransactionBuilder(source, { fee: BASE_FEE, networkPassphrase: network.passphrase })
+    .addOperation(operation)
+    .setTimeout(VALID_FOR_SECONDS)
     .build();
-  const sim = await sorobanServer.simulateTransaction(tx);
-  if (rpc.Api.isSimulationError(sim)) throw safeSimulationError(sim.error);
-  if (!rpc.Api.isSimulationSuccess(sim) || !sim.result)
-    throw new SorobanError("INVALID_RESPONSE", "The contract returned no result.");
-  return scValToNative(sim.result.retval);
 }
 
-/** Verifies the wallet did not modify the invocation, submits it, and polls
- * for a definitive result. A dropped connection or timeout is reported as
- * "pending", never silently retried or reported as failure — the same
- * discipline as transactions.ts. */
-export async function submitInvocation(
-  invocation: PreparedInvocation,
-  signedXdr: string,
-): Promise<TransactionResult> {
-  const signed = verifySignedTransaction(invocation.xdr, signedXdr, invocation.sourceAddress);
-  const hash = transactionHash(signed);
-  try {
-    const sent = await sorobanServer.sendTransaction(signed);
-    // A rejection here is a classic submission failure (stale sequence,
-    // insufficient fee/balance) — the contract call itself already passed
-    // simulation in prepareWrite, so this is not a contract-level error.
-    if (sent.status === "ERROR")
-      throw new SorobanError(
-        "TRANSACTION_FAILED",
-        "Stellar rejected this transaction before it was included. Refresh your account and try again.",
-      );
-  } catch (error) {
-    if (error instanceof SorobanError) return { hash, state: "failed", message: error.message };
-    return {
-      hash,
-      state: "pending",
-      message: "Submission was interrupted. Check this hash before preparing another transaction.",
-    };
-  }
-  return pollResult(hash);
+function isSender(credentials: xdr.SorobanCredentials): boolean {
+  return credentials.type === "sorobanCredentialsSourceAccount";
 }
 
-export async function pollResult(hash: string): Promise<TransactionResult> {
-  let response;
-  try {
-    response = await sorobanServer.pollTransaction(hash, {
-      attempts: 20,
-      sleepStrategy: rpc.LinearSleepStrategy,
-    });
-  } catch {
-    return {
-      hash,
-      state: "pending",
-      message: "The result is not confirmed yet. Check this transaction before trying again.",
-    };
+/** Nothing is sent here, so a busy server is simply asked again. */
+async function simulate(
+  transaction: Transaction,
+): Promise<rpc.Api.SimulateTransactionSuccessResponse> {
+  let failure = new SorobanError("NETWORK_BUSY", `${NETWORK_BUSY} Try again in a minute.`);
+  for (let attempt = 1; attempt <= MAX_SIMULATIONS; attempt++) {
+    const answer = await sorobanServer.simulateTransaction(transaction).catch(() => undefined);
+    if (answer && !rpc.Api.isSimulationError(answer)) return answer;
+    if (!answer) failure = safeContractError(undefined);
+    // The text of the server repeats the arguments of the call, so it is never passed on.
+    else if (!/queue full/i.test(answer.error)) throw safeSimulationError(answer.error);
+    await sleep(SIMULATE_AGAIN_MS);
   }
-  if (response.status === rpc.Api.GetTransactionStatus.SUCCESS) return { hash, state: "confirmed" };
-  if (response.status === rpc.Api.GetTransactionStatus.FAILED)
-    return {
-      hash,
-      state: "failed",
-      message: "Stellar rejected this transaction. Refresh before retrying.",
-    };
-  return {
-    hash,
-    state: "pending",
-    message: "The result is not confirmed yet. Check this transaction before trying again.",
-  };
+  throw failure;
+}
+
+function feeError(
+  { transactionData }: rpc.Api.SimulateTransactionSuccessResponse,
+  feeLimit: bigint,
+): SorobanError {
+  const { ext } = transactionData.build();
+  if (ext.type === "resourceExt" && ext.value.archivedSorobanEntries.length > 0)
+    return new SorobanError(
+      "NEEDS_RENEWAL",
+      "The contract needs to be renewed before this action. Your refund record is still there. Ask whoever runs the contract to renew it.",
+    );
+  const limit = displayAmount(formatAmount(feeLimit));
+  return new SorobanError(
+    "FEE_LIMIT",
+    `The estimated network fee is above the limit of ${limit} XLM, so nothing was sent.`,
+  );
 }

@@ -34,6 +34,11 @@ export function findAssetBalance(
   );
 }
 
+/** How much more the account can take in. Open buy offers already use part of its limit. */
+export function receivingRoom(held: Horizon.HorizonApi.BalanceLineAsset): bigint {
+  return parseAmount(held.limit) - parseAmount(held.balance) - parseAmount(held.buying_liabilities);
+}
+
 export function readAccount(
   account: Pick<Horizon.AccountResponse, "account_id" | "balances" | "last_modified_ledger">,
   asset: IssuedAsset,
@@ -48,14 +53,16 @@ export function readAccount(
     );
   parseAmount(native.balance);
   if (held) {
-    const remaining =
-      parseAmount(held.limit) - parseAmount(held.balance) - parseAmount(held.buying_liabilities);
     return {
       address: account.account_id,
       xlm: native.balance,
       assetBalance: held.balance,
       assetLimit: held.limit,
-      assetAccess: !held.is_authorized ? "restricted" : remaining <= 0n ? "full" : "authorized",
+      assetAccess: !held.is_authorized
+        ? "restricted"
+        : receivingRoom(held) <= 0n
+          ? "full"
+          : "authorized",
       ledger: account.last_modified_ledger,
     };
   }

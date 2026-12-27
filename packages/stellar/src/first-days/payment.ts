@@ -6,7 +6,7 @@ import {
   parseAmount,
   validateRequest,
 } from "@arrivalpay/core";
-import { findAssetBalance } from "../accounts/account.ts";
+import { findAssetBalance, receivingRoom } from "../accounts/account.ts";
 import { horizon } from "../network/horizon.ts";
 import { network } from "../network/testnet.ts";
 import {
@@ -42,11 +42,7 @@ export async function prepareArrivalPayment(
     parseAmount(from.balance) - parseAmount(from.selling_liabilities) < amount
   )
     throw new Error(`Your spendable ${asset.code} balance is too low. Fund your wallet first.`);
-  if (
-    !to ||
-    !to.is_authorized ||
-    parseAmount(to.limit) - parseAmount(to.balance) - parseAmount(to.buying_liabilities) < amount
-  )
+  if (!to || !to.is_authorized || receivingRoom(to) < amount)
     throw new Error(
       `The recipient needs an authorized ${asset.code} trustline with enough remaining capacity.`,
     );
