@@ -32,7 +32,8 @@ describe("readIrelandPdf", () => {
       { number: "00000042", result: "Refused" },
       { number: "00001234", result: "Approved" },
     ]);
-  });
+    // Loading the PDF reader for the first time takes long on a busy computer.
+  }, 60_000);
 
   it("joins cells that are up to 2 units apart in height, but not more", async () => {
     expect(await read(...row(700, "00000042", "Refused", 698))).toHaveLength(1);

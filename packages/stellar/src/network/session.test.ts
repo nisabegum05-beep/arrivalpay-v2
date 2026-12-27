@@ -80,6 +80,37 @@ describe("what is checked before the signature", () => {
   });
 });
 
+describe("when the server does not confirm the network", () => {
+  /** Loads the modules again, as when the program has just started. */
+  async function freshStart() {
+    vi.resetModules();
+    const { fakeRpc: answer, testSigner: signer } = await import("../../test/fixtures/fake-rpc.ts");
+    const { SigningSession: Session } = await import("./session.ts");
+    return { answer, session: () => new Session(signer()) };
+  }
+
+  it("says that nothing was signed if this is the start", async () => {
+    const { answer, session } = await freshStart();
+    answer({ passphrase: "Another network" });
+    await expect(run(session())).rejects.toThrow(/Testnet\. Nothing was signed\.$/);
+  });
+
+  it.each(["SUCCESS", "FAILED"])(
+    "speaks only of this step after a transaction with the result %s, also from another account",
+    async (status) => {
+      const { answer, session } = await freshStart();
+      answer({ found: [{ status }] });
+      await run(session());
+      answer({ passphrase: "Another network" });
+      const error = await run(session()).catch((e: unknown) => String(e));
+      expect(error).toMatch(
+        /This step was not signed\. .*completed before it stay on the chain\.$/,
+      );
+      expect(error).not.toMatch(/Nothing/);
+    },
+  );
+});
+
 describe("a transaction whose result is unknown", () => {
   const offline = [new Error("offline")];
 

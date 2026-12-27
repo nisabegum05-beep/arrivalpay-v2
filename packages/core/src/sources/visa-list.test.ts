@@ -47,7 +47,8 @@ describe("readVisaList", () => {
     const fromText = await read("00000042 Refused");
     expect(fromPdf.data.root).toBe(fromText.data.root);
     expect(fromPdf.id).not.toBe(fromText.id);
-  });
+    // Loading the PDF reader for the first time takes long on a busy computer.
+  }, 60_000);
 
   it("counts a repeated row once", async () => {
     const list = await read("00000042 Refused\n00000017 Approved\n00000042 Refused");

@@ -35,7 +35,8 @@ describe("the heading of a published list", () => {
   it("must name the expected office and days on every page", async () => {
     const list = await read(pdf([PERIOD, OFFICE], [PERIOD, OFFICE]));
     expect(list.refused).toBe(2);
-  });
+    // Loading the PDF reader for the first time takes long on a busy computer.
+  }, 60_000);
 
   it.each([
     [

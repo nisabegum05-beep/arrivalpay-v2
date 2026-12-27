@@ -27,6 +27,13 @@ export type InvocationResult = TransactionResult & {
   value?: unknown;
 };
 
+let hasSent = false;
+
+/** Whether this program has sent anything yet, from any account. An error must not deny it. */
+export function hasSentAnything(): boolean {
+  return hasSent;
+}
+
 /**
  * Sends a signed transaction and waits for its result. The same envelope can be sent more than
  * once because its sequence number lets it run only once. After any doubt the chain is asked
@@ -38,6 +45,7 @@ export async function submitInvocation(
 ): Promise<InvocationResult> {
   const signed = verifySignedTransaction(invocation.xdr, signedXdr, invocation.sourceAddress);
   const hash = transactionHash(signed);
+  hasSent = true;
   for (let attempt = 1; attempt <= MAX_SENDS; attempt++) {
     const status = await sorobanServer.sendTransaction(signed).then(
       (sent) => sent.status,

@@ -2,7 +2,12 @@ import type { xdr } from "@stellar/stellar-sdk";
 import { SorobanError } from "../errors/contract-error.ts";
 import { MAX_FEE_STROOPS, prepareInvocation, type PreparedInvocation } from "./invocations.ts";
 import { sorobanServer } from "./rpc.ts";
-import { type InvocationResult, invocationStatus, submitInvocation } from "./submission.ts";
+import {
+  hasSentAnything,
+  type InvocationResult,
+  invocationStatus,
+  submitInvocation,
+} from "./submission.ts";
 import { network } from "./testnet.ts";
 
 /**
@@ -92,9 +97,12 @@ export class SigningSession {
 
 async function assertTestnet(): Promise<void> {
   const answer = await sorobanServer.getNetwork().catch(() => undefined);
-  if (answer?.passphrase !== network.passphrase)
-    throw new SorobanError(
-      "WRONG_NETWORK",
-      "The server did not confirm that this is Stellar Testnet. Nothing was signed.",
-    );
+  if (answer?.passphrase === network.passphrase) return;
+  const effect = hasSentAnything()
+    ? "This step was not signed. Steps that were completed before it stay on the chain."
+    : "Nothing was signed.";
+  throw new SorobanError(
+    "WRONG_NETWORK",
+    `The server did not confirm that this is Stellar Testnet. ${effect}`,
+  );
 }

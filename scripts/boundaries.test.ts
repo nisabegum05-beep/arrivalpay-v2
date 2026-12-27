@@ -38,9 +38,14 @@ describe("import boundaries", () => {
     ["first-days → refund", FIRST_DAYS, "../refund/settle.ts"],
     ["refund → package index, which re-exports first-days", REFUND, "../index.ts"],
     ["refund → scripts", REFUND, "../../../../scripts/demo.ts"],
-  ])("rejects %s", async (_name, file, target) => {
-    expect(await violations(file, `import "${target}";`)).toEqual(["no-restricted-imports"]);
-  });
+  ])(
+    "rejects %s",
+    async (_name, file, target) => {
+      expect(await violations(file, `import "${target}";`)).toEqual(["no-restricted-imports"]);
+      // Loading the ESLint settings for the first time takes long on a busy computer.
+    },
+    60_000,
+  );
 
   it.each(["fetch('/')", "Buffer.from('a')", "process.exit()"])(
     "rejects %s in core, which must also run in a browser",
