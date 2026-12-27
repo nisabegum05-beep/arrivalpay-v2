@@ -28,6 +28,12 @@ needs only step 1.
   names the country.
 - `movesMoney` stays `false` for a real office. A made-up office with `true` must be added to the
   expected names in that test.
+- **An office ahead of UTC needs a time zone setting, which does not exist yet.** The days of a list are
+  read as UTC days in `packages/core/src/sources/period.ts`, but the day of such an office starts
+  earlier. Without the setting the contract can accept a decision that was made some hours before the
+  school signed the promise: at most as many hours as the office is ahead of UTC. Add the setting, with
+  its test first, before a list of such an office moves money. The two Irish offices in `config/sources`
+  are ahead of UTC too, and their lists move no money.
 - Try the real list and compare the numbers of approvals and refusals with the published file:
 
 ```sh
