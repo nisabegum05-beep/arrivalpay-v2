@@ -1,6 +1,6 @@
 //! What `settle` accepts as proof.
 
-use soroban_sdk::{Bytes, BytesN};
+use soroban_sdk::{Bytes, BytesN, Vec};
 
 use super::confirmations::{confirm, Published};
 use super::money::{balance, deposit};
@@ -12,7 +12,9 @@ use super::settlement::{
 use super::setup::{deploy, source_id, standard_config};
 use super::vectors::other;
 use crate::errors::Error;
+use crate::hashing;
 use crate::types::PromiseStatus::{OwedToAgent, Signed};
+use crate::types::VisaResult::{Approved, Refused};
 
 #[test]
 fn an_unknown_promise_cannot_be_settled() {
@@ -106,6 +108,36 @@ fn evidence_that_does_not_match_the_code_or_the_list_is_rejected() {
         assert_eq!(status(&d, &a.offer), Signed, "{case}");
         assert_eq!(balance(&d, &a.offer.family), 0, "{case}");
     }
+}
+
+#[test]
+fn an_application_that_is_not_in_the_list_is_not_a_refusal() {
+    let d = deploy();
+    let listed = apply(&d, REFUSED_ROW, 25);
+    let mut missing = apply(&d, REFUSED_ROW, 25);
+    deposit(&d, 100);
+    // The family has a valid promise and the right salt. Only its number is on no row.
+    missing.offer.school = school_with_limit(&d, 25);
+    missing.evidence.num = Bytes::from_slice(&d.env, b"00000099");
+    missing.offer.code = hashing::code(
+        &d.env,
+        &missing.offer.source,
+        &missing.evidence.num,
+        &missing.evidence.salt,
+    )
+    .unwrap();
+    promise(&d, &missing.offer).unwrap();
+    publish(&d);
+    for result in [Refused, Approved] {
+        for proof in [Vec::new(&d.env), listed.evidence.proof.clone()] {
+            let mut evidence = missing.evidence.clone();
+            (evidence.result, evidence.proof) = (result, proof);
+            let answer = settle_with(&d, &missing, &evidence);
+            assert_eq!(answer, Err(Some(Error::InvalidProof)));
+        }
+    }
+    assert_eq!(status(&d, &missing.offer), Signed);
+    assert_eq!(d.contract.get_reserve(), 100);
 }
 
 #[test]
