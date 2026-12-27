@@ -1,0 +1,10 @@
+{
+  "id": "test-cz",
+  "name": "Made-up visa office for Czechia",
+  "country": "Czechia",
+  "officialPage": null,
+  "numberPattern": "LOSA[0-9]{12}",
+  "reader": "plain-text",
+  "listType": "period",
+  "movesMoney": true
+}

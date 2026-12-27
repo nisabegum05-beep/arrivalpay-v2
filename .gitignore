@@ -15,3 +15,6 @@ test_snapshots/
 
 .vercel/
 .vercel
+
+# Official decision lists hold real application numbers.
+*.pdf

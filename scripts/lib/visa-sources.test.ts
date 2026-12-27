@@ -1,0 +1,89 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
+import { isRowInList, LIST_READERS, listPeriod, merkleProof, readVisaList } from "@arrivalpay/core";
+import type { ListReader, ListRow } from "@arrivalpay/core";
+import { describe, expect, it } from "vitest";
+import { loadVisaSource, SOURCES_FOLDER } from "./visa-sources.ts";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const ids = readdirSync(SOURCES_FOLDER).map((file) => basename(file, ".json"));
+
+describe("the settings in config/sources", () => {
+  it.each(ids)("%s are valid and name an existing reader", (id) => {
+    const source = loadVisaSource(id);
+    expect(source.id).toBe(id);
+    expect(Object.keys(LIST_READERS)).toContain(source.reader);
+  });
+
+  it("let only the made-up offices move money", () => {
+    const moving = ids.filter((id) => loadVisaSource(id).movesMoney);
+    expect(moving.sort()).toEqual(["test-cz", "test-ie"]);
+  });
+
+  it("are listed when an office is unknown, and a path is not an office", () => {
+    expect(() => loadVisaSource("ie-nowhere")).toThrow(/ie-ankara/);
+    expect(() => loadVisaSource("../sources/test-ie")).toThrow(/test-ie/);
+  });
+});
+
+describe("a new country", () => {
+  it("needs only a settings file and a reader", async () => {
+    const folder = mkdtempSync(join(tmpdir(), "sources-"));
+    const settings = {
+      id: "xx-example",
+      name: "Made-up visa office",
+      country: "Testland",
+      officialPage: null,
+      numberPattern: "TL[0-9]{4}",
+      reader: "testland-csv",
+      listType: "period",
+      movesMoney: false,
+    };
+    const testlandCsv: ListReader = (file) =>
+      Promise.resolve(
+        new TextDecoder()
+          .decode(file)
+          .split("\n")
+          .map((line): ListRow => {
+            const [answer, number] = line.split(";");
+            return { number: number!, result: answer === "granted" ? "Approved" : "Refused" };
+          }),
+      );
+    try {
+      writeFileSync(join(folder, "xx-example.json"), JSON.stringify(settings));
+      const source = loadVisaSource("xx-example", folder);
+      const file = new TextEncoder().encode("granted;TL0001\nrejected;TL0002\ngranted;TL0003");
+      const period = listPeriod("2027-01-04", "2027-01-10");
+      const readers = { "testland-csv": testlandCsv };
+
+      const list = await readVisaList(source, file, period, readers);
+      expect(list).toMatchObject({ approved: 2, refused: 1 });
+      const proof = merkleProof(list.data.source, list.rows, "TL0002");
+      const row: ListRow = { number: "TL0002", result: "Refused" };
+      expect(isRowInList(list.data.source, list.data.root, row, proof)).toBe(true);
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
+  });
+
+  it("needs no change elsewhere: shared code names no country, office or reader", () => {
+    const names = ids.map((id) => loadVisaSource(id)).flatMap((s) => [s.id, s.country, s.reader]);
+    // Adjectives do not contain the name of the country, so they are listed here.
+    const words = [...new Set([...names, "Irish", "Czech"])];
+    const isShared = (path: string) =>
+      /\.(ts|rs)$/.test(path) &&
+      !/\.test\.ts$|\/test\/|\/sources\/readers\/|node_modules/.test(path);
+    const files = ["packages", "contracts/arrivalpay/src"].flatMap((folder) =>
+      readdirSync(join(ROOT, folder), { recursive: true, encoding: "utf8" })
+        .map((path) => join(folder, path))
+        .filter(isShared),
+    );
+    expect(files.length).toBeGreaterThan(20);
+    const found = files.flatMap((path) => {
+      const text = readFileSync(join(ROOT, path), "utf8").toLowerCase();
+      return words.filter((word) => text.includes(word.toLowerCase())).map((w) => `${path}: ${w}`);
+    });
+    expect(found).toEqual([]);
+  });
+});

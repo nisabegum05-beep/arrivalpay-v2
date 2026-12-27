@@ -4,16 +4,17 @@ A Soroban contract and the TypeScript modules that use it. Everything runs on St
 
 ## Commands
 
-| Command                                              | What it does                                        |
-| ---------------------------------------------------- | --------------------------------------------------- |
-| `npm ci`                                             | Install the exact locked dependencies               |
-| `npm run check`                                      | Format, lint, types and TypeScript tests            |
-| `npm run format`                                     | Rewrite files in the project format                 |
-| `npm run scan:secrets`                               | Fail if a staged or working file holds a secret key |
-| `cargo fmt --check`                                  | Rust format                                         |
-| `cargo clippy --locked --all-targets -- -D warnings` | Rust lint                                           |
-| `cargo test --locked`                                | Contract tests                                      |
-| `stellar contract build --locked`                    | Build the contract to Wasm                          |
+| Command                                                                                  | What it does                                        |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `npm ci`                                                                                 | Install the exact locked dependencies               |
+| `npm run check`                                                                          | Format, lint, types and TypeScript tests            |
+| `npm run format`                                                                         | Rewrite files in the project format                 |
+| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number   |
+| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key |
+| `cargo fmt --check`                                                                      | Rust format                                         |
+| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                           |
+| `cargo test --locked`                                                                    | Contract tests                                      |
+| `stellar contract build --locked`                                                        | Build the contract to Wasm                          |
 
 Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secrets` must pass.
 
@@ -35,6 +36,7 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 | `packages/core`        | Pure logic: no network, no Node API, runs in a browser   |
 | `packages/stellar`     | Everything that talks to the network                     |
 | `scripts`              | Thin commands. They call the packages, no business rules |
+| `config/sources`       | One settings file for each visa office                   |
 | `test-vectors`         | Expected hashes that the Rust and TypeScript tests share |
 
 ## Import direction
@@ -64,5 +66,11 @@ These never go into the repository, logs, error messages or test output:
 - official visa decision files or text taken from them
 - real application numbers, or the leaf or proof of a real row: a short number is easy to
   recover from its hash
+
+Official lists are only read from memory or from a path outside the repository. Tests and CI never
+download them. An application that is not in a list has no decision: never treat it as a refusal.
+
+What is particular to a country lives in its settings file and its reader in
+`packages/core/src/sources/readers`. A test fails if other package code names a country.
 
 Errors name the position of a row, never its number. Tests use made-up numbers only.

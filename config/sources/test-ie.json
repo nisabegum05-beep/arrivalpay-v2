@@ -1,0 +1,10 @@
+{
+  "id": "test-ie",
+  "name": "Made-up visa office for Ireland",
+  "country": "Ireland",
+  "officialPage": null,
+  "numberPattern": "[0-9]{8}",
+  "reader": "plain-text",
+  "listType": "period",
+  "movesMoney": true
+}
