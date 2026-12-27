@@ -13,6 +13,7 @@ A Soroban contract and the TypeScript modules that use it. Everything runs on St
 | `npm run demo`                                                                           | Run the four examples on Testnet. Needs no `.env`, key or Rust                            |
 | `npm run check:ankara`                                                                   | Check a row of the published Ankara list on chain, without showing it                     |
 | `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json` |
+| `npm run list:check -- --source cz-losangeles`                                           | Check the cumulative list on the web pages of an office. Takes 40 seconds                 |
 | `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                       |
 | `cargo fmt --check`                                                                      | Rust format                                                                               |
 | `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                 |
@@ -66,6 +67,8 @@ the contract. `docs/ORIGIN.md` lists the files that come from the earlier Arriva
   `Signer`. `scripts/browser-build.test.ts` builds them for a browser and runs the result.
 - Send contract calls through `SigningSession`. After any doubt it looks for the transaction on chain
   and sends nothing new until the result is known.
+- A cumulative list has no days, so it never moves money and has no list id. Its hash is taken from the
+  sorted rows as text, because the web pages themselves can change with every download.
 - A payment request is paid only after a finished search for its hash on chain. `unchecked` never means
   "not paid". Never change what `requestHash` covers: earlier payments are found by it.
 - The name in a payment request is what its maker wrote. Show it with the full address, never as checked.

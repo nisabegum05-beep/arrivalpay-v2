@@ -1,8 +1,18 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { isRowInList, LIST_READERS, listPeriod, merkleProof, readVisaList } from "@arrivalpay/core";
-import type { ListReader, ListRow } from "@arrivalpay/core";
+import {
+  createRefundFile,
+  isRowInList,
+  LIST_READERS,
+  listPeriod,
+  merkleProof,
+  PAGE_READERS,
+  readVisaList,
+  sourceId,
+} from "@arrivalpay/core";
+import type { ListReader, ListRow, PageList } from "@arrivalpay/core";
+import type { RefundClient } from "@arrivalpay/stellar";
 import { describe, expect, it } from "vitest";
 import { loadPlaces } from "./places.ts";
 import { loadVisaSource, SOURCES_FOLDER } from "./visa-sources.ts";
@@ -14,7 +24,7 @@ describe("the settings in config/sources", () => {
   it.each(ids)("%s are valid and name an existing reader", (id) => {
     const source = loadVisaSource(id);
     expect(source.id).toBe(id);
-    expect(Object.keys(LIST_READERS)).toContain(source.reader);
+    expect(Object.keys(source.pages ? PAGE_READERS : LIST_READERS)).toContain(source.reader);
   });
 
   it("let only the made-up offices move money", () => {
@@ -23,8 +33,21 @@ describe("the settings in config/sources", () => {
   });
 
   it("hold the name that a real office writes on its lists", () => {
-    const names = ids.map((id) => loadVisaSource(id)).filter(({ movesMoney }) => !movesMoney);
+    const names = ids.map((id) => loadVisaSource(id)).filter(({ reader }) => /pdf/.test(reader));
+    expect(names.length).toBeGreaterThan(1);
     for (const { id, officeInFile } of names) expect(id).toBe(`ie-${officeInFile?.toLowerCase()}`);
+  });
+
+  it("keep the growing list of a real consulate away from money", () => {
+    const source = loadVisaSource("cz-losangeles");
+    expect(sourceId(source.id)).toBe(
+      "6bb7e4f2beba97abccd5afbaf52d934991724f6acd43d7132fc365c9acdf42d2",
+    );
+    expect(source).toMatchObject({ listType: "cumulative", movesMoney: false });
+    expect(() => createRefundFile(source, {} as never)).toThrow(/only be checked/);
+    // @ts-expect-error A list without days has nothing that a checker could confirm on chain.
+    const confirm = (client: RefundClient, list: PageList) => client.confirmList(list);
+    expect(confirm).toBeDefined();
   });
 
   it("are listed when an office is unknown, and a path is not an office", () => {

@@ -2,7 +2,8 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { madeUpPage } from "../packages/core/src/sources/test/made-up-page.ts";
 import vectors from "../test-vectors/byte-format.json" with { type: "json" };
 
 const SCRIPT = resolve(import.meta.dirname, "list-check.ts");
@@ -37,6 +38,37 @@ it("prints only the reason when a list is contradictory", () => {
   const { status, output } = check(text, "--source", "test-ie", ...DAYS);
   expect(status).toBe(1);
   expect(output.trim()).toBe("Rows 1 and 2 give different results for the same application.");
+});
+
+describe("a list that grows on web pages", () => {
+  const approved = madeUpPage("Long term visa approved", ["LOSA000000000017"]);
+  const short = madeUpPage("Short term visa approved", ["LOSA 000000001234"]);
+  const denied = madeUpPage("Visa Denied", ["LOSA000000000042"]);
+
+  function checkPages(...pages: Uint8Array[]) {
+    const files = pages.flatMap((page, index) => {
+      const path = join(folder, `page-${index}.html`);
+      writeFileSync(path, page);
+      return ["--file", path];
+    });
+    const options = [SCRIPT, "--source", "cz-losangeles", ...files];
+    const run = spawnSync(process.execPath, options, { encoding: "utf8" });
+    return { status: run.status, output: run.stdout + run.stderr };
+  }
+
+  it("is only checked for a row, and no application number is printed", () => {
+    const { status, output } = checkPages(approved, short, denied);
+    expect(status).toBe(0);
+    expect(output).toMatch(/Rows +3 \(2 approved, 1 refused\)/);
+    expect(output).toMatch(/Use +real list, only checked/);
+    expect(output).toMatch(/row: yes \/ changed row: no/);
+    expect(output).not.toMatch(/List id|LOSA|0{4}/);
+  });
+
+  it("stops when the pages come in another order or one is missing", () => {
+    expect(checkPages(denied, approved, short)).toMatchObject({ status: 1 });
+    expect(checkPages(approved, short).output.trim()).toMatch(/3 pages/);
+  });
 });
 
 it("explains its options when one is missing or unknown", () => {

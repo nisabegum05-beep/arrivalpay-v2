@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 
 const DOWNLOAD_TIMEOUT_MS = 30_000;
+/** The longest pause that a known site asks for in its robots.txt. */
+const PAUSE_MS = 20_000;
 
 type Download = (address: string, options: RequestInit) => Promise<Response>;
 
@@ -13,6 +15,21 @@ export async function loadListFile(place: string, download: Download = fetch): P
   } catch {
     throw new Error("The list file could not be opened. Check the path after --file.");
   }
+}
+
+/** Reads the pages of one list, one after the other and slowly, so that the site is not burdened. */
+export async function loadListFiles(
+  places: readonly string[],
+  download: Download = fetch,
+  pauseMs = PAUSE_MS,
+): Promise<Uint8Array[]> {
+  const files: Uint8Array[] = [];
+  for (const place of places) {
+    if (files.length > 0 && place.startsWith("https://"))
+      await new Promise((resolve) => setTimeout(resolve, pauseMs));
+    files.push(await loadListFile(place, download));
+  }
+  return files;
 }
 
 async function downloaded(address: string, download: Download): Promise<Uint8Array> {

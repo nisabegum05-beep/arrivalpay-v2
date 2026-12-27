@@ -15,6 +15,7 @@ For work on the code, also install Rust through rustup and Stellar CLI 30.0.1:
 npm run check                   # format, lint, types, TypeScript tests
 npm run scan:secrets
 npm run list:check              # check an official visa decision list
+npm run list:check -- --source cz-losangeles   # a cumulative list on three web pages
 cargo test --locked             # contract tests
 stellar contract build --locked # contract Wasm
 npm run setup:testnet           # after a Testnet reset: new lasting contract

@@ -1,3 +1,8 @@
+import type { VisaResult } from "../format/hashing.ts";
+
+/** One web page of a growing list. The page decides the result, because its rows do not name one. */
+export type ListPage = { address: string; title: string; result: VisaResult };
+
 /** A visa office that publishes decisions. Everything particular to it is here or in its reader. */
 export type VisaSource = {
   id: string;
@@ -11,8 +16,13 @@ export type VisaSource = {
   reader: string;
   /** The name that the office writes on each page of its lists, or null if they have no heading. */
   officeInFile: string | null;
-  /** `period`: each file holds the decisions of some days. `cumulative`: all decisions so far. */
+  /**
+   * `period`: each file holds the decisions of some days. `cumulative`: web pages with all decisions
+   * so far. Their rows have no day, so nobody can tell whether a decision came after a promise.
+   */
   listType: "period" | "cumulative";
+  /** Where a cumulative list is. A list of a period has none: each of its files has another address. */
+  pages?: ListPage[];
   /** False for real offices: their lists are only checked and never settle a promise. */
   movesMoney: boolean;
 };
@@ -29,6 +39,7 @@ const FIELD_RULES: Record<keyof VisaSource, (value: unknown) => boolean> = {
   reader: isText,
   officeInFile: (value) => value === null || isText(value),
   listType: (value) => value === "period" || value === "cumulative",
+  pages: (value) => value === undefined || (Array.isArray(value) && value.every(isListPage)),
   movesMoney: (value) => typeof value === "boolean",
 };
 
@@ -43,7 +54,19 @@ export function parseVisaSource(value: unknown): VisaSource {
   for (const [field, isValid] of Object.entries(FIELD_RULES))
     if (!isValid(fields[field]))
       throw new Error(`The field "${field}" is missing or wrong in the visa office settings.`);
-  return value as VisaSource;
+  const source = value as VisaSource;
+  const isCumulative = source.listType === "cumulative";
+  if (isCumulative !== Boolean(source.pages?.length))
+    throw new Error("Only a cumulative list has pages, and it needs at least one.");
+  if (isCumulative && source.movesMoney)
+    throw new Error("A cumulative list has no days, so it cannot move money.");
+  return source;
+}
+
+function isListPage(value: unknown): boolean {
+  const { address, title, result } = (value ?? {}) as Partial<Record<keyof ListPage, unknown>>;
+  const isAddress = typeof address === "string" && address.startsWith("https://");
+  return isAddress && isText(title) && (result === "Approved" || result === "Refused");
 }
 
 export function isNumberOf(source: VisaSource, number: string): boolean {

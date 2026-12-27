@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
-import { loadListFile } from "./list-file.ts";
+import { loadListFile, loadListFiles } from "./list-file.ts";
 
 const URL = "https://visa.example/list.pdf";
 const BYTES = Uint8Array.of(1, 2, 3);
@@ -33,4 +33,14 @@ it.each([
 
 it("does not download over an open connection", async () => {
   await expect(loadListFile("http://visa.example/list.pdf")).rejects.toThrow(/https/);
+});
+
+it("waits between two downloads from the same site", async () => {
+  const times: number[] = [];
+  const download = () => {
+    times.push(Date.now());
+    return Promise.resolve(new Response(BYTES));
+  };
+  expect(await loadListFiles([URL, URL, URL], download, 40)).toEqual([BYTES, BYTES, BYTES]);
+  expect(times[2]! - times[0]!).toBeGreaterThanOrEqual(75);
 });

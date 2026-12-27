@@ -29,6 +29,10 @@ export async function readVisaList(
   period: { start: number; end: number },
   readers: Record<string, ListReader> = LIST_READERS,
 ): Promise<VisaList> {
+  if (source.listType === "cumulative")
+    throw new Error(
+      "This visa office publishes its list without the days. It can only be checked.",
+    );
   const read = Object.hasOwn(readers, source.reader) ? readers[source.reader] : undefined;
   if (!read) throw new Error(`There is no list reader with the name "${source.reader}".`);
   const { rows: published, headings = [] } = await read(file);
@@ -50,7 +54,7 @@ export async function readVisaList(
 }
 
 /** An application that is not in the list has no decision yet. That is never a refusal. */
-export function resultFor(list: VisaList, number: string): VisaResult | "NotListed" {
+export function resultFor(list: Pick<VisaList, "rows">, number: string): VisaResult | "NotListed" {
   return list.rows.find((row) => row.number === number)?.result ?? "NotListed";
 }
 
