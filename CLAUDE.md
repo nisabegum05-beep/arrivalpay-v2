@@ -35,6 +35,7 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 | `packages/core`        | Pure logic: no network, no Node API, runs in a browser   |
 | `packages/stellar`     | Everything that talks to the network                     |
 | `scripts`              | Thin commands. They call the packages, no business rules |
+| `test-vectors`         | Expected hashes that the Rust and TypeScript tests share |
 
 ## Import direction
 
@@ -50,6 +51,8 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 - Amounts are `bigint` in the smallest unit (1 = 10,000,000). No floating point for money.
 - Comments explain why, not what. Numbers and durations have a name.
 - Add a dependency only when it is used, with an exact version.
+- `hashing.rs` and `packages/core/src/format/hashing.ts` must give the same bytes. If a shared
+  vector does not match, fix the code and never the vector.
 - Write the test first. Do not change an expected result to make a test pass.
 
 ## Privacy

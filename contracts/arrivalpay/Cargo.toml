@@ -13,4 +13,5 @@ doctest = false
 soroban-sdk = { workspace = true }
 
 [dev-dependencies]
+serde_json = "=1.0.157"
 soroban-sdk = { workspace = true, features = ["testutils"] }
