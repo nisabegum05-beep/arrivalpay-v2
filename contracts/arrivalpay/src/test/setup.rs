@@ -1,11 +1,53 @@
-//! What happens outside the contract: naming an office and building the tree of its list.
-//! The contract only checks proofs, so this code is not part of the Wasm.
+//! Deploying the contract, and what happens outside it: naming an office and building the tree
+//! of its list. The contract only checks proofs, so this code is not part of the Wasm.
 
 use std::vec::Vec as StdVec;
 
-use soroban_sdk::{Bytes, BytesN, Env, Vec};
+use soroban_sdk::testutils::Address as _;
+use soroban_sdk::{Address, Bytes, BytesN, Env, Vec};
 
 use crate::hashing;
+use crate::types::Config;
+use crate::{ArrivalPay, ArrivalPayClient};
+
+const DAY: u64 = 86_400;
+
+pub struct Deployment<'a> {
+    pub env: Env,
+    pub contract: ArrivalPayClient<'a>,
+    pub token: Address,
+    pub agent: Address,
+    pub checkers: [Address; 3],
+}
+
+pub fn standard_config() -> Config {
+    Config {
+        late_grace: 7 * DAY,
+        late_fee_bps: 100,
+        withdraw_notice: 21 * DAY,
+        withdraw_window: 7 * DAY,
+        term_min: 270 * DAY,
+        term_max: 365 * DAY,
+        claim_window: 30 * DAY,
+        max_list_period: 14 * DAY,
+    }
+}
+
+/// No signature is prepared here. Each test gives exactly the ones it is about.
+pub fn deploy<'a>() -> Deployment<'a> {
+    let env = Env::default();
+    let [token, agent, a, b, c] = core::array::from_fn(|_| Address::generate(&env));
+    let checkers = [a, b, c];
+    let list = Vec::from_array(&env, checkers.clone());
+    let id = env.register(ArrivalPay, (&token, &agent, &list, standard_config()));
+    Deployment {
+        contract: ArrivalPayClient::new(&env, &id),
+        env,
+        token,
+        agent,
+        checkers,
+    }
+}
 
 pub fn source_id(env: &Env, id: &str) -> BytesN<32> {
     let mut data = Bytes::from_slice(env, b"arrivalpay/source/v1");

@@ -15,6 +15,8 @@ const LIST_LABEL: &[u8] = b"arrivalpay/list/v2";
 const MAX_NUMBER_BYTES: u32 = 32;
 
 /// The salt hides the number: without it, a short number is easy to find by trying them all.
+// `expect` turns into an error once a contract call uses this function, so it cannot stay.
+#[cfg_attr(not(test), expect(dead_code, reason = "used when a refusal is proven"))]
 pub fn code(
     env: &Env,
     source: &BytesN<32>,
