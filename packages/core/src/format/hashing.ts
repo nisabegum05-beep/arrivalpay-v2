@@ -24,7 +24,7 @@ export function isApplicationNumber(value: string): boolean {
   return APPLICATION_NUMBER.test(value);
 }
 
-/** Identifies the visa office whose lists can settle a promise, such as `test-ie`. */
+/** Identifies the visa office whose lists can settle a promise, from the id in its settings. */
 export function sourceId(id: string): string {
   return labelledHash("arrivalpay/source/v1", ascii(id));
 }
