@@ -8,6 +8,14 @@ import { createWorlds, type World } from "./demo/world.ts";
 import { assertCodeOnTestnet, readDeployment } from "./lib/deployments.ts";
 
 const show: Print = (line) => console.log(line);
+const INTRODUCTION = `ArrivalPay demo on Stellar Testnet, with made-up people, lists and test money.
+
+A school promises a family to refund 25 TESTUSD if the visa is refused.
+An agent keeps the money ready in a contract, so that the family does not wait for the school.
+Three checkers read the official decision list, and two of them must confirm it.
+
+Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
+`;
 
 /** Runs an example out of sight and returns what it wrote, so that Ireland stays readable. */
 async function later(
@@ -26,7 +34,7 @@ async function later(
 async function run(): Promise<void> {
   const { wasmHash } = readDeployment();
   await assertCodeOnTestnet(wasmHash);
-  show("ArrivalPay demo on Stellar Testnet, with made-up people, lists and test money.");
+  show(INTRODUCTION);
   show("Creating accounts and contracts ...");
   const fees = new FeeBook();
   const plan = {
@@ -41,21 +49,32 @@ async function run(): Promise<void> {
       (print) => new Story(title, fees, print),
       (story) => tell(story, on),
     );
-  const czech = example("CZECHIA: the visa is approved", czechia, worlds.czechia);
+  const czech = example("EXAMPLE 2 · The visa is approved (Czechia)", czechia, worlds.czechia);
   const others = [
     czech,
-    example("EMPTY RESERVE: a refusal waits for money", emptyReserve, worlds.emptyReserve),
-    example("SHORT TIME LIMITS: rules that wait for days", shortTimes, worlds.shortTimes),
+    example(
+      "EXAMPLE 3 · The visa is refused, but the reserve is too low (Ireland)",
+      emptyReserve,
+      worlds.emptyReserve,
+    ),
+    example(
+      "EXAMPLE 4 · Rules that normally wait for days, with short time limits (Ireland)",
+      shortTimes,
+      worlds.shortTimes,
+    ),
   ];
   const timing = await ireland(
-    new Story("IRELAND: the visa is refused", fees, show),
+    new Story("EXAMPLE 1 · The visa is refused (Ireland)", fees, show),
     worlds.ireland,
   );
   // Starts only now, so that it cannot slow down the refund.
+  let untilNewSchool = 0;
   others.push(
     later(
-      (print) => new Story("FIRST DAYS: plain payments, no contract", fees, print, "firstDays"),
-      (story) => firstDays(story, worlds, visitors, czech),
+      (print) => new Story("FIRST DAYS · Plain payments, no contract", fees, print, "firstDays"),
+      async (story) => {
+        untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: czech });
+      },
     ),
   );
   show("The other examples are running at the same time. They follow here ...");
@@ -64,10 +83,14 @@ async function run(): Promise<void> {
     lines.forEach(show);
     if (error) throw error;
   }
-  summary(worlds, fees, timing);
+  summary(worlds, fees, { ...timing, untilNewSchool });
 }
 
-function summary(worlds: Record<string, World>, fees: FeeBook, timing: Timing): void {
+function summary(
+  worlds: Record<string, World>,
+  fees: FeeBook,
+  timing: Timing & { untilNewSchool: number },
+): void {
   show("\nRESULT: every example ended as it should.\n");
   show(
     `Family paid after            ${timing.untilPaid.toFixed(1)} s from the start of this command`,
@@ -75,6 +98,7 @@ function summary(worlds: Record<string, World>, fees: FeeBook, timing: Timing): 
   show(
     `                             ${timing.afterConfirmation.toFixed(1)} s from the second confirmation`,
   );
+  show(`Refund used at a new school  ${timing.untilNewSchool.toFixed(1)} s after it arrived`);
   show(`Whole demo                   ${process.uptime().toFixed(1)} s`);
   show("\nNetwork fees in test XLM");
   fees.lines().forEach(show);

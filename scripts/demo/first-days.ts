@@ -16,20 +16,30 @@ import { loadPlaces, seller } from "../lib/places.ts";
 import type { Story } from "./story.ts";
 import type { Visitors, World } from "./world.ts";
 
-/** The refunded family applies to a new school, and another student arrives and pays there. */
+/**
+ * The refunded family applies to a new school, and another student arrives and pays there. Returns
+ * the seconds between the refund and its use.
+ */
 export async function firstDays(
   story: Story,
   worlds: { ireland: World; czechia: World },
   visitors: Visitors,
-  approval: Promise<{ error?: Error }>,
-): Promise<void> {
+  { untilPaid, approval }: { untilPaid: number; approval: Promise<{ error?: Error }> },
+): Promise<number> {
   story.print("  The demo merchants are played by this demo. No real business is involved.");
-  await newApplication(story, worlds.ireland, visitors);
+  const untilUsed = (await newApplication(story, worlds.ireland, visitors)) - untilPaid;
+  story.print(
+    `  ${untilUsed.toFixed(0)} s after the refund arrived, it has paid for a new application.`,
+  );
   if ((await approval).error) throw new Error("The visa was not approved, so nobody travels.");
+  story.part("The student of example 2 has the visa and arrives");
   await arrival(story, worlds.czechia, visitors);
+  return untilUsed;
 }
 
-async function newApplication(story: Story, world: World, visitors: Visitors): Promise<void> {
+/** Returns when the new school was paid, in seconds since the start of the program. */
+async function newApplication(story: Story, world: World, visitors: Visitors): Promise<number> {
+  story.part("The family of example 1 applies to a new school with the money it got back");
   const family = world.client("family").session;
   const money = async () => ({
     "family (Ireland)": await visitors.balance(family.address),
@@ -40,10 +50,12 @@ async function newApplication(story: Story, world: World, visitors: Visitors): P
   const pay = () => payRequest(family, request, visitors.asset);
   const paid = pay();
   await story.sent("family", "The family pays the application fee from its refund", paid);
+  const paidAt = process.uptime();
   story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
 
   showAsPaid(story, "The family opens the same link again", await pay(), await paid);
   story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
+  return paidAt;
 }
 
 async function arrival(story: Story, world: World, visitors: Visitors): Promise<void> {

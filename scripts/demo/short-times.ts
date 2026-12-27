@@ -18,7 +18,9 @@ const until = (seconds: number) =>
 export async function shortTimes(story: Story, world: World): Promise<void> {
   const { client, money } = world;
   const { refused, other } = APPLICATIONS["test-ie"];
+  story.part("Getting ready (with only 10 in the reserve)");
   await prepareAgent(story, world, "10");
+  story.part("The promises and the decision");
   const unused = refundFile(world, "test-ie", other, (SHORT_TIMES.termMin + 15) / 86_400);
   await story.sent(
     "school",
@@ -38,16 +40,16 @@ export async function shortTimes(story: Story, world: World): Promise<void> {
     "The agent announces that it will take out 10",
     client("agent").announceWithdraw(ten),
   );
-  await story.refused("Taking it out at once", "TOO_EARLY", client("agent").withdraw(ten));
+  await story.blocked("Taking it out at once", "TOO_EARLY", client("agent").withdraw(ten));
   const list = await publishAfter(file);
   await confirmTwice(story, world, list);
   await story.sent(
     "caller of settle",
-    "A stranger proves the refusal: the reserve is too low",
+    "A stranger proves that the visa was refused: the reserve is too low",
     client("stranger").settle(file, list),
   );
   await until((await readPendingWithdrawal(world.contract))!.earliest);
-  await story.refused(
+  await story.blocked(
     "Taking money out while a family is waiting",
     "NOT_ENOUGH_MONEY",
     client("agent").withdraw(ten),

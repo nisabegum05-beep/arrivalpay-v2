@@ -67,6 +67,11 @@ export class Story {
     print(`\n${title}\n${"-".repeat(title.length)}`);
   }
 
+  /** Starts a part of the example. */
+  part(title: string): void {
+    this.print(`\n  ${title}`);
+  }
+
   /** Waits for a transaction and shows it only once it is confirmed. */
   async sent<T>(who: string, text: string, call: Promise<CallResult<T>>): Promise<T | undefined> {
     const result = await call;
@@ -76,16 +81,19 @@ export class Story {
     return result.value;
   }
 
-  /** Shows that the contract refuses a call. Nothing is sent, so there is no link. */
-  async refused(text: string, expected: SorobanErrorCode, call: Promise<unknown>): Promise<void> {
+  /**
+   * Shows that the contract blocks a call. Nothing is sent, so there is no link. The word "refused"
+   * is kept for visas.
+   */
+  async blocked(text: string, expected: SorobanErrorCode, call: Promise<unknown>): Promise<void> {
     try {
       await call;
     } catch (error) {
       if (!(error instanceof SorobanError) || error.code !== expected) throw error;
-      this.print(`  ✗ ${text}\n    Refused: ${error.message}`);
+      this.print(`  Blocked, as it should be: ${text}\n    ${error.message}`);
       return;
     }
-    throw new Error(`${text}: this should have been refused, but it was not.`);
+    throw new Error(`${text}: this should have been blocked, but it was not.`);
   }
 
   /** Shows what changed since the last call, after checking it against what must be true now. */
@@ -94,10 +102,11 @@ export class Story {
       if (now[who] !== amount)
         throw new Error(`The balance of the ${who} is ${now[who]}, but it should be ${amount}.`);
     const before = this.#money ?? now;
-    const changes = Object.entries(now).map(
-      ([who, amount]) => `${who} ${before[who] ?? amount} → ${amount}`,
-    );
-    this.print(`    TESTUSD:  ${changes.join("   ")}`);
+    const amounts = Object.entries(now).map(([who, amount]) => {
+      const earlier = before[who] ?? amount;
+      return earlier === amount ? `${who} ${amount}` : `${who} ${earlier} → ${amount}`;
+    });
+    this.print(`    TESTUSD:  ${amounts.join("   ")}`);
     this.#money = now;
   }
 }

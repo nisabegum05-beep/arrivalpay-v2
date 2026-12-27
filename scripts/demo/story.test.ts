@@ -30,16 +30,17 @@ describe("a step of the demo", () => {
     },
   );
 
-  it("shows a refusal only when it is the expected one", async () => {
+  it("shows a blocked call only when it is the expected one", async () => {
     const { story, output } = start();
     const refusal = () => Promise.reject(new SorobanError("OLD_LIST", "The list is too old."));
-    await story.refused("An old list", "OLD_LIST", refusal());
-    expect(output()).toMatch(/An old list.*\n.*The list is too old\./);
-    await expect(story.refused("An old list", "INVALID_PROOF", refusal())).rejects.toThrow(
+    await story.blocked("An old list", "OLD_LIST", refusal());
+    expect(output()).toMatch(/Blocked, as it should be: An old list\n +The list is too old\./);
+    expect(output()).not.toMatch(/Refused|✗/);
+    await expect(story.blocked("An old list", "INVALID_PROOF", refusal())).rejects.toThrow(
       "The list is too old.",
     );
-    await expect(story.refused("A bad row", "INVALID_PROOF", Promise.resolve())).rejects.toThrow(
-      /A bad row.*should have been refused/,
+    await expect(story.blocked("A bad row", "INVALID_PROOF", Promise.resolve())).rejects.toThrow(
+      /A bad row.*should have been blocked/,
     );
   });
 
@@ -48,7 +49,9 @@ describe("a step of the demo", () => {
     const before = { family: "0.00", reserve: "100.00", school: "100.00", agent: "0.00" };
     story.money(before, before);
     story.money({ ...before, family: "25.00", reserve: "75.00" }, { family: "25.00" });
-    expect(output()).toMatch(/family 0\.00 → 25\.00 +reserve 100\.00 → 75\.00/);
+    expect(output()).toMatch(
+      /family 0\.00 → 25\.00 +reserve 100\.00 → 75\.00 +school 100\.00 +agent 0\.00$/,
+    );
     expect(() => story.money(before, { family: "25.00" })).toThrow(/family.*0\.00.*25\.00/);
   });
 });
@@ -63,11 +66,12 @@ it("keeps the fees of the setup apart from daily use", () => {
   expect(text).toMatch(/total +0\.1500000 XLM/);
 });
 
-it("starts from the present balance of a holder that was not shown before", () => {
+it("shows a balance without an arrow when it did not change or was not shown before", () => {
   const { story, output } = start();
   story.money({ family: "25.00" }, {});
   story.money({ student: "0.00" }, {});
-  expect(output()).toMatch(/student 0\.00 → 0\.00/);
+  expect(output()).toMatch(/student 0\.00$/);
+  expect(output()).not.toContain("→");
 });
 
 it("books the first payments apart from the contract", async () => {
