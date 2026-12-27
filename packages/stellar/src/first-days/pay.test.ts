@@ -1,5 +1,5 @@
 import { Asset, type Horizon, Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
-import { createRequest, type PaymentRequest, requestHash } from "@arrivalpay/core";
+import { createRequest, type PaymentRequest, previewRequest, requestHash } from "@arrivalpay/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeHorizon, holder, type Payment } from "../../test/fixtures/fake-horizon.ts";
 import { fakeRpc, testSigner } from "../../test/fixtures/fake-rpc.ts";
@@ -252,6 +252,39 @@ describe("what is checked before the signature", () => {
     fakeHorizon({ accounts });
     fakeRpc({});
     await expect(settled(pay(session, { ...request, amount: "6" }))).rejects.toThrow(/damaged/);
+  });
+});
+
+describe("a student who asks the family for money", () => {
+  const ask = () =>
+    createRequest(
+      {
+        recipient: seller,
+        recipientName: "Made-up student",
+        amount: "15",
+        kind: "family-support",
+        description: "First weeks",
+      },
+      TEST_ASSET,
+    );
+
+  it("shows the family the full address of the student before it signs", () => {
+    expect(previewRequest(ask())).toMatchObject({
+      to: { address: seller, claimedName: "Made-up student" },
+      amount: "15.00",
+      purpose: { label: "Money from the family" },
+    });
+  });
+
+  it("gets the money once, however often the family presses Pay", async () => {
+    accounts[signer.address] = holder(signer.address, { balance: "40.0000000" });
+    fakeHorizon({ accounts });
+    const { send } = fakeRpc({});
+    const asked = ask();
+    await settled(Promise.all([pay(session, asked), pay(session, asked)]));
+    expect(send).toHaveBeenCalledTimes(1);
+    const tx = TransactionBuilder.fromXDR(signer.signed[0]!.xdr, network.passphrase);
+    expect(tx.operations[0]).toMatchObject({ destination: seller, amount: "15.0000000" });
   });
 });
 

@@ -5,6 +5,7 @@ export const PAYMENT_KINDS = {
   sim: "SIM card",
   food: "Food",
   "application-fee": "Application fee",
+  "family-support": "Money from the family",
 } as const;
 export type PaymentKind = keyof typeof PAYMENT_KINDS;
 
