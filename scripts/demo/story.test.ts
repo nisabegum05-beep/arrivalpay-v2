@@ -63,6 +63,23 @@ it("keeps the fees of the setup apart from daily use", () => {
   expect(text).toMatch(/total +0\.1500000 XLM/);
 });
 
+it("starts from the present balance of a holder that was not shown before", () => {
+  const { story, output } = start();
+  story.money({ family: "25.00" }, {});
+  story.money({ student: "0.00" }, {});
+  expect(output()).toMatch(/student 0\.00 → 0\.00/);
+});
+
+it("books the first payments apart from the contract", async () => {
+  const fees = new FeeBook();
+  const story = new Story("First days", fees, () => undefined, "firstDays");
+  const sent = { hash: HASH, state: "confirmed" as const, fee: "0.0000100" };
+  await story.sent("family", "The family pays", Promise.resolve(sent));
+  const [refunds, firstDays] = fees.lines().join("\n").split("First days");
+  expect(refunds).toMatch(/family +0\.0000000 XLM/);
+  expect(firstDays).toMatch(/family +0\.0000100 XLM\n +student +0\.0000000 XLM/);
+});
+
 it("names every party in daily use, also the family that pays nothing", () => {
   const fees = new FeeBook();
   fees.add("daily", "checker 1", "0.2000000");

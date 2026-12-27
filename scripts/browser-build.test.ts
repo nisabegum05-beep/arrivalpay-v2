@@ -61,7 +61,7 @@ it("builds both packages for a browser and runs them without Node's globals", as
   writeFileSync(
     join(folder, "run.mjs"),
     `for (const name of ["process", "Buffer", "global"]) globalThis[name] = undefined;
-    const { createRefundFile, listPeriod, parseRefundFile, readVisaList, refundFileText, resultFor, RefundClient } =
+    const { createRefundFile, createRequest, listPeriod, parseRefundFile, readRequest, readVisaList, refundFileText, requestHash, requestLink, resultFor, RefundClient } =
       await import("./${page}");
     const account = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7";
     const contract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
@@ -70,9 +70,13 @@ it("builds both packages for a browser and runs them without Node's globals", as
     const file = parseRefundFile(refundFileText(createRefundFile(office, terms)));
     const list = await readVisaList(office, new Uint8Array([${pdf.join()}]), listPeriod("2027-02-01", "2027-02-07"));
     new RefundClient(contract, { address: account, sign: () => Promise.reject() });
-    console.log("result:", resultFor(list, file.number));`,
+    const [asset, page] = [{ code: "TESTUSD", issuer: account }, "https://a.example/pay"];
+    const wanted = { recipient: account, recipientName: "Tram", kind: "transport", description: "Pass", amount: "6" };
+    const request = createRequest(wanted, asset);
+    const isSame = requestHash(readRequest(requestLink(request, page), page, asset)) === requestHash(request);
+    console.log("result:", resultFor(list, file.number), "request:", isSame);`,
   );
   const run = spawnSync(process.execPath, [join(folder, "run.mjs")], { encoding: "utf8" });
   expect(run.stderr).toBe("");
-  expect(run.stdout.trim()).toBe("result: Refused");
+  expect(run.stdout.trim()).toBe("result: Refused request: true");
 }, 60_000);

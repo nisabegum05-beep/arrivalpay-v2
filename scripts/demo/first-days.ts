@@ -1,0 +1,113 @@
+import {
+  createRequest,
+  type PaymentRequest,
+  previewRequest,
+  readRequest,
+  requestLink,
+} from "@arrivalpay/core";
+import {
+  findPayment,
+  type PaymentResult,
+  payRequest,
+  sendToStudent,
+  transactionUrl,
+} from "@arrivalpay/stellar";
+import { loadPlaces, seller } from "../lib/places.ts";
+import type { Story } from "./story.ts";
+import type { Visitors, World } from "./world.ts";
+
+/** The refunded family applies to a new school, and another student arrives and pays there. */
+export async function firstDays(
+  story: Story,
+  worlds: { ireland: World; czechia: World },
+  visitors: Visitors,
+  approval: Promise<{ error?: Error }>,
+): Promise<void> {
+  story.print("  The demo merchants are played by this demo. No real business is involved.");
+  await newApplication(story, worlds.ireland, visitors);
+  if ((await approval).error) throw new Error("The visa was not approved, so nobody travels.");
+  await arrival(story, worlds.czechia, visitors);
+}
+
+async function newApplication(story: Story, world: World, visitors: Visitors): Promise<void> {
+  const family = world.client("family").session;
+  const money = async () => ({
+    "family (Ireland)": await visitors.balance(family.address),
+    "new school": await visitors.balance(visitors.address("new school")),
+  });
+  story.money(await money(), { "family (Ireland)": "25.00", "new school": "0.00" });
+  const request = openLink(story, visitors, "dublin", "new-school", "new school");
+  const pay = () => payRequest(family, request, visitors.asset);
+  const paid = pay();
+  await story.sent("family", "The family pays the application fee from its refund", paid);
+  story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
+
+  showAsPaid(story, "The family opens the same link again", await pay(), await paid);
+  story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
+}
+
+async function arrival(story: Story, world: World, visitors: Visitors): Promise<void> {
+  const { asset, student } = visitors;
+  const family = world.client("family").session;
+  const money = async () => {
+    const holders = [family.address, student.address, ...addresses("tram", "phone shop")];
+    const [home, own, tram, shop] = await Promise.all(holders.map(visitors.balance));
+    return { "family (Czechia)": home!, student: own!, tram: tram!, "phone shop": shop! };
+  };
+  const addresses = (...who: ("tram" | "phone shop")[]) => who.map(visitors.address);
+  story.money(await money(), { "family (Czechia)": "40.00", student: "0.00" });
+  await story.sent(
+    "family",
+    "The family sends 15 to the student",
+    sendToStudent(family, student.address, "15", asset),
+  );
+  story.money(await money(), { "family (Czechia)": "25.00", student: "15.00" });
+
+  const ticket = openLink(story, visitors, "prague", "tram", "tram");
+  const [once, twice] = [0, 1].map(() => payRequest(student, ticket, asset));
+  await story.sent("student", "The student presses Pay twice: there is one payment", once!);
+  if ((await once!).hash !== (await twice!).hash) throw new Error("The ticket was paid twice.");
+  story.money(await money(), { student: "9.00", tram: "6.00" });
+  const search = await findPayment(ticket);
+  if (search.state !== "paid") throw new Error("The merchant cannot find the payment.");
+  story.print("  ✓ The demo merchant finds the payment by the hash of its request");
+
+  const card = openLink(story, visitors, "prague", "sim", "phone shop");
+  await story.sent("student", "The student buys a SIM card", payRequest(student, card, asset));
+  story.money(await money(), {
+    "family (Czechia)": "25.00",
+    student: "5.00",
+    tram: "6.00",
+    "phone shop": "4.00",
+  });
+}
+
+/** A demo merchant makes a link. Whoever opens it sees this before anything is signed. */
+function openLink(
+  story: Story,
+  { asset, address }: Visitors,
+  place: string,
+  id: string,
+  account: Parameters<Visitors["address"]>[0],
+): PaymentRequest {
+  const settings = loadPlaces();
+  const { name, kind, description, amount } = seller(settings, place, id);
+  const terms = { recipientName: name, kind, description, amount };
+  const made = createRequest({ recipient: address(account), ...terms }, asset);
+  const link = requestLink(made, settings.paymentPage);
+
+  const request = readRequest(link, settings.paymentPage, asset);
+  const { to, purpose, ...shown } = previewRequest(request);
+  const until = new Date(shown.expiresAt * 1000).toISOString().slice(0, 16).replace("T", " ");
+  story.print(`  ? A payment link asks for ${shown.amount} ${shown.asset}, valid until ${until} UTC
+    For:     ${purpose.label}, ${purpose.description}
+    Name:    "${to.claimedName}" (written by the merchant, not checked)
+    Account: ${to.address}`);
+  return request;
+}
+
+function showAsPaid(story: Story, text: string, again: PaymentResult, paid: PaymentResult): void {
+  if (!again.alreadyPaid || again.hash !== paid.hash)
+    throw new Error("The same request was paid twice.");
+  story.print(`  ✓ ${text}: it is already paid, nothing is sent\n    ${transactionUrl(paid.hash)}`);
+}

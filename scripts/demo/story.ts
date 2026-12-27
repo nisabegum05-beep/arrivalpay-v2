@@ -8,13 +8,14 @@ import {
 } from "@arrivalpay/stellar";
 
 export type Print = (line: string) => void;
-/** Balances in TESTUSD, as shown. */
-export type Money = { family: string; reserve: string; school: string; agent: string };
-type FeeKind = "setup" | "daily";
+/** Balances in TESTUSD by holder, as shown and in the order in which they are shown. */
+export type Balances = Record<string, string>;
+type FeeKind = "setup" | "daily" | "firstDays";
 
 const FEE_TITLES: Record<FeeKind, string> = {
   setup: "Setup, once for each contract",
   daily: "Daily use, all examples together",
+  firstDays: "First days, plain payments without the contract",
 };
 /** Everyone in daily use, in this order. Who paid nothing is shown too: that is a result as well. */
 const DAILY_PARTIES = [
@@ -26,12 +27,15 @@ const DAILY_PARTIES = [
   "caller of settle",
   "caller of expire",
 ];
+const FIRST_DAYS_PARTIES = ["family", "student"];
+const nothingYet = (parties: string[]) => new Map(parties.map((who) => [who, 0n]));
 
 /** What each party paid to the network, with the setup apart from daily use. */
 export class FeeBook {
   readonly #fees: Record<FeeKind, Map<string, bigint>> = {
     setup: new Map(),
-    daily: new Map(DAILY_PARTIES.map((who) => [who, 0n])),
+    daily: nothingYet(DAILY_PARTIES),
+    firstDays: nothingYet(FIRST_DAYS_PARTIES),
   };
 
   add(kind: FeeKind, who: string, fee: string): void {
@@ -41,7 +45,7 @@ export class FeeBook {
 
   lines(): string[] {
     const line = (who: string, fee: bigint) => `  ${who.padEnd(24)} ${formatAmount(fee)} XLM`;
-    return (["setup", "daily"] as const).flatMap((kind) => {
+    return (["setup", "daily", "firstDays"] as const).flatMap((kind) => {
       const fees = [...this.#fees[kind]];
       const total = fees.reduce((sum, [, fee]) => sum + fee, 0n);
       return [FEE_TITLES[kind], ...fees.map(([who, fee]) => line(who, fee)), line("total", total)];
@@ -53,9 +57,11 @@ export class FeeBook {
 export class Story {
   readonly print: Print;
   readonly fees: FeeBook;
-  #money: Money | undefined;
+  readonly #feeKind: FeeKind;
+  #money: Balances | undefined;
 
-  constructor(title: string, fees: FeeBook, print: Print) {
+  constructor(title: string, fees: FeeBook, print: Print, feeKind: FeeKind = "daily") {
+    this.#feeKind = feeKind;
     this.print = print;
     this.fees = fees;
     print(`\n${title}\n${"-".repeat(title.length)}`);
@@ -65,7 +71,7 @@ export class Story {
   async sent<T>(who: string, text: string, call: Promise<CallResult<T>>): Promise<T | undefined> {
     const result = await call;
     confirmed(text, result);
-    this.fees.add("daily", who, result.fee ?? "0");
+    this.fees.add(this.#feeKind, who, result.fee ?? "0");
     this.print(`  ✓ ${text}\n    ${transactionUrl(result.hash)}`);
     return result.value;
   }
@@ -83,16 +89,15 @@ export class Story {
   }
 
   /** Shows what changed since the last call, after checking it against what must be true now. */
-  money(now: Money, expected: Partial<Money>): void {
+  money(now: Balances, expected: Balances): void {
     for (const [who, amount] of Object.entries(expected))
-      if (now[who as keyof Money] !== amount)
-        throw new Error(
-          `The balance of the ${who} is ${now[who as keyof Money]}, but it should be ${amount}.`,
-        );
+      if (now[who] !== amount)
+        throw new Error(`The balance of the ${who} is ${now[who]}, but it should be ${amount}.`);
     const before = this.#money ?? now;
-    const change = (who: keyof Money) => `${who} ${before[who]} → ${now[who]}`;
-    const names = ["family", "reserve", "school", "agent"] as const;
-    this.print(`    TESTUSD:  ${names.map(change).join("   ")}`);
+    const changes = Object.entries(now).map(
+      ([who, amount]) => `${who} ${before[who] ?? amount} → ${amount}`,
+    );
+    this.print(`    TESTUSD:  ${changes.join("   ")}`);
     this.#money = now;
   }
 }

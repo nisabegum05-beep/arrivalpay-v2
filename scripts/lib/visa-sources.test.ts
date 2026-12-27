@@ -4,6 +4,7 @@ import { basename, join, resolve } from "node:path";
 import { isRowInList, LIST_READERS, listPeriod, merkleProof, readVisaList } from "@arrivalpay/core";
 import type { ListReader, ListRow } from "@arrivalpay/core";
 import { describe, expect, it } from "vitest";
+import { loadPlaces } from "./places.ts";
 import { loadVisaSource, SOURCES_FOLDER } from "./visa-sources.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -73,12 +74,13 @@ describe("a new country", () => {
     }
   });
 
-  it("needs no change elsewhere: shared code names no country, office or reader", () => {
+  it("needs no change elsewhere: shared code names no country, city, office or reader", () => {
     const names = ids
       .map((id) => loadVisaSource(id))
       .flatMap((s) => [s.id, s.country, s.reader, ...(s.officeInFile ? [s.officeInFile] : [])]);
     // Adjectives do not contain the name of the country, so they are listed here.
-    const words = [...new Set([...names, "Irish", "Czech"])];
+    const cities = loadPlaces().places.map(({ id }) => id);
+    const words = [...new Set([...names, ...cities, "Irish", "Czech"])];
     const isShared = (path: string) =>
       /\.(ts|rs)$/.test(path) &&
       !/\.test\.ts$|\/test\/|\/sources\/readers\/|node_modules/.test(path);

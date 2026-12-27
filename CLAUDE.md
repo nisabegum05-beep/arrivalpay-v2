@@ -33,14 +33,15 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 
 ## Folders
 
-| Folder                 | What belongs there                                       |
-| ---------------------- | -------------------------------------------------------- |
-| `contracts/arrivalpay` | The Soroban contract                                     |
-| `packages/core`        | Pure logic: no network, no Node API, runs in a browser   |
-| `packages/stellar`     | Everything that talks to the network. Runs in a browser  |
-| `scripts`              | Thin commands. They call the packages, no business rules |
-| `config/sources`       | One settings file for each visa office                   |
-| `test-vectors`         | Expected hashes that the Rust and TypeScript tests share |
+| Folder                   | What belongs there                                       |
+| ------------------------ | -------------------------------------------------------- |
+| `contracts/arrivalpay`   | The Soroban contract                                     |
+| `packages/core`          | Pure logic: no network, no Node API, runs in a browser   |
+| `packages/stellar`       | Everything that talks to the network. Runs in a browser  |
+| `scripts`                | Thin commands. They call the packages, no business rules |
+| `config/sources`         | One settings file for each visa office                   |
+| `config/first-days.json` | Example cities and demo merchants for the first payments |
+| `test-vectors`           | Expected hashes that the Rust and TypeScript tests share |
 
 ## Import direction
 
@@ -65,6 +66,9 @@ the contract. `docs/ORIGIN.md` lists the files that come from the earlier Arriva
   `Signer`. `scripts/browser-build.test.ts` builds them for a browser and runs the result.
 - Send contract calls through `SigningSession`. After any doubt it looks for the transaction on chain
   and sends nothing new until the result is known.
+- A payment request is paid only after a finished search for its hash on chain. `unchecked` never means
+  "not paid". Never change what `requestHash` covers: earlier payments are found by it.
+- The name in a payment request is what its maker wrote. Show it with the full address, never as checked.
 - The demo calls the contract only through `RefundClient`. A step that is not confirmed, or a balance
   that is not the expected one, stops it with exit code 1.
 - `~/.arrivalpay-keys/` holds the keys of the lasting contracts. Nothing reads or prints it.
@@ -85,6 +89,7 @@ Official lists are only read from memory or from a path outside the repository. 
 download them. An application that is not in a list has no decision: never treat it as a refusal.
 
 What is particular to a country lives in its settings file and its reader in
-`packages/core/src/sources/readers`. A test fails if other package code names a country.
+`packages/core/src/sources/readers`. A test fails if other package code names a country or a city of
+`config/first-days.json`.
 
 Errors name the position of a row, never its number. Tests use made-up numbers only.

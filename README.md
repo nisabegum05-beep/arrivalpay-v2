@@ -5,7 +5,7 @@ their keys in memory and uses made-up people, lists and test money.
 
 ```sh
 npm ci
-npm run demo                    # four examples on Stellar Testnet, about two minutes
+npm run demo                    # refunds and first payments on Stellar Testnet, about two minutes
 npm run check:ankara            # check one row of a real published list against the contract
 ```
 

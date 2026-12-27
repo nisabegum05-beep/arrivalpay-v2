@@ -19,7 +19,7 @@ const DAY = 86_400;
 export async function czechia(story: Story, world: World): Promise<void> {
   const { client, money } = world;
   await prepareAgent(story, world);
-  story.money(await money(), { family: "0.00", reserve: "100.00" });
+  story.money(await money(), { family: "40.00", reserve: "100.00" });
   const file = refundFile(world, "test-cz", APPLICATIONS["test-cz"].approved);
   await story.sent(
     "school",
@@ -45,7 +45,7 @@ export async function czechia(story: Story, world: World): Promise<void> {
     client("stranger").settle(file, own),
   );
   await expectStatus(world, file, "Closed");
-  story.money(await money(), { family: "0.00", reserve: "100.00", school: "100.00" });
+  story.money(await money(), { family: "40.00", reserve: "100.00", school: "100.00" });
 }
 
 /** A refusal is never lost: it is recorded with too little money and paid once there is enough. */
