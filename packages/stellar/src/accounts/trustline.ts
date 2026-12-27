@@ -2,17 +2,16 @@ import { Asset, Operation, TransactionBuilder, type Horizon } from "@stellar/ste
 import { formatAmount, type IssuedAsset, parseAmount } from "@arrivalpay/core";
 import { httpStatus, safeError, StellarError } from "../errors/stellar-error.ts";
 import { horizon } from "../network/horizon.ts";
+import type { PreparedInvocation } from "../network/invocations.ts";
 import { network } from "../network/testnet.ts";
+import { transactionHash } from "../network/transactions.ts";
 import { assertAddress, readAccount } from "./account.ts";
 
-export type TrustlineQuote = {
-  kind: "trustline";
-  xdr: string;
-  fee: string;
+/** Ready to sign, for `SigningSession.send`. */
+export type PreparedTrustline = PreparedInvocation & {
+  /** How much more XLM the account must keep from then on. */
   reserve: string;
   limit: string;
-  expiresAt: number;
-  address: string;
 };
 export const TRUSTLINE_LIMIT = "1000000.0000000";
 
@@ -21,7 +20,7 @@ export function buildTrustline(
   asset: IssuedAsset,
   baseReserve: number,
   fee: number,
-): TrustlineQuote {
+): PreparedTrustline {
   const snapshot = readAccount(account, asset);
   if (snapshot.assetAccess !== "missing")
     throw new StellarError(
@@ -61,20 +60,22 @@ export function buildTrustline(
     .setTimeout(180)
     .build();
   return {
-    kind: "trustline",
+    method: "open trustline",
     xdr: transaction.toXDR(),
+    sourceAddress: snapshot.address,
+    hash: transactionHash(transaction),
+    expected: undefined,
     fee: formatAmount(BigInt(fee)),
     reserve: formatAmount(BigInt(baseReserve)),
     limit: TRUSTLINE_LIMIT,
     expiresAt: Number(transaction.timeBounds?.maxTime),
-    address: snapshot.address,
   };
 }
 
 export async function prepareTrustline(
   address: string,
   asset: IssuedAsset,
-): Promise<TrustlineQuote> {
+): Promise<PreparedTrustline> {
   assertAddress(address);
   try {
     const [account, ledgers, fee] = await Promise.all([

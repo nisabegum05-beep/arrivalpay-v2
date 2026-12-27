@@ -1,11 +1,32 @@
 import { Asset, Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SigningSession } from "../network/session.ts";
 import { network } from "../network/testnet.ts";
+import { fakeHorizon } from "../../test/fixtures/fake-horizon.ts";
+import { fakeRpc, testSigner } from "../../test/fixtures/fake-rpc.ts";
 import { accountFixture, assetFixture, TEST_ASSET } from "../../test/fixtures/stellar-account.ts";
-import { buildTrustline } from "./trustline.ts";
+import { buildTrustline, prepareTrustline } from "./trustline.ts";
 import { transactionHash, verifySignedTransaction } from "../network/transactions.ts";
 
+afterEach(() => vi.restoreAllMocks());
+
 describe("trustline safety", () => {
+  it("is signed and sent through the session of the account", async () => {
+    const signer = testSigner();
+    fakeRpc({});
+    fakeHorizon({ accounts: { [signer.address]: accountFixture(signer.address) } });
+    const session = new SigningSession(signer);
+    const result = await session.send(() => prepareTrustline(signer.address, TEST_ASSET));
+    expect(result.state).toBe("confirmed");
+    expect(signer.signed).toHaveLength(1);
+    expect(signer.signed[0]).toMatchObject({
+      method: "open trustline",
+      sourceAddress: signer.address,
+      hash: result.hash,
+      fee: "0.0000100",
+      reserve: "0.5000000",
+    });
+  });
   it("builds only the expected changeTrust operation and verifies its wallet signature", () => {
     const key = Keypair.random();
     const quote = buildTrustline(accountFixture(key.publicKey()), TEST_ASSET, 5_000_000, 100);
