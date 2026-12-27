@@ -1,0 +1,59 @@
+# ArrivalPay v2
+
+A Soroban contract and the TypeScript modules that use it. Everything runs on Stellar testnet.
+
+## Commands
+
+| Command                                     | What it does                                        |
+| ------------------------------------------- | --------------------------------------------------- |
+| `npm ci`                                    | Install the exact locked dependencies               |
+| `npm run check`                             | Format, lint, types and TypeScript tests            |
+| `npm run format`                            | Rewrite files in the project format                 |
+| `npm run scan:secrets`                      | Fail if a staged or working file holds a secret key |
+| `cargo fmt --check`                         | Rust format                                         |
+| `cargo clippy --all-targets -- -D warnings` | Rust lint                                           |
+| `cargo test`                                | Contract tests                                      |
+| `stellar contract build`                    | Build the contract to Wasm                          |
+
+Before each commit `npm run check`, `cargo test` and `npm run scan:secrets` must pass.
+
+### Tools
+
+- Node 24 or newer. It runs the `.ts` files directly, so relative imports end in `.ts` and there
+  are no enums or parameter properties.
+- `cargo` must come from rustup, which reads the pinned version in `rust-toolchain.toml`. With
+  Homebrew: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`.
+- Stellar CLI 30.0.1. The SDK refuses to build Wasm with an older CLI or with plain `cargo build`.
+
+## Folders
+
+| Folder                 | What belongs there                                       |
+| ---------------------- | -------------------------------------------------------- |
+| `contracts/arrivalpay` | The Soroban contract                                     |
+| `packages/core`        | Pure logic: no network, no Node API, runs in a browser   |
+| `packages/stellar`     | Everything that talks to the network                     |
+| `scripts`              | Thin commands. They call the packages, no business rules |
+
+## Import direction
+
+`scripts` → `packages/stellar` → `packages/core`, never the other way. Inside `packages/stellar`,
+`refund` and `first-days` do not import each other; shared code belongs in `accounts` or `network`.
+ESLint enforces this and `scripts/boundaries.test.ts` tests the rules.
+
+## Code rules
+
+- Amounts are `bigint` in the smallest unit (1 = 10,000,000). No floating point for money.
+- Comments explain why, not what. Numbers and durations have a name.
+- Add a dependency only when it is used, with an exact version.
+- Write the test first. Do not change an expected result to make a test pass.
+
+## Privacy
+
+These never go into the repository, logs, error messages or test output:
+
+- secret keys and `.env` files
+- official visa decision files or text taken from them
+- real application numbers, or the leaf or proof of a real row: a short number is easy to
+  recover from its hash
+
+Errors name the position of a row, never its number. Tests use made-up numbers only.
