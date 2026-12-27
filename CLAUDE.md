@@ -44,7 +44,8 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 `core` may use only the
 `@stellar/stellar-sdk/base` part of the SDK, which has no network clients. ESLint enforces this and `scripts/boundaries.test.ts` tests the rules.
 
-`docs/ORIGIN.md` lists the files that come from the earlier ArrivalPAY project.
+`docs/CONTRACT.md` has the permissions, states and errors of the contract. Change it together with
+the contract. `docs/ORIGIN.md` lists the files that come from the earlier ArrivalPAY project.
 
 ## Code rules
 
