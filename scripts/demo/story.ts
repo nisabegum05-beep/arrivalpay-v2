@@ -1,0 +1,105 @@
+import { formatAmount, parseAmount } from "@arrivalpay/core";
+import {
+  type CallResult,
+  type InvocationResult,
+  SorobanError,
+  type SorobanErrorCode,
+  transactionUrl,
+} from "@arrivalpay/stellar";
+
+export type Print = (line: string) => void;
+/** Balances in TESTUSD, as shown. */
+export type Money = { family: string; reserve: string; school: string; agent: string };
+type FeeKind = "setup" | "daily";
+
+const FEE_TITLES: Record<FeeKind, string> = {
+  setup: "Setup, once for each contract",
+  daily: "Daily use, all examples together",
+};
+/** Everyone in daily use, in this order. Who paid nothing is shown too: that is a result as well. */
+const DAILY_PARTIES = [
+  "family",
+  "school",
+  "agent",
+  "checker 1",
+  "checker 2",
+  "caller of settle",
+  "caller of expire",
+];
+
+/** What each party paid to the network, with the setup apart from daily use. */
+export class FeeBook {
+  readonly #fees: Record<FeeKind, Map<string, bigint>> = {
+    setup: new Map(),
+    daily: new Map(DAILY_PARTIES.map((who) => [who, 0n])),
+  };
+
+  add(kind: FeeKind, who: string, fee: string): void {
+    const fees = this.#fees[kind];
+    fees.set(who, (fees.get(who) ?? 0n) + parseAmount(fee));
+  }
+
+  lines(): string[] {
+    const line = (who: string, fee: bigint) => `  ${who.padEnd(24)} ${formatAmount(fee)} XLM`;
+    return (["setup", "daily"] as const).flatMap((kind) => {
+      const fees = [...this.#fees[kind]];
+      const total = fees.reduce((sum, [, fee]) => sum + fee, 0n);
+      return [FEE_TITLES[kind], ...fees.map(([who, fee]) => line(who, fee)), line("total", total)];
+    });
+  }
+}
+
+/** Tells one example step by step. A step that did not happen as expected stops the demo. */
+export class Story {
+  readonly print: Print;
+  readonly fees: FeeBook;
+  #money: Money | undefined;
+
+  constructor(title: string, fees: FeeBook, print: Print) {
+    this.print = print;
+    this.fees = fees;
+    print(`\n${title}\n${"-".repeat(title.length)}`);
+  }
+
+  /** Waits for a transaction and shows it only once it is confirmed. */
+  async sent<T>(who: string, text: string, call: Promise<CallResult<T>>): Promise<T | undefined> {
+    const result = await call;
+    confirmed(text, result);
+    this.fees.add("daily", who, result.fee ?? "0");
+    this.print(`  ✓ ${text}\n    ${transactionUrl(result.hash)}`);
+    return result.value;
+  }
+
+  /** Shows that the contract refuses a call. Nothing is sent, so there is no link. */
+  async refused(text: string, expected: SorobanErrorCode, call: Promise<unknown>): Promise<void> {
+    try {
+      await call;
+    } catch (error) {
+      if (!(error instanceof SorobanError) || error.code !== expected) throw error;
+      this.print(`  ✗ ${text}\n    Refused: ${error.message}`);
+      return;
+    }
+    throw new Error(`${text}: this should have been refused, but it was not.`);
+  }
+
+  /** Shows what changed since the last call, after checking it against what must be true now. */
+  money(now: Money, expected: Partial<Money>): void {
+    for (const [who, amount] of Object.entries(expected))
+      if (now[who as keyof Money] !== amount)
+        throw new Error(
+          `The balance of the ${who} is ${now[who as keyof Money]}, but it should be ${amount}.`,
+        );
+    const before = this.#money ?? now;
+    const change = (who: keyof Money) => `${who} ${before[who]} → ${now[who]}`;
+    const names = ["family", "reserve", "school", "agent"] as const;
+    this.print(`    TESTUSD:  ${names.map(change).join("   ")}`);
+    this.#money = now;
+  }
+}
+
+/** Throws unless the transaction is known to have succeeded. */
+export function confirmed(text: string, { state, message, hash }: InvocationResult): void {
+  if (state === "confirmed") return;
+  const reason = message ?? "The result is not known.";
+  throw new Error(`${text}: ${reason} Transaction ${hash}`);
+}

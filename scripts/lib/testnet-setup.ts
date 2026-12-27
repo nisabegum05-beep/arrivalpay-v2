@@ -1,60 +1,114 @@
-import { type IssuedAsset } from "@arrivalpay/core";
+import type { IssuedAsset } from "@arrivalpay/core";
 import {
-  horizon,
-  network,
   type InvocationResult,
+  network,
   type Signer,
   SigningSession,
+  sorobanServer,
+  submitInvocation,
+  VALID_FOR_SECONDS,
 } from "@arrivalpay/stellar";
-import { Asset, type Keypair, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
+import {
+  Account,
+  Asset,
+  type Keypair,
+  Operation,
+  type Transaction,
+  TransactionBuilder,
+} from "@stellar/stellar-sdk";
 
 const FRIENDBOT_TIMEOUT_MS = 45_000;
-const VALID_FOR_SECONDS = 60;
+const FRIENDBOT_TRIES = 3;
+const ASK_AGAIN_MS = 3_000;
 /** Above the minimum, so that a busy Testnet does not hold up the setup. */
-const SETUP_FEE_STROOPS = "10000";
+const FEE_PER_OPERATION = "10000";
+/** Friendbot gives 10,000. Enough for the rent of the contract code, which can reach 40 XLM. */
+const STARTING_XLM = "200";
 const TRUSTLINE_LIMIT = "1000000";
 
-type ClassicOperation = ReturnType<typeof Operation.payment>;
+type AskFriendbot = (address: string, options: RequestInit) => Promise<Response>;
+export type Accounts = {
+  /** Already funded. Creates and pays for all others. */
+  funder: Keypair;
+  issuer: Keypair;
+  assetCode: string;
+  /** Accounts that can hold the asset, with what each one starts with. */
+  holders: { key: Keypair; amount: string }[];
+  others: Keypair[];
+};
 
-/** Creates the account on Testnet and gives it free test XLM. */
-export async function fundAccount(address: string): Promise<void> {
-  const response = await fetch(`${network.friendbotUrl}?addr=${address}`, {
-    signal: AbortSignal.timeout(FRIENDBOT_TIMEOUT_MS),
-  });
-  if (!response.ok) throw new Error(`Friendbot could not fund the account: ${response.status}.`);
-}
-
-/** Lets the account hold the asset. */
-export function openTrustline(account: Keypair, asset: IssuedAsset): Promise<string> {
-  const limit = TRUSTLINE_LIMIT;
-  return submitClassic(account, Operation.changeTrust({ asset: toSdkAsset(asset), limit }));
-}
-
-/** Creates new units of the test asset in the destination account. Only the issuer can do this. */
-export function issueAsset(
-  issuer: Keypair,
-  asset: IssuedAsset,
-  destination: string,
-  amount: string,
-): Promise<string> {
-  return submitClassic(
-    issuer,
-    Operation.payment({ destination, asset: toSdkAsset(asset), amount }),
+/** Creates one account on Testnet with free test XLM. */
+export async function fundAccount(
+  address: string,
+  ask: AskFriendbot = fetch,
+  pauseMs = ASK_AGAIN_MS,
+): Promise<void> {
+  let reason = "no answer";
+  for (let attempt = 1; attempt <= FRIENDBOT_TRIES; attempt++) {
+    const answer = await ask(`${network.friendbotUrl}?addr=${address}`, {
+      signal: AbortSignal.timeout(FRIENDBOT_TIMEOUT_MS),
+    }).catch(() => undefined);
+    if (answer?.ok) return;
+    if (answer) reason = `HTTP ${answer.status}`;
+    await new Promise((resolve) => setTimeout(resolve, pauseMs));
+  }
+  throw new Error(
+    `Friendbot, which gives out free test XLM, could not create an account (${reason}). Try again in a few minutes.`,
   );
+}
+
+/** One transaction for all accounts, because Friendbot limits how often it can be asked. */
+export async function createAccounts(accounts: Accounts): Promise<InvocationResult> {
+  const { funder } = accounts;
+  const source = await sorobanServer.getAccount(funder.publicKey());
+  const xdr = accountsTransaction(source.sequenceNumber(), accounts);
+  const { timeBounds } = TransactionBuilder.fromXDR(xdr, network.passphrase) as Transaction;
+  const expiresAt = Number(timeBounds?.maxTime);
+  return submitInvocation({ xdr, sourceAddress: funder.publicKey(), expiresAt }, xdr);
+}
+
+/** Signed by everyone who gets a trustline, by the issuer and by the funder. */
+export function accountsTransaction(
+  sequence: string,
+  { funder, issuer, assetCode, holders, others }: Accounts,
+): string {
+  const asset = new Asset(assetCode, issuer.publicKey());
+  const builder = new TransactionBuilder(new Account(funder.publicKey(), sequence), {
+    fee: FEE_PER_OPERATION,
+    networkPassphrase: network.passphrase,
+  }).setTimeout(VALID_FOR_SECONDS);
+  for (const key of [issuer, ...holders.map((holder) => holder.key), ...others])
+    builder.addOperation(
+      Operation.createAccount({ destination: key.publicKey(), startingBalance: STARTING_XLM }),
+    );
+  for (const { key } of holders)
+    builder.addOperation(
+      Operation.changeTrust({ asset, limit: TRUSTLINE_LIMIT, source: key.publicKey() }),
+    );
+  for (const { key, amount } of holders.filter((holder) => holder.amount !== "0"))
+    builder.addOperation(
+      Operation.payment({
+        destination: key.publicKey(),
+        asset,
+        amount,
+        source: issuer.publicKey(),
+      }),
+    );
+  const transaction = builder.build();
+  transaction.sign(funder, issuer, ...holders.map((holder) => holder.key));
+  return transaction.toXDR();
 }
 
 /**
  * Deploys the token contract of the asset. A new asset has no contract until someone does this
  * once, and our contract cannot move the asset without it.
  */
-export async function deployAssetContract(
-  payer: Keypair,
-  asset: IssuedAsset,
-): Promise<InvocationResult & { contractId: string }> {
+export function deployAssetContract(payer: Keypair, asset: IssuedAsset): Promise<InvocationResult> {
   const session = new SigningSession(keypairSigner(payer));
-  const operation = Operation.createStellarAssetContract({ asset: toSdkAsset(asset) });
-  const result = await session.run("create asset contract", operation);
-  return { ...result, contractId: toSdkAsset(asset).contractId(network.passphrase) };
+  const operation = Operation.createStellarAssetContract({
+    asset: new Asset(asset.code, asset.issuer),
+  });
+  return session.run("create asset contract", operation);
 }
 
 /** Signs with a key that a script holds in memory. A web page passes its wallet instead. */
@@ -67,21 +121,4 @@ export function keypairSigner(key: Keypair): Signer {
       return Promise.resolve(transaction.toXDR());
     },
   };
-}
-
-async function submitClassic(signer: Keypair, operation: ClassicOperation): Promise<string> {
-  const source = await horizon.loadAccount(signer.publicKey());
-  const transaction = new TransactionBuilder(source, {
-    fee: SETUP_FEE_STROOPS,
-    networkPassphrase: network.passphrase,
-  })
-    .addOperation(operation)
-    .setTimeout(VALID_FOR_SECONDS)
-    .build();
-  transaction.sign(signer);
-  return (await horizon.submitTransaction(transaction)).hash;
-}
-
-function toSdkAsset(asset: IssuedAsset): Asset {
-  return new Asset(asset.code, asset.issuer);
 }

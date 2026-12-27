@@ -150,3 +150,7 @@ stellar contract extend --id <CONTRACT_ID> --key-xdr "$KEY" --ledgers-to-extend 
 The other records use the same command with the keys
 `{"vec":[{"symbol":"School"},{"address":"<SCHOOL>"}]}` and
 `{"vec":[{"symbol":"List"},{"bytes":"<LIST_ID>"}]}`.
+
+The contract in `config/deployments.testnet.json` was deployed on 27 December 2026. Its code, its
+instance and its list stay stored until about 25 June 2027 without a renewal. `setup:testnet` prints
+these days; they are estimates, because a ledger does not always take five seconds.

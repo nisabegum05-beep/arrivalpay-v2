@@ -4,17 +4,20 @@ A Soroban contract and the TypeScript modules that use it. Everything runs on St
 
 ## Commands
 
-| Command                                                                                  | What it does                                        |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `npm ci`                                                                                 | Install the exact locked dependencies               |
-| `npm run check`                                                                          | Format, lint, types and TypeScript tests            |
-| `npm run format`                                                                         | Rewrite files in the project format                 |
-| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number   |
-| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key |
-| `cargo fmt --check`                                                                      | Rust format                                         |
-| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                           |
-| `cargo test --locked`                                                                    | Contract tests                                      |
-| `stellar contract build --locked`                                                        | Build the contract to Wasm                          |
+| Command                                                                                  | What it does                                                                              |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `npm ci`                                                                                 | Install the exact locked dependencies                                                     |
+| `npm run check`                                                                          | Format, lint, types and TypeScript tests                                                  |
+| `npm run format`                                                                         | Rewrite files in the project format                                                       |
+| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                         |
+| `npm run demo`                                                                           | Run the four examples on Testnet. Needs no `.env`, key or Rust                            |
+| `npm run check:ankara`                                                                   | Check a row of the published Ankara list on chain, without showing it                     |
+| `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json` |
+| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                       |
+| `cargo fmt --check`                                                                      | Rust format                                                                               |
+| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                 |
+| `cargo test --locked`                                                                    | Contract tests                                                                            |
+| `stellar contract build --locked`                                                        | Build the contract to Wasm                                                                |
 
 Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secrets` must pass.
 
@@ -62,6 +65,9 @@ the contract. `docs/ORIGIN.md` lists the files that come from the earlier Arriva
   `Signer`. `scripts/browser-build.test.ts` builds them for a browser and runs the result.
 - Send contract calls through `SigningSession`. After any doubt it looks for the transaction on chain
   and sends nothing new until the result is known.
+- The demo calls the contract only through `RefundClient`. A step that is not confirmed, or a balance
+  that is not the expected one, stops it with exit code 1.
+- `~/.arrivalpay-keys/` holds the keys of the lasting contracts. Nothing reads or prints it.
 - Every error of the contract has a sentence in `packages/stellar/src/errors/contract-error.ts`.
 
 ## Privacy

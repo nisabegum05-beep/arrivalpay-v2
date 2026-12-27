@@ -1,0 +1,89 @@
+import { parseAmount } from "@arrivalpay/core";
+import { readPromise } from "@arrivalpay/stellar";
+import { prepareAgent } from "./ireland.ts";
+import {
+  APPLICATIONS,
+  confirmTwice,
+  now,
+  publishAfter,
+  publish,
+  refundFile,
+  withRow,
+} from "./made-up.ts";
+import type { Story } from "./story.ts";
+import type { World } from "./world.ts";
+
+const DAY = 86_400;
+
+/** Another country: its own list closes the promise, and a list of another office does not count. */
+export async function czechia(story: Story, world: World): Promise<void> {
+  const { client, money } = world;
+  await prepareAgent(story, world);
+  story.money(await money(), { family: "0.00", reserve: "100.00" });
+  const file = refundFile(world, "test-cz", APPLICATIONS["test-cz"].approved);
+  await story.sent(
+    "school",
+    "The school promises to refund 25",
+    client("school").signPromise(file),
+  );
+
+  const start = now() - 60;
+  const irish = await publish("test-ie", start, start + DAY);
+  await confirmTwice(story, world, irish);
+  const mixed = withRow(irish, { number: file.number, result: "Refused" });
+  await story.refused(
+    "A list of the Irish office",
+    "WRONG_SOURCE",
+    client("stranger").settle(file, mixed),
+  );
+
+  const own = await publishAfter(file);
+  await confirmTwice(story, world, own);
+  await story.sent(
+    "caller of settle",
+    "A stranger proves the approval",
+    client("stranger").settle(file, own),
+  );
+  await expectStatus(world, file, "Closed");
+  story.money(await money(), { family: "0.00", reserve: "100.00", school: "100.00" });
+}
+
+/** A refusal is never lost: it is recorded with too little money and paid once there is enough. */
+export async function emptyReserve(story: Story, world: World): Promise<void> {
+  const { client, money } = world;
+  await prepareAgent(story, world, "10");
+  const file = refundFile(world, "test-ie", APPLICATIONS["test-ie"].refused);
+  await story.sent(
+    "school",
+    "The school promises to refund 25",
+    client("school").signPromise(file),
+  );
+  const list = await publishAfter(file);
+  await confirmTwice(story, world, list);
+  story.money(await money(), { family: "0.00", reserve: "10.00" });
+
+  await story.sent(
+    "caller of settle",
+    "A stranger proves the refusal: it is recorded, not paid yet",
+    client("stranger").settle(file, list),
+  );
+  await expectStatus(world, file, "OwedToFamily");
+  story.money(await money(), { family: "0.00", reserve: "10.00" });
+  await story.sent("agent", "The agent adds 90", client("agent").deposit(parseAmount("90")));
+  await story.sent(
+    "caller of settle",
+    "The same proof again: now the family is paid",
+    client("stranger").settle(file, list),
+  );
+  story.money(await money(), { family: "25.00", reserve: "75.00" });
+}
+
+export async function expectStatus(
+  world: World,
+  file: Parameters<typeof readPromise>[1],
+  expected: string,
+): Promise<void> {
+  const status = (await readPromise(world.contract, file))?.status;
+  if (status !== expected)
+    throw new Error(`The promise is ${status ?? "missing"}, but it should be ${expected}.`);
+}

@@ -1,0 +1,16 @@
+{
+  "network": "testnet",
+  "wasmHash": "cd4593022f66ca9fb41384a791c6106b48f50406e7da7bb8b18eb1315ed0dc87",
+  "contract": "CD3HZ2JZD3H5X6GAFTEWMTNZXC6DHJPEOEHJUYME5KYWFQFI5MT3CSDM",
+  "token": "CAYKCWVMEHSCKRRFN3K5M4E2V2GC2IMQFFX7FJEATRRDUQZWVEDZL6KN",
+  "agent": "GDAHMSETP5NVJS6PGHSCRN4GIM7ZWUDIWDDCFGENH56X2YJ5YB27OD3R",
+  "list": {
+    "office": "ie-ankara",
+    "file": "https://assets.ireland.ie/documents/Ankara_Visa_Decisions_13_June_to_20_June_2026.pdf",
+    "firstDay": "2026-06-13",
+    "lastDay": "2026-06-20",
+    "fileSha256": "eed4c8c224725756dfee7266ba613df72efca01f152b45388227f55d77f9d4ab",
+    "root": "132b2dc4d7dc2d117d46c657c812b3d1d0955001cde7a6b84684787447c4b121",
+    "id": "95aae7c41b17c005fc31e8186325c0a3c82edb7c1099f90b680d5c3f1d2db5a3"
+  }
+}
