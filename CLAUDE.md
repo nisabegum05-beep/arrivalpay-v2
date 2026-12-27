@@ -40,7 +40,10 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 
 `scripts` → `packages/stellar` → `packages/core`, never the other way. Inside `packages/stellar`,
 `refund` and `first-days` do not import each other; shared code belongs in `accounts` or `network`.
-ESLint enforces this and `scripts/boundaries.test.ts` tests the rules.
+`core` may use only the
+`@stellar/stellar-sdk/base` part of the SDK, which has no network clients. ESLint enforces this and `scripts/boundaries.test.ts` tests the rules.
+
+`docs/ORIGIN.md` lists the files that come from the earlier ArrivalPAY project.
 
 ## Code rules
 

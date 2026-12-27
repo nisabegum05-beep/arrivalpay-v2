@@ -1,5 +1,5 @@
 import { Config, Horizon } from "@stellar/stellar-sdk";
-import { network } from "@/config/network";
+import { network } from "./testnet.ts";
 
 Config.setTimeout(15_000);
 

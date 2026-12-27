@@ -1,4 +1,7 @@
-import { Account, type Horizon } from "@stellar/stellar-sdk";
+import { Account, Keypair, type Horizon } from "@stellar/stellar-sdk";
+
+/** A made-up asset. Each test run gets another issuer. */
+export const TEST_ASSET = { code: "TESTUSD", issuer: Keypair.random().publicKey() };
 
 export function accountFixture(
   address: string,
@@ -21,13 +24,13 @@ export function accountFixture(
   }) as unknown as Horizon.AccountResponse;
 }
 
-export function usdcFixture(
+export function assetFixture(
   issuer: string,
   overrides: Partial<Horizon.HorizonApi.BalanceLineAsset> = {},
 ): Horizon.HorizonApi.BalanceLineAsset {
   return {
-    asset_type: "credit_alphanum4",
-    asset_code: "USDC",
+    asset_type: "credit_alphanum12",
+    asset_code: TEST_ASSET.code,
     asset_issuer: issuer,
     balance: "12.1234567",
     limit: "1000000.0000000",

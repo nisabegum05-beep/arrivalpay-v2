@@ -11,19 +11,17 @@ export type StellarErrorCode =
   | "NETWORK";
 
 export class StellarError extends Error {
-  constructor(
-    public readonly code: StellarErrorCode,
-    message: string,
-  ) {
+  readonly code: StellarErrorCode;
+
+  constructor(code: StellarErrorCode, message: string) {
     super(message);
+    this.code = code;
     this.name = "StellarError";
   }
 }
 
 function object(value: unknown): Record<string, unknown> {
-  return value !== null && typeof value === "object"
-    ? (value as Record<string, unknown>)
-    : {};
+  return value !== null && typeof value === "object" ? (value as Record<string, unknown>) : {};
 }
 
 export function httpStatus(error: unknown): number | undefined {
@@ -37,18 +35,14 @@ export function transactionCodes(error: unknown): string[] {
   const codes = object(object(body.extras).result_codes);
   return [
     codes.transaction,
-    ...(Array.isArray(codes.operations) ? codes.operations : []),
+    ...(Array.isArray(codes.operations) ? (codes.operations as unknown[]) : []),
   ].filter((value): value is string => typeof value === "string");
 }
 
 export function safeError(error: unknown): StellarError {
   if (error instanceof StellarError) return error;
   const codes = transactionCodes(error);
-  if (
-    codes.some((code) =>
-      ["op_low_reserve", "tx_insufficient_balance"].includes(code),
-    )
-  ) {
+  if (codes.some((code) => ["op_low_reserve", "tx_insufficient_balance"].includes(code))) {
     return new StellarError(
       "LOW_RESERVE",
       "Your account needs more Testnet XLM for the reserve and network fee. Add test funds, then refresh.",
@@ -67,7 +61,7 @@ export function safeError(error: unknown): StellarError {
   if (codes.includes("tx_too_late"))
     return new StellarError(
       "TRANSACTION_FAILED",
-      "The transaction expired. Refresh and prepare a new USDC request.",
+      "The transaction expired. Refresh and prepare a new request.",
     );
   if (codes.length)
     return new StellarError(

@@ -18,6 +18,10 @@ const NO_NODE = {
   regex: `^(node:.*|${builtinModules.join("|")})$`,
   message: "core must also run in a browser.",
 };
+const NO_NETWORK_SDK = {
+  regex: "^@stellar/stellar-sdk(?!/base$)",
+  message: "core may use only @stellar/stellar-sdk/base, the part without network clients.",
+};
 const NODE_AND_NETWORK_GLOBALS = [
   "fetch",
   "XMLHttpRequest",
@@ -52,7 +56,7 @@ export default defineConfig(
   {
     files: ["packages/core/**/*.ts"],
     rules: {
-      ...restrictImports(NO_SCRIPTS, NO_STELLAR, NO_NODE),
+      ...restrictImports(NO_SCRIPTS, NO_STELLAR, NO_NODE, NO_NETWORK_SDK),
       "no-restricted-globals": ["error", ...NODE_AND_NETWORK_GLOBALS],
     },
   },

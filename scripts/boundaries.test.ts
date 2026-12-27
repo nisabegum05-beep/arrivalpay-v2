@@ -29,6 +29,8 @@ describe("import boundaries", () => {
     ["core → scripts", CORE, "../../../../scripts/demo.ts"],
     ["core → Node module", CORE, "node:fs"],
     ["core → Node module without prefix", CORE, "fs"],
+    ["core → full Stellar SDK, which contains network clients", CORE, "@stellar/stellar-sdk"],
+    ["core → Stellar SDK RPC client", CORE, "@stellar/stellar-sdk/rpc"],
     ["stellar → scripts", NETWORK, "../../../../scripts/demo.ts"],
     ["refund → first-days", REFUND, "../first-days/pay.ts"],
     ["first-days → refund", FIRST_DAYS, "../refund/settle.ts"],
@@ -50,6 +52,8 @@ describe("import boundaries", () => {
     ["refund → network", REFUND, "../network/client.ts"],
     ["first-days → accounts", FIRST_DAYS, "../accounts/account.ts"],
     ["core → its own modules", CORE, "../format/format.ts"],
+    ["core → Stellar SDK types without network", CORE, "@stellar/stellar-sdk/base"],
+    ["stellar → full Stellar SDK", NETWORK, "@stellar/stellar-sdk"],
     ["scripts → stellar", "scripts/demo.ts", "@arrivalpay/stellar"],
   ])("allows %s", async (_name, file, target) => {
     expect(await violations(file, `import "${target}";`)).toEqual([]);

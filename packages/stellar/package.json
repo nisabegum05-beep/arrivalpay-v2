@@ -6,6 +6,7 @@
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@arrivalpay/core": "0.1.0"
+    "@arrivalpay/core": "0.1.0",
+    "@stellar/stellar-sdk": "17.4.0"
   }
 }

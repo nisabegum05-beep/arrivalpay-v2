@@ -6,11 +6,8 @@ export function parseAmount(value: string, decimals: 2 | 7 = 7): bigint {
     throw new Error(`Amount must use at most ${decimals} decimal places.`);
   }
   const [whole = "0", fraction = ""] = value.split(".");
-  const result =
-    BigInt(whole) * 10n ** BigInt(decimals) +
-    BigInt(fraction.padEnd(decimals, "0"));
-  if (result > STELLAR_MAX)
-    throw new Error("Amount exceeds the Stellar limit.");
+  const result = BigInt(whole) * 10n ** BigInt(decimals) + BigInt(fraction.padEnd(decimals, "0"));
+  if (result > STELLAR_MAX) throw new Error("Amount exceeds the Stellar limit.");
   return result;
 }
 

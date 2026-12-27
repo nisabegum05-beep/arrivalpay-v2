@@ -1,15 +1,14 @@
 import { StrKey, type Horizon } from "@stellar/stellar-sdk";
-import { network } from "@/config/network";
-import { parseAmount } from "@/utils/amount";
-import { horizon } from "./client";
-import { httpStatus, safeError, StellarError } from "./errors";
+import { type IssuedAsset, parseAmount } from "@arrivalpay/core";
+import { httpStatus, safeError, StellarError } from "../errors/stellar-error.ts";
+import { horizon } from "../network/horizon.ts";
 
 export type AccountSnapshot = {
   address: string;
   xlm: string;
-  usdc: string | null;
-  usdcAccess: "missing" | "authorized" | "restricted" | "full";
-  usdcLimit: string | null;
+  assetBalance: string | null;
+  assetAccess: "missing" | "authorized" | "restricted" | "full";
+  assetLimit: string | null;
   ledger: number;
 };
 
@@ -22,59 +21,57 @@ export function assertAddress(address: string) {
   }
 }
 
+/** Compares the issuer as well as the code, so an asset that only copies the name is not found. */
+export function findAssetBalance(
+  account: Pick<Horizon.AccountResponse, "balances">,
+  asset: IssuedAsset,
+): Horizon.HorizonApi.BalanceLineAsset | undefined {
+  return account.balances.find(
+    (balance): balance is Horizon.HorizonApi.BalanceLineAsset =>
+      (balance.asset_type === "credit_alphanum4" || balance.asset_type === "credit_alphanum12") &&
+      balance.asset_code === asset.code &&
+      balance.asset_issuer === asset.issuer,
+  );
+}
+
 export function readAccount(
-  account: Pick<
-    Horizon.AccountResponse,
-    "account_id" | "balances" | "last_modified_ledger"
-  >,
+  account: Pick<Horizon.AccountResponse, "account_id" | "balances" | "last_modified_ledger">,
+  asset: IssuedAsset,
 ): AccountSnapshot {
   assertAddress(account.account_id);
-  const native = account.balances.find(
-    (balance) => balance.asset_type === "native",
-  );
-  const usdc = account.balances.find(
-    (balance) =>
-      (balance.asset_type === "credit_alphanum4" ||
-        balance.asset_type === "credit_alphanum12") &&
-      balance.asset_code === network.assetCode &&
-      balance.asset_issuer === network.assetIssuer,
-  );
+  const native = account.balances.find((balance) => balance.asset_type === "native");
+  const held = findAssetBalance(account, asset);
   if (!native)
     throw new StellarError(
       "INVALID_RESPONSE",
       "Stellar returned an incomplete account. Refresh before continuing.",
     );
   parseAmount(native.balance);
-  if (usdc && "asset_issuer" in usdc) {
+  if (held) {
     const remaining =
-      parseAmount(usdc.limit) -
-      parseAmount(usdc.balance) -
-      parseAmount(usdc.buying_liabilities);
+      parseAmount(held.limit) - parseAmount(held.balance) - parseAmount(held.buying_liabilities);
     return {
       address: account.account_id,
       xlm: native.balance,
-      usdc: usdc.balance,
-      usdcLimit: usdc.limit,
-      usdcAccess: !usdc.is_authorized
-        ? "restricted"
-        : remaining <= 0n
-          ? "full"
-          : "authorized",
+      assetBalance: held.balance,
+      assetLimit: held.limit,
+      assetAccess: !held.is_authorized ? "restricted" : remaining <= 0n ? "full" : "authorized",
       ledger: account.last_modified_ledger,
     };
   }
   return {
     address: account.account_id,
     xlm: native.balance,
-    usdc: null,
-    usdcLimit: null,
-    usdcAccess: "missing",
+    assetBalance: null,
+    assetLimit: null,
+    assetAccess: "missing",
     ledger: account.last_modified_ledger,
   };
 }
 
 export async function loadAccount(
   address: string,
+  asset: IssuedAsset,
 ): Promise<AccountSnapshot | null> {
   assertAddress(address);
   try {
@@ -84,7 +81,7 @@ export async function loadAccount(
         "INVALID_RESPONSE",
         "Stellar returned a different account. Please refresh.",
       );
-    return readAccount(account);
+    return readAccount(account, asset);
   } catch (error) {
     if (httpStatus(error) === 404) return null;
     throw safeError(error);
