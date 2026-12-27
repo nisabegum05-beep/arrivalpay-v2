@@ -58,8 +58,8 @@ lists move no money: `movesMoney` is `false` for all three.
 | Office                       | Days                   | Rows | Approved | Refused | Root                                                               | Evidence                                                                                                                                                                    | Measured    |
 | ---------------------------- | ---------------------- | ---- | -------- | ------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | Czech consulate, Los Angeles | None                   | 734  | 724      | 10      | `0fbe18e0dafe78a14fc380aad78b8a8f1761890e56586bb39f5270b875a7d13b` | `npm run list:check -- --source cz-losangeles`. Takes 40 seconds, because the site asks for a pause between two pages                                                       | 27 Dec 2026 |
-| Irish embassy, Abuja         | 7 to 13 September 2026 | 85   | 60       | 25      | `027b053e70dbe63fe526d77ec8e2473ef4fabe0a3a4b2b3e993ca3fd217097eb` | `npm run list:check -- --source ie-abuja --file https://assets.ireland.ie/documents/ApplicationDecisionReport_07.09_13.09.pdf --start 2026-09-07 --end 2026-09-13`          | 27 Dec 2026 |
-| Irish embassy, Ankara        | 13 to 20 June 2026     | 265  | 224      | 41      | `132b2dc4d7dc2d117d46c657c812b3d1d0955001cde7a6b84684787447c4b121` | `npm run list:check -- --source ie-ankara --file https://assets.ireland.ie/documents/Ankara_Visa_Decisions_13_June_to_20_June_2026.pdf --start 2026-06-13 --end 2026-06-20` | 27 Dec 2026 |
+| Irish embassy, Abuja         | 7 to 13 September 2026 | 60   | 35       | 25      | `027b053e70dbe63fe526d77ec8e2473ef4fabe0a3a4b2b3e993ca3fd217097eb` | `npm run list:check -- --source ie-abuja --file https://assets.ireland.ie/documents/ApplicationDecisionReport_07.09_13.09.pdf --start 2026-09-07 --end 2026-09-13`          | 27 Dec 2026 |
+| Irish embassy, Ankara        | 13 to 20 June 2026     | 224  | 183      | 41      | `132b2dc4d7dc2d117d46c657c812b3d1d0955001cde7a6b84684787447c4b121` | `npm run list:check -- --source ie-ankara --file https://assets.ireland.ie/documents/Ankara_Visa_Decisions_13_June_to_20_June_2026.pdf --start 2026-06-13 --end 2026-06-20` | 27 Dec 2026 |
 
 ## Times
 
@@ -74,8 +74,9 @@ From one run of `npm run demo`. The same run made every link under
 | The whole demo                                               | 112.2 s  | Printed at the end of the demo | 27 Dec 2026, 20:14 |
 
 The other runs of that day, with nothing else running on the computer, took 3.9 to 5.9 seconds after the
-second confirmation, 44 to 54 seconds from the start, and 104 to 123 seconds as a whole. One run on a busy
-computer took 96 and 151 seconds. Most of the time before the refund goes into new accounts and contracts.
+second confirmation, 44 to 54 seconds from the start, 8 to 16 seconds from the refund to the new school,
+and 104 to 123 seconds as a whole. One run on a busy computer took 96 seconds until the refund and 151 as a
+whole. Most of the time before the refund goes into new accounts and contracts.
 In a text, write "a few seconds after the second confirmation" and "about two minutes for the whole demo".
 
 ## Fees
