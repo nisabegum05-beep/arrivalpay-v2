@@ -43,6 +43,10 @@ export function parseVisaSource(value: unknown): VisaSource {
   return value as VisaSource;
 }
 
+export function isNumberOf(source: VisaSource, number: string): boolean {
+  return new RegExp(`^(?:${source.numberPattern})$`).test(number);
+}
+
 function isPattern(value: string): boolean {
   try {
     new RegExp(value);

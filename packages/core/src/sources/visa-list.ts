@@ -9,7 +9,7 @@ import {
 import { bytesToHex } from "../format/hex.ts";
 import { merkleRoot } from "../merkle/merkle.ts";
 import { LIST_READERS, type ListReader } from "./readers/index.ts";
-import type { VisaSource } from "./visa-source.ts";
+import { isNumberOf, type VisaSource } from "./visa-source.ts";
 
 export type VisaList = {
   /** The fingerprint that the checkers confirm on chain. */
@@ -31,7 +31,7 @@ export async function readVisaList(
   const read = Object.hasOwn(readers, source.reader) ? readers[source.reader] : undefined;
   if (!read) throw new Error(`There is no list reader with the name "${source.reader}".`);
   const published = await read(file);
-  checkNumbers(published, source.numberPattern);
+  checkNumbers(published, source);
 
   const office = sourceId(source.id);
   const data = {
@@ -52,9 +52,8 @@ export function resultFor(list: VisaList, number: string): VisaResult | "NotList
   return list.rows.find((row) => row.number === number)?.result ?? "NotListed";
 }
 
-function checkNumbers(rows: readonly ListRow[], numberPattern: string): void {
-  const pattern = new RegExp(`^(?:${numberPattern})$`);
-  const wrong = rows.findIndex(({ number }) => !pattern.test(number));
+function checkNumbers(rows: readonly ListRow[], source: VisaSource): void {
+  const wrong = rows.findIndex(({ number }) => !isNumberOf(source, number));
   if (wrong >= 0)
     throw new Error(`Row ${wrong + 1} does not have an application number of this visa office.`);
 }
