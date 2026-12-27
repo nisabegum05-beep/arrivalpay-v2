@@ -8,7 +8,7 @@
 use soroban_sdk::{contracttype, panic_with_error, Address, BytesN, Env, IntoVal, TryFromVal, Val};
 
 use crate::errors::Error;
-use crate::types::{RefundPromise, School, Setup, VisaList};
+use crate::types::{RefundPromise, School, Setup, VisaList, Withdrawal};
 
 #[contracttype]
 #[derive(Clone)]
@@ -19,6 +19,7 @@ pub enum DataKey {
     Config,
     /// The sum of all promises in `OwedToFamily`.
     OwedToFamilyTotal,
+    Withdrawal,
     List(BytesN<32>),
     School(Address),
     /// The school is part of the key, so nobody else can occupy its code.
@@ -52,6 +53,21 @@ pub fn read_owed_to_families(env: &Env) -> i128 {
 pub fn write_owed_to_families(env: &Env, total: i128) {
     let instance = env.storage().instance();
     instance.set(&DataKey::OwedToFamilyTotal, &total);
+    extend_instance(env);
+}
+
+pub fn read_withdrawal(env: &Env) -> Option<Withdrawal> {
+    env.storage().instance().get(&DataKey::Withdrawal)
+}
+
+pub fn write_withdrawal(env: &Env, withdrawal: &Withdrawal) {
+    let instance = env.storage().instance();
+    instance.set(&DataKey::Withdrawal, withdrawal);
+    extend_instance(env);
+}
+
+pub fn remove_withdrawal(env: &Env) {
+    env.storage().instance().remove(&DataKey::Withdrawal);
     extend_instance(env);
 }
 

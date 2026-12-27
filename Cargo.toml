@@ -19,3 +19,11 @@ lto = true
 [profile.release-with-logs]
 inherits = "release"
 debug-assertions = true
+
+# The tests run the Soroban host itself. Optimising it makes the random sequences about ten times
+# faster. The Wasm uses the release profile, so this does not change it.
+[profile.dev.package]
+soroban-env-host = { opt-level = 2 }
+soroban-env-common = { opt-level = 2 }
+soroban-sdk = { opt-level = 2 }
+stellar-xdr = { opt-level = 2 }

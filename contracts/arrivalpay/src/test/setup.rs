@@ -36,7 +36,10 @@ pub fn standard_config() -> Config {
 
 /// No signature is prepared here. Each test gives exactly the ones it is about.
 pub fn deploy<'a>() -> Deployment<'a> {
-    let env = Env::default();
+    deploy_in(Env::default())
+}
+
+pub fn deploy_in<'a>(env: Env) -> Deployment<'a> {
     let [issuer, agent, a, b, c] = core::array::from_fn(|_| Address::generate(&env));
     let token = env
         .register_stellar_asset_contract_v2(issuer.clone())

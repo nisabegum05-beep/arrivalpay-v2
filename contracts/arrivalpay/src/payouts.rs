@@ -30,7 +30,7 @@ pub fn settle(
         (PromiseStatus::Signed, _) | (PromiseStatus::OwedToFamily, VisaResult::Refused) => {}
         _ => return Err(Error::AlreadySettled),
     }
-    if promise.status == PromiseStatus::Signed && is_claim_over(env, &promise) {
+    if promise.status == PromiseStatus::Signed && promises::is_claim_over(env, &promise) {
         return Err(Error::Expired);
     }
     check_evidence(env, code, &promise, &evidence)?;
@@ -65,7 +65,7 @@ pub fn pay(env: &Env, payer: &Address, school: &Address, code: &BytesN<32>) -> R
     let paid = match promise.status {
         PromiseStatus::Signed => pay_family(env, payer, school, code, &promise),
         PromiseStatus::OwedToFamily => {
-            remove_waiting_debt(env, promise.amount);
+            reserve::remove_waiting_debt(env, promise.amount);
             pay_family(env, payer, school, code, &promise)
         }
         PromiseStatus::OwedToAgent => repay_agent(env, payer, school, code, &promise)?,
@@ -73,12 +73,6 @@ pub fn pay(env: &Env, payer: &Address, school: &Address, code: &BytesN<32>) -> R
     };
     promises::close(env, school, code, promise);
     Ok(paid)
-}
-
-fn is_claim_over(env: &Env, promise: &RefundPromise) -> bool {
-    let claim_window = storage::read_setup(env).config.claim_window;
-    let now = env.ledger().timestamp();
-    now.saturating_sub(promise.term_end) > claim_window
 }
 
 fn check_evidence(
@@ -119,7 +113,7 @@ fn advance(
     promise: RefundPromise,
 ) -> Result<PromiseStatus, Error> {
     if promise.status == PromiseStatus::OwedToFamily {
-        remove_waiting_debt(env, promise.amount);
+        reserve::remove_waiting_debt(env, promise.amount);
     }
     pay_family(env, &env.current_contract_address(), school, code, &promise);
     let promise = RefundPromise {
@@ -142,11 +136,7 @@ fn wait_for_money(
     if promise.status == PromiseStatus::OwedToFamily {
         return Err(Error::NotEnoughMoney);
     }
-    // A sum too large for the type could never be paid.
-    let owed = storage::read_owed_to_families(env)
-        .checked_add(promise.amount)
-        .ok_or(Error::NotEnoughMoney)?;
-    storage::write_owed_to_families(env, owed);
+    reserve::add_waiting_debt(env, promise.amount)?;
     let promise = RefundPromise {
         status: PromiseStatus::OwedToFamily,
         ..promise
@@ -214,8 +204,4 @@ fn late_fee(env: &Env, promise: &RefundPromise) -> i128 {
     let bps = i128::from(late_fee_bps);
     let (whole, rest) = (promise.amount / BPS_IN_ONE, promise.amount % BPS_IN_ONE);
     whole * bps + rest * bps / BPS_IN_ONE
-}
-
-fn remove_waiting_debt(env: &Env, amount: i128) {
-    storage::write_owed_to_families(env, storage::read_owed_to_families(env) - amount);
 }

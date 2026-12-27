@@ -83,3 +83,12 @@ pub struct School {
     pub limit: i128,
     pub open_total: i128,
 }
+
+/// Money that the agent wants to take out. There is at most one announcement.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Withdrawal {
+    /// The most that can be taken out with this announcement.
+    pub amount: i128,
+    pub announced_at: u64,
+}

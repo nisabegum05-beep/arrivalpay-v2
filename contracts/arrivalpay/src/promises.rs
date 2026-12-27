@@ -3,7 +3,7 @@ use soroban_sdk::{Address, BytesN, Env};
 use crate::errors::Error;
 use crate::events::{LimitSet, PromiseClosed, PromiseSigned};
 use crate::types::{PromiseStatus, RefundPromise, School, Setup};
-use crate::{auth, storage};
+use crate::{auth, reserve, storage};
 
 /// What the school commits to: `amount` for `family` if this visa office refuses before the end.
 pub struct Terms {
@@ -60,6 +60,48 @@ pub fn sign(env: &Env, school: &Address, code: &BytesN<32>, terms: Terms) -> Res
     }
     .publish(env);
     Ok(())
+}
+
+/// The family says that it was paid outside the contract. It repeats the amount, so that signing
+/// for the wrong promise fails.
+pub fn release(env: &Env, school: &Address, code: &BytesN<32>, amount: i128) -> Result<(), Error> {
+    let promise = storage::read_promise(env, school, code).ok_or(Error::NotFound)?;
+    promise.family.require_auth();
+    match promise.status {
+        PromiseStatus::Signed | PromiseStatus::OwedToFamily => {}
+        PromiseStatus::OwedToAgent => return Err(Error::WrongState),
+        PromiseStatus::Closed => return Err(Error::AlreadyClosed),
+    }
+    if amount != promise.amount {
+        return Err(Error::WrongAmount);
+    }
+    if promise.status == PromiseStatus::OwedToFamily {
+        reserve::remove_waiting_debt(env, amount);
+    }
+    close(env, school, code, promise);
+    Ok(())
+}
+
+/// Asks for no signature: only the clock decides, and no money moves.
+pub fn expire(env: &Env, school: &Address, code: &BytesN<32>) -> Result<(), Error> {
+    let promise = storage::read_promise(env, school, code).ok_or(Error::NotFound)?;
+    match promise.status {
+        PromiseStatus::Signed => {}
+        PromiseStatus::OwedToFamily | PromiseStatus::OwedToAgent => return Err(Error::WrongState),
+        PromiseStatus::Closed => return Err(Error::AlreadyClosed),
+    }
+    if !is_claim_over(env, &promise) {
+        return Err(Error::TooEarly);
+    }
+    close(env, school, code, promise);
+    Ok(())
+}
+
+/// Until then a refusal can be proven, and only after that a promise can expire.
+pub fn is_claim_over(env: &Env, promise: &RefundPromise) -> bool {
+    let claim_window = storage::read_setup(env).config.claim_window;
+    let now = env.ledger().timestamp();
+    now.saturating_sub(promise.term_end) > claim_window
 }
 
 /// Keeps the record, so that the code can never be used again, and frees the school's room.

@@ -77,3 +77,14 @@ pub struct PromiseClosed {
     #[topic]
     pub code: BytesN<32>,
 }
+
+#[contractevent]
+pub struct WithdrawalAnnounced {
+    pub amount: i128,
+    pub announced_at: u64,
+}
+
+#[contractevent]
+pub struct Withdrawn {
+    pub amount: i128,
+}

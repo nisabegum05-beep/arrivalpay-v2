@@ -57,6 +57,20 @@ impl ArrivalPay {
         promises::set_limit(&env, &school, limit)
     }
 
+    /// Called by the agent. Announces that up to `amount` will be taken out of the reserve. A new
+    /// announcement replaces the old one and starts the waiting time again. No money moves.
+    /// Fails with `WrongAmount` unless the amount is above zero.
+    pub fn announce_withdraw(env: Env, amount: i128) -> Result<(), Error> {
+        reserve::announce_withdraw(&env, amount)
+    }
+
+    /// Called by the agent after the waiting time. Sends `amount` from the reserve to the agent and
+    /// uses up the announcement. Money for refusals that are already proven stays.
+    /// Fails with `NotAnnounced`, `TooEarly`, `TooLate`, `WrongAmount` or `NotEnoughMoney`.
+    pub fn withdraw(env: Env, amount: i128) -> Result<(), Error> {
+        reserve::withdraw(&env, amount)
+    }
+
     /// Called by the school, whose signature is its promise to refund `amount` to `family` if this
     /// visa office refuses the application behind `code`. Stores the promise and adds it to the
     /// school's open total. No money moves.
@@ -142,6 +156,21 @@ impl ArrivalPay {
     /// `NotEnoughMoney`.
     pub fn pay(env: Env, payer: Address, school: Address, code: BytesN<32>) -> Result<i128, Error> {
         payouts::pay(&env, &payer, &school, &code)
+    }
+
+    /// Called by the family, with its signature, when it was paid outside the contract. Closes the
+    /// promise. No money moves. `amount` must repeat the promised amount.
+    /// Fails with `NotFound`, `WrongState` if the agent's money has paid the family,
+    /// `AlreadyClosed` or `WrongAmount`.
+    pub fn release(env: Env, school: Address, code: BytesN<32>, amount: i128) -> Result<(), Error> {
+        promises::release(&env, &school, &code, amount)
+    }
+
+    /// Called by anyone, without a signature, once a refusal can no longer be proven. Closes the
+    /// promise and frees the school's room. No money moves.
+    /// Fails with `NotFound`, `WrongState` if a refusal is recorded, `AlreadyClosed` or `TooEarly`.
+    pub fn expire(env: Env, school: Address, code: BytesN<32>) -> Result<(), Error> {
+        promises::expire(&env, &school, &code)
     }
 
     /// Tells anyone whether a confirmed list holds this row. Changes nothing.

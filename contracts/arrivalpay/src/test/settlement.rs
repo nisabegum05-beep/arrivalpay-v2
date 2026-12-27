@@ -1,4 +1,4 @@
-//! A signed promise, the published list that decides it, and the two calls that move money.
+//! A signed promise, the published list that decides it, and the calls that end a promise.
 
 use std::vec::Vec as StdVec;
 
@@ -8,7 +8,7 @@ use soroban_sdk::{Address, Bytes, BytesN, IntoVal, Vec};
 use super::confirmations::{confirm, Published};
 use super::offers::{open_total, promise, school_with_limit, Offer};
 use super::setup::{merkle_proof, Deployment};
-use super::signing::{outcome, Outcome};
+use super::signing::{call_signed, outcome, Outcome};
 use super::vectors::List;
 use crate::errors::Error;
 use crate::hashing;
@@ -114,6 +114,30 @@ pub fn pay_signed(
 
 pub fn pay(d: &Deployment, offer: &Offer, payer: &Address, to: &Address, amount: i128) -> i128 {
     pay_signed(d, offer, payer, payer, (to, amount)).unwrap()
+}
+
+/// Calls `release` with the signature of `signer`.
+pub fn release_signed(
+    d: &Deployment,
+    offer: &Offer,
+    amount: i128,
+    signer: Option<&Address>,
+) -> Outcome<()> {
+    let args = (&offer.school, &offer.code, amount).into_val(&d.env);
+    let signature = signer.map(|address| (address, args));
+    call_signed(d, "release", signature, |contract| {
+        contract.try_release(&offer.school, &offer.code, &amount)
+    })
+}
+
+pub fn release(d: &Deployment, offer: &Offer, amount: i128) -> Outcome<()> {
+    release_signed(d, offer, amount, Some(&offer.family))
+}
+
+/// Nobody signs anything here, whoever sends the call.
+pub fn expire(d: &Deployment, offer: &Offer) -> Outcome<()> {
+    let contract = d.contract.mock_auths(&[]);
+    outcome(contract.try_expire(&offer.school, &offer.code))
 }
 
 pub fn stored(d: &Deployment, offer: &Offer) -> RefundPromise {
