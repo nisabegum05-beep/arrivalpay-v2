@@ -132,6 +132,11 @@ export async function readTokenAsset(token: string): Promise<IssuedAsset> {
   throw new SorobanError("INVALID_RESPONSE", "The token is not the contract of a Stellar asset.");
 }
 
+/** How much of a token an account or a contract holds. */
+export async function readBalance(token: string, holder: string): Promise<bigint> {
+  return (await simulateRead(token, "balance", [address(holder)])) as bigint;
+}
+
 async function orNull(read: Promise<unknown>): Promise<unknown> {
   try {
     return await read;
