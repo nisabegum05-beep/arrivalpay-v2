@@ -1,0 +1,102 @@
+{
+  "salt": "0707070707070707070707070707070707070707070707070707070707070707",
+  "fileText": "TEST LIST v1",
+  "fileSha256": "40fafd9cd7bdf8906560dcda82e4dccfe38a0ca5d1f7349ab6ad184ab28c5a69",
+  "start": 1798416000,
+  "end": 1798502400,
+  "lists": [
+    {
+      "id": "test-ie",
+      "rows": [
+        {
+          "number": "00000017",
+          "result": "Approved"
+        },
+        {
+          "number": "00000042",
+          "result": "Refused"
+        },
+        {
+          "number": "00001234",
+          "result": "Approved"
+        },
+        {
+          "number": "00005678",
+          "result": "Refused"
+        },
+        {
+          "number": "00009999",
+          "result": "Approved"
+        }
+      ],
+      "source": "2b166b7e7bbca2ca27fd69a4219adf5adb373237e279397b0b2b49a94da2e757",
+      "code": {
+        "number": "00000042",
+        "value": "8f16eeb9378a199888ed752b93c109cdab93f7bd98c029f228a35351e63e0ef7"
+      },
+      "leaf": {
+        "number": "00000042",
+        "result": "Refused",
+        "value": "e15af29b1b206fb8a6cc08f186a6ed6fe1fc9d399fc4ef1e2f1aaa23800caa23"
+      },
+      "root": "8a57ca4e1d59d34845a1a95a2e72512b0f724e9d810afa06fae78fcbed8f9985",
+      "proofs": [
+        {
+          "number": "00000042",
+          "proof": [
+            "cfc2bbbc78491b3fbe17b9512106d637c4e29fd7e78841b08df830401094582e",
+            "c565d0c4f0b2464f5b6ec0a8c5c7af653739e687c16a39fe08839381cc6490b5",
+            "f9bc6e5e876bb69d2322c8f04edad042e7f6fbb259e980c83dd2935d7912d6c6"
+          ]
+        },
+        {
+          "number": "00009999",
+          "proof": ["f522ce7040c89b364f5f78a2ff95ad12736f7747c8598d9d528d158c81ea2806"]
+        }
+      ],
+      "listId": "988f71b8a396ab551790f3b58db60f4054d5b4f74624a27748c8f5034f1ca0d9"
+    },
+    {
+      "id": "test-cz",
+      "rows": [
+        {
+          "number": "LOSA000000000017",
+          "result": "Approved"
+        },
+        {
+          "number": "LOSA000000000042",
+          "result": "Refused"
+        },
+        {
+          "number": "LOSA000000001234",
+          "result": "Approved"
+        }
+      ],
+      "source": "4384be15dbde4c12e552b0bc632717048a51851dbb70efe9762227f6bf45d40a",
+      "code": {
+        "number": "LOSA000000000042",
+        "value": "d59ab19946ab9e1d893744ae17ad227cd1345f758797cd5c03bb2624bf2a0eea"
+      },
+      "leaf": {
+        "number": "LOSA000000000042",
+        "result": "Refused",
+        "value": "0c7c31118091f5cddd00502cc40ff915284666585d2f82c24314998fbc29c90a"
+      },
+      "root": "fc947742d5b560b86fc52c00929461ef49c5ccfe9639f2315d9d7bfcaf7a8e7d",
+      "proofs": [
+        {
+          "number": "LOSA000000000042",
+          "proof": [
+            "301549219b3483e2a241a718eaf0a3872e9241326bdb40140bf850c236fa517a",
+            "d2c4b3790470f5df2a0e38fee191b2981dd63b79a5a21cd375e151706319fee6"
+          ]
+        },
+        {
+          "number": "LOSA000000001234",
+          "proof": ["28104204823e8f77c52e272d50c60a5646839621e6bf5e7ee7d4cf39ba73bd58"]
+        }
+      ],
+      "listId": "3b2aefe7ba6a9ce3641f532692349c445cd73a68eb7ad8caa5bd6d9f02f295d2"
+    }
+  ]
+}
