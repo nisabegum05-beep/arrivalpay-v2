@@ -1,0 +1,76 @@
+# Limits
+
+What ArrivalPay does not do, and what a school, a family or an agent should know before using it.
+Everything here runs on Stellar Testnet with test money.
+
+## The refund
+
+- **Payment on the same day depends on the money that is ready.** The reserve is one sum for all
+  families of a contract. If it is too low, the refusal is recorded and the family waits.
+- **When several families wait, the one whose call comes first is paid first.** The debts to the others
+  stay recorded in full.
+- **The agent can take money out of the reserve**, but must announce it 21 days before with the standard
+  times. Money for refusals that are already proven stays. `readPendingWithdrawal` shows an
+  announcement.
+- **The contract cannot make a school pay the agent.** It records the debt and keeps the room under the
+  school's limit taken. Collecting the money is a matter between the two.
+- **Two of the three checkers decide what counts as the list.** If two of them confirm a wrong list,
+  money goes to the wrong place, and the contract cannot take it back. Anyone can compare a confirmed
+  list with the published file.
+- **A decision from the list period in which the school signed cannot be used.** A list only counts if
+  it starts after the signature. So a school should sign before the application is decided.
+- **A school that pays by bank transfer can end up paying twice.** The contract does not see the bank.
+  The family has to close the promise with `release`; until then a refusal can still be proven.
+- **The refund goes to the account in the promise.** It cannot be changed later. A family that loses
+  the key of that account loses access to the refund. The account must also keep its trustline open;
+  without it the payment fails and can be repeated later.
+- **The refund file is needed to prove a decision.** The contract keeps no copy of it.
+
+## Privacy
+
+- **The application number is public once a decision is proven**, because it is part of the
+  transaction. Before that, the contract only holds a hash with a random salt.
+- **A short number can be found from its hash by trying all of them.** This concerns the root of a list
+  with a single row, and the neighbouring row in a proof. The official lists are public anyway.
+
+## Decision lists
+
+- **The refund needs a visa office that publishes its decisions**, and a reader for its files. Ireland
+  and Czechia are two examples.
+- **One list may cover at most 14 days** with the standard times. An office that publishes only once a
+  month would need a contract with other times.
+- **An application that is not in a list has no decision.** It is not a refusal.
+- **Real lists move no money here.** The lists of real visa offices are only checked; test money moves
+  with made-up lists. The list of the Czech consulate in Los Angeles could not move money in any case:
+  it holds all decisions so far without their days, so nobody can tell whether a decision came before
+  or after a promise.
+- **If an office changes the form of its files, reading stops** until the reader is adapted.
+
+## Payments of the first days
+
+- **One request can be paid twice from two devices at the same moment.** Each looks for an earlier
+  payment before it signs, but neither sees the other before its payment is on the chain. The same is
+  true for two browser tabs, and while a wallet waits for the signature.
+- **An open payment must be remembered.** If a page is closed while a result is still unknown and
+  `unresolved` was not saved, the next page does not know about that payment. It can still arrive for up
+  to three minutes, and the request could then be paid twice.
+- **A payment made by hand without the memo is not found.** The search looks for the hash of the
+  request in the memo. The seller would see the money but not which request it belongs to.
+- **The name in a request is written by whoever made it.** Nobody has checked it, and the link is not
+  signed. The full address is what counts.
+- **`sendToStudent` is a new payment every time.** Only a request has the protection against paying
+  twice.
+- **The rate of a swap comes from the offers on the network.** On Testnet there is no real market; the
+  demo makes its own offer at a made-up rate.
+
+## Running it
+
+- **Stored data has to be renewed.** Stellar archives it after at most 180 days. Renewing the code, the
+  contract and every open promise at least every 150 days is up to whoever deployed the contract. There
+  is no service that does it. An archived record is not lost, but it has to be restored first.
+- **A Testnet reset deletes everything.** `npm run setup:testnet` makes a new lasting contract.
+- **Only ordinary accounts with one key can sign.** Accounts that need several signatures are not
+  supported.
+- **No wallet has been connected yet.** Every signature so far was made by the commands and tests of
+  this repository.
+- **There has been no independent security audit.**

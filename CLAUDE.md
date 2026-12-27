@@ -53,6 +53,11 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 
 `docs/CONTRACT.md` has the permissions, states and errors of the contract. Change it together with
 the contract. `docs/ORIGIN.md` lists the files that come from the earlier ArrivalPAY project.
+`docs/ARCHITECTURE.md` has the layers and the way of a refusal, `docs/EXTENDING.md` the recipes, and
+`docs/LIMITS.md` what the product does not do.
+
+`docs/FACTS.md` is the single source of numbers, links and function lists for the README and the website.
+Every row has its evidence and its day. Never write an estimate as a measurement.
 
 ## Code rules
 
