@@ -17,18 +17,18 @@ import type { Visitors, World } from "./world.ts";
  */
 export async function firstDays(
   story: Story,
-  worlds: { ireland: World; czechia: World },
+  worlds: { refused: World; approved: World },
   visitors: Visitors,
   { untilPaid, approval }: { untilPaid: number; approval: Promise<{ error?: Error }> },
 ): Promise<number> {
   story.print("  The demo merchants are played by this demo. No real business is involved.");
-  const untilUsed = (await newApplication(story, worlds.ireland, visitors)) - untilPaid;
+  const untilUsed = (await newApplication(story, worlds.refused, visitors)) - untilPaid;
   story.print(
     `  ${untilUsed.toFixed(0)} s after the refund arrived, it has paid for a new application.`,
   );
   if ((await approval).error) throw new Error("The visa was not approved, so nobody travels.");
   story.part("The student of example 2 has the visa and arrives");
-  await arrival(story, worlds.czechia, visitors);
+  await arrival(story, worlds.approved, visitors);
   return untilUsed;
 }
 
@@ -37,19 +37,19 @@ async function newApplication(story: Story, world: World, visitors: Visitors): P
   story.part("The family of example 1 applies to a new school with the money it got back");
   const family = world.client("family").session;
   const money = async () => ({
-    "family (Ireland)": await visitors.balance(family.address),
+    "refunded family": await visitors.balance(family.address),
     "new school": await visitors.balance(visitors.address("new school")),
   });
-  story.money(await money(), { "family (Ireland)": "25.00", "new school": "0.00" });
+  story.money(await money(), { "refunded family": "25.00", "new school": "0.00" });
   const request = openSellerLink(story, visitors, "dublin", "new-school", "new school");
   const pay = () => payRequest(family, request, visitors.asset);
   const paid = pay();
   await story.sent("family", "The family pays the application fee from its refund", paid);
   const paidAt = process.uptime();
-  story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
+  story.money(await money(), { "refunded family": "20.00", "new school": "5.00" });
 
   showAsPaid(story, "The family opens the same link again", await pay(), await paid);
-  story.money(await money(), { "family (Ireland)": "20.00", "new school": "5.00" });
+  story.money(await money(), { "refunded family": "20.00", "new school": "5.00" });
   return paidAt;
 }
 
@@ -59,10 +59,10 @@ async function arrival(story: Story, world: World, visitors: Visitors): Promise<
   const money = async () => {
     const holders = [family.address, student.address, ...addresses("tram", "phone shop")];
     const [home, own, tram, shop] = await Promise.all(holders.map(visitors.balance));
-    return { "family (Czechia)": home!, student: own!, tram: tram!, "phone shop": shop! };
+    return { "student's family": home!, student: own!, tram: tram!, "phone shop": shop! };
   };
   const addresses = (...who: ("tram" | "phone shop")[]) => who.map(visitors.address);
-  story.money(await money(), { "family (Czechia)": "40.00", student: "0.00" });
+  story.money(await money(), { "student's family": "40.00", student: "0.00" });
   const support = openLink(story, visitors, student.address, {
     recipientName: "The student of example 2",
     kind: "family-support",
@@ -74,7 +74,7 @@ async function arrival(story: Story, world: World, visitors: Visitors): Promise<
     "The family pays the link that the student sent",
     payRequest(family, support, asset),
   );
-  story.money(await money(), { "family (Czechia)": "25.00", student: "15.00" });
+  story.money(await money(), { "student's family": "25.00", student: "15.00" });
 
   const ticket = openSellerLink(story, visitors, "prague", "tram", "tram");
   const [once, twice] = [0, 1].map(() => payRequest(student, ticket, asset));
@@ -88,7 +88,7 @@ async function arrival(story: Story, world: World, visitors: Visitors): Promise<
   const card = openSellerLink(story, visitors, "prague", "sim", "phone shop");
   await story.sent("student", "The student buys a SIM card", payRequest(student, card, asset));
   story.money(await money(), {
-    "family (Czechia)": "25.00",
+    "student's family": "25.00",
     student: "5.00",
     tram: "6.00",
     "phone shop": "4.00",

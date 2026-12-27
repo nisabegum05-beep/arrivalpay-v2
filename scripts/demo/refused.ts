@@ -16,8 +16,8 @@ const PROVED_BY_A_STRANGER = `A stranger proves that the visa was refused
     Anyone can do this, not only the family, the school or the agent. The money still goes only to
     the family.`;
 
-/** The main example: the visa is refused and the family has its money within seconds. */
-export async function ireland(story: Story, world: World): Promise<Timing> {
+/** The first example: the visa is refused and the family has its money within seconds. */
+export async function visaRefused(story: Story, world: World): Promise<Timing> {
   const { client, money } = world;
   const file = refundFile(world, "test-ie", APPLICATIONS["test-ie"].refused);
   story.money(await money(), { family: "0.00", reserve: "0.00", school: "100.00" });

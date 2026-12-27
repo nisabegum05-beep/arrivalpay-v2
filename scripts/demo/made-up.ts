@@ -54,11 +54,16 @@ export async function publishAfter(file: RefundFile): Promise<VisaList> {
   return publish(file.office as Office, start, start + LIST_SECONDS);
 }
 
-export async function confirmTwice(story: Story, world: World, list: VisaList): Promise<void> {
+export async function confirmTwice(
+  story: Story,
+  world: World,
+  list: VisaList,
+  what = "the new list",
+): Promise<void> {
   for (const checker of ["checker 1", "checker 2"] as const)
     await story.sent(
       checker,
-      `${checker} confirms the new list`,
+      `${checker} confirms ${what}`,
       world.client(checker).confirmList(list.data),
     );
 }

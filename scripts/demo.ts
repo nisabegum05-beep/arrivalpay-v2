@@ -1,7 +1,7 @@
 import { SHORT_TIMES, STANDARD_TIMES } from "@arrivalpay/stellar";
-import { ireland, type Timing } from "./demo/ireland.ts";
 import { firstDays } from "./demo/first-days.ts";
-import { czechia, emptyReserve } from "./demo/other-examples.ts";
+import { emptyReserve, visaApproved } from "./demo/other-examples.ts";
+import { type Timing, visaRefused } from "./demo/refused.ts";
 import { swapExample } from "./demo/swap.ts";
 import { shortTimes } from "./demo/short-times.ts";
 import { FeeBook, type Print, Story } from "./demo/story.ts";
@@ -18,7 +18,7 @@ Three checkers read the official decision list, and two of them must confirm it.
 Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
 `;
 
-/** Runs an example out of sight and returns what it wrote, so that Ireland stays readable. */
+/** Runs an example out of sight and returns what it wrote, so that the first one stays readable. */
 async function later(
   makeStory: (print: Print) => Story,
   example: (story: Story) => Promise<void>,
@@ -39,8 +39,8 @@ async function run(): Promise<void> {
   show("Creating accounts and contracts ...");
   const fees = new FeeBook();
   const plan = {
-    ireland: { times: STANDARD_TIMES },
-    czechia: { times: STANDARD_TIMES, familyStartsWith: "40" },
+    refused: { times: STANDARD_TIMES },
+    approved: { times: STANDARD_TIMES, familyStartsWith: "40" },
     emptyReserve: { times: STANDARD_TIMES },
     shortTimes: { times: SHORT_TIMES },
   };
@@ -50,30 +50,34 @@ async function run(): Promise<void> {
       (print) => new Story(title, fees, print),
       (story) => tell(story, on),
     );
-  const czech = example("EXAMPLE 2 · The visa is approved (Czechia)", czechia, worlds.czechia);
+  const approved = example(
+    "EXAMPLE 2 · The visa is approved (Czechia)",
+    visaApproved,
+    worlds.approved,
+  );
   const others = [
-    czech,
+    approved,
     example(
-      "EXAMPLE 3 · The visa is refused, but the reserve is too low (Ireland)",
+      "EXAMPLE 3 · The visa is refused, but the reserve is too low (Czechia)",
       emptyReserve,
       worlds.emptyReserve,
     ),
     example(
-      "EXAMPLE 4 · Rules that normally wait for days, with short time limits (Ireland)",
+      "EXAMPLE 4 · Rules that normally wait for days, with short time limits",
       shortTimes,
       worlds.shortTimes,
     ),
   ];
-  const timing = await ireland(
+  const timing = await visaRefused(
     new Story("EXAMPLE 1 · The visa is refused (Ireland)", fees, show),
-    worlds.ireland,
+    worlds.refused,
   );
   // Starts only now, so that it cannot slow down the refund.
   let untilNewSchool = 0;
   const payments = later(
     (print) => new Story("FIRST DAYS · Plain payments, no contract", fees, print, "firstDays"),
     async (story) => {
-      untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: czech });
+      untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: approved });
     },
   );
   const swap = later(
@@ -109,8 +113,11 @@ function summary(
   show("\nNetwork fees in test XLM");
   fees.lines().forEach(show);
   show("\nContracts");
-  for (const [name, { contract }] of Object.entries(worlds))
-    show(`  ${name.padEnd(14)} ${contract}${name === "shortTimes" ? "  (short time limits)" : ""}`);
+  Object.entries(worlds).forEach(([name, { contract }], index) =>
+    show(
+      `  example ${index + 1}  ${contract}${name === "shortTimes" ? "  (short time limits)" : ""}`,
+    ),
+  );
 }
 
 try {

@@ -1,6 +1,5 @@
 import { parseAmount } from "@arrivalpay/core";
 import { readPromise } from "@arrivalpay/stellar";
-import { prepareAgent } from "./ireland.ts";
 import {
   APPLICATIONS,
   confirmTwice,
@@ -10,13 +9,14 @@ import {
   refundFile,
   withRow,
 } from "./made-up.ts";
+import { prepareAgent } from "./refused.ts";
 import type { Story } from "./story.ts";
 import type { World } from "./world.ts";
 
 const DAY = 86_400;
 
-/** Another country: its own list closes the promise, and a list of another office does not count. */
-export async function czechia(story: Story, world: World): Promise<void> {
+/** An approval ends the promise, and the list of another visa office does not count. */
+export async function visaApproved(story: Story, world: World): Promise<void> {
   const { client, money } = world;
   story.part("Getting ready");
   await prepareAgent(story, world);
@@ -30,11 +30,11 @@ export async function czechia(story: Story, world: World): Promise<void> {
   );
 
   const start = now() - 60;
-  const irish = await publish("test-ie", start, start + DAY);
-  await confirmTwice(story, world, irish);
-  const mixed = withRow(irish, { number: file.number, result: "Refused" });
+  const foreign = await publish("test-ie", start, start + DAY);
+  await confirmTwice(story, world, foreign, "a list of another visa office (Ireland)");
+  const mixed = withRow(foreign, { number: file.number, result: "Refused" });
   await story.blocked(
-    "A list of the Irish office",
+    "A list of another visa office",
     "WRONG_SOURCE",
     client("stranger").settle(file, mixed),
   );
@@ -56,7 +56,7 @@ export async function emptyReserve(story: Story, world: World): Promise<void> {
   story.part("Getting ready (with only 10 in the reserve)");
   await prepareAgent(story, world, "10");
   story.part("The promise and the decision");
-  const file = refundFile(world, "test-ie", APPLICATIONS["test-ie"].refused);
+  const file = refundFile(world, "test-cz", APPLICATIONS["test-cz"].refused);
   await story.sent(
     "school",
     "The school promises to refund 25",

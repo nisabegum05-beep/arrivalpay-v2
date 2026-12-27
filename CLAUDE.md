@@ -91,6 +91,9 @@ These never go into the repository, logs, error messages or test output:
 Official lists are only read from memory or from a path outside the repository. Tests and CI never
 download them. An application that is not in a list has no decision: never treat it as a refusal.
 
+Ireland and Czechia are only examples. No title, text or command presents the product as made for one
+country: first say what happens, then name the country as an example, and show both.
+
 What is particular to a country lives in its settings file and its reader in
 `packages/core/src/sources/readers`. A test fails if other package code names a country or a city of
 `config/first-days.json`.

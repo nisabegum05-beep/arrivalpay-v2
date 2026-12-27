@@ -1,8 +1,8 @@
 import { parseAmount } from "@arrivalpay/core";
 import { readPendingWithdrawal, readPromise, SHORT_TIMES } from "@arrivalpay/stellar";
-import { prepareAgent } from "./ireland.ts";
 import { APPLICATIONS, confirmTwice, now, publishAfter, refundFile } from "./made-up.ts";
 import { expectStatus } from "./other-examples.ts";
+import { prepareAgent } from "./refused.ts";
 import type { Story } from "./story.ts";
 import type { World } from "./world.ts";
 
@@ -17,17 +17,24 @@ const until = (seconds: number) =>
 /** The rules that normally wait for days, in the same contract with short time limits. */
 export async function shortTimes(story: Story, world: World): Promise<void> {
   const { client, money } = world;
-  const { refused, other } = APPLICATIONS["test-ie"];
+  story.print(
+    "  The same rules apply to every visa office: here one promise is for Czechia and one for Ireland.",
+  );
   story.part("Getting ready (with only 10 in the reserve)");
   await prepareAgent(story, world, "10");
   story.part("The promises and the decision");
-  const unused = refundFile(world, "test-ie", other, (SHORT_TIMES.termMin + 15) / 86_400);
+  const unused = refundFile(
+    world,
+    "test-cz",
+    APPLICATIONS["test-cz"].other,
+    (SHORT_TIMES.termMin + 15) / 86_400,
+  );
   await story.sent(
     "school",
     "The school makes a promise that nobody will need",
     client("school").signPromise(unused),
   );
-  const file = refundFile(world, "test-ie", refused, MINUTES_10);
+  const file = refundFile(world, "test-ie", APPLICATIONS["test-ie"].refused, MINUTES_10);
   await story.sent(
     "school",
     "The school promises to refund 25",
