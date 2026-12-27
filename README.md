@@ -6,6 +6,6 @@ Requires Node 24+, Rust through rustup and Stellar CLI 30.0.1.
 npm ci
 npm run check          # format, lint, types, TypeScript tests
 npm run scan:secrets
-cargo test             # contract tests
-stellar contract build # contract Wasm
+cargo test --locked             # contract tests
+stellar contract build --locked # contract Wasm
 ```

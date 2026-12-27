@@ -4,18 +4,18 @@ A Soroban contract and the TypeScript modules that use it. Everything runs on St
 
 ## Commands
 
-| Command                                     | What it does                                        |
-| ------------------------------------------- | --------------------------------------------------- |
-| `npm ci`                                    | Install the exact locked dependencies               |
-| `npm run check`                             | Format, lint, types and TypeScript tests            |
-| `npm run format`                            | Rewrite files in the project format                 |
-| `npm run scan:secrets`                      | Fail if a staged or working file holds a secret key |
-| `cargo fmt --check`                         | Rust format                                         |
-| `cargo clippy --all-targets -- -D warnings` | Rust lint                                           |
-| `cargo test`                                | Contract tests                                      |
-| `stellar contract build`                    | Build the contract to Wasm                          |
+| Command                                              | What it does                                        |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| `npm ci`                                             | Install the exact locked dependencies               |
+| `npm run check`                                      | Format, lint, types and TypeScript tests            |
+| `npm run format`                                     | Rewrite files in the project format                 |
+| `npm run scan:secrets`                               | Fail if a staged or working file holds a secret key |
+| `cargo fmt --check`                                  | Rust format                                         |
+| `cargo clippy --locked --all-targets -- -D warnings` | Rust lint                                           |
+| `cargo test --locked`                                | Contract tests                                      |
+| `stellar contract build --locked`                    | Build the contract to Wasm                          |
 
-Before each commit `npm run check`, `cargo test` and `npm run scan:secrets` must pass.
+Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secrets` must pass.
 
 ### Tools
 
@@ -23,6 +23,8 @@ Before each commit `npm run check`, `cargo test` and `npm run scan:secrets` must
   are no enums or parameter properties.
 - `cargo` must come from rustup, which reads the pinned version in `rust-toolchain.toml`. With
   Homebrew: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`.
+- `--locked` keeps cargo from changing `Cargo.lock`, which holds the soroban-sdk helper crates at
+  30.0.0 to match the SDK.
 - Stellar CLI 30.0.1. The SDK refuses to build Wasm with an older CLI or with plain `cargo build`.
 
 ## Folders
