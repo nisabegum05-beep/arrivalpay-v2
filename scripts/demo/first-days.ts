@@ -21,7 +21,9 @@ export async function firstDays(
   visitors: Visitors,
   { untilPaid, approval }: { untilPaid: number; approval: Promise<{ error?: Error }> },
 ): Promise<number> {
-  story.print("  The demo merchants are played by this demo. No real business is involved.");
+  story.print(`  The story goes on: the refunded family applies to another school, and the student with the visa arrives.
+  These are plain payments without the contract, and they don't depend on the country.
+  The demo merchants are played by this demo. No real business is involved.`);
   const untilUsed = (await newApplication(story, worlds.refused, visitors)) - untilPaid;
   story.print(
     `  ${untilUsed.toFixed(0)} s after the refund arrived, it has paid for a new application.`,

@@ -11,7 +11,9 @@ export async function swapExample(story: Story, visitors: Visitors): Promise<voi
   const { asset, student, balance, offer } = visitors;
   const money = async () => ({ student: await balance(student.address) });
   story.print(
-    `  This demo sells the TESTUSD itself, for ${EXAMPLE_PRICE} XLM each. The rate is an example, not a market price.`,
+    `  Everyone in this demo pays in the same test dollar, so the currency does not change with the country.
+  Loading or withdrawing local money is not built yet.
+  This demo sells the TESTUSD itself, for ${EXAMPLE_PRICE} XLM each. The rate is an example, not a market price.`,
   );
   await story.sent(
     "seller of TESTUSD",

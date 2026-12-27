@@ -1,5 +1,6 @@
 {
   "name": "@arrivalpay/stellar",
+  "description": "ArrivalPay on Stellar Testnet: the refund after a refused visa and the payments of the first days.",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",

@@ -1,19 +1,45 @@
 # Facts
 
-The single source for the website and the README. Every row has its evidence and the day on which it was
-checked or measured. Times of day are UTC. Everything runs on Stellar Testnet with test money.
+Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
+side safer, starting with the hardest moment: a refused visa.
+
+This file is the single source for the website and the README. Every row has its evidence and the day on
+which it was checked or measured. Times of day are UTC. Everything runs on Stellar Testnet with test
+money.
+
+## Product story
+
+Wherever students come from, they meet the same money problems: the visa is uncertain, a fee is paid in
+advance, the currency is another one, and sending money costs something. ArrivalPay starts with the
+hardest moment, the refused visa. The first days continue from there: ArrivalPay stays with the student
+on arrival in the new city.
+
+"Works today" means on Testnet, with test money and made-up people. "Next" is a goal and does not work
+yet. Checked on 27 December 2026.
+
+| The student's problem                                       | Works today                                                                                                                                                                                                                                     | Evidence                                                                                                                                                                                                                                                                                                                     | Next, not working yet                                              |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| A fee is paid while the visa is still uncertain             | A school promises to refund the fee. If the visa is refused, the official list proves it, and the family gets the full promised amount from money that an agent keeps ready. The fee itself is paid to the school as before, outside ArrivalPay | `npm run demo`, examples 1 and 3: [the family is paid](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7). `contracts/arrivalpay/src/test/settling.rs`                                                                                                             | New countries. School fees in instalments                          |
+| After a refusal, another school and another application fee | The family uses the refund at once and pays the application fee of another school with a payment link. In the demo this was 15.2 seconds after the refund                                                                                       | `npm run demo`, first days: [the new school is paid](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738). `packages/stellar/src/first-days/pay.test.ts`                                                                                                             | Real schools. In the demo the new school is a demo merchant        |
+| Sending money across borders, and what it costs             | The student sends a link and the family pays it. The full amount arrives. The network takes 0.0000100 XLM for the payment, and ArrivalPay takes nothing                                                                                         | `npm run demo`, first days: [family 40 → 25, student 0 → 15](https://stellar.expert/explorer/testnet/tx/27ddca861a67b3bec080e0a8947727929e398ca668600ce0c3a5ef9520dfa723)                                                                                                                                                    | Money from and to a bank account. What that will cost is not known |
+| Different currencies                                        | The student can change XLM into the test dollar and sees the least amount before signing. This is the only change of currency: the family, the student and the sellers all use the same test dollar, also when the country changes              | `npm run demo`, last part: [the swap](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21). `packages/stellar/src/first-days/swap.test.ts`                                                                                                                           | Loading and withdrawing local money, such as Turkish lira          |
+| The first payments in the new city                          | Payment links for a ticket, a SIM card, housing or food. The payer first sees the amount and the full address, and pressing Pay twice makes one payment                                                                                         | `npm run demo`, first days: [ticket](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625) and [SIM card](https://stellar.expert/explorer/testnet/tx/e49c4460c1c1eec2816ed56521c47468f6920318f303571c7f47eee63d0df1ca). `packages/stellar/src/first-days/pay.test.ts` | Real sellers. A web page where a wallet pays the link              |
+
+Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
+First-days payments don't depend on the country.
 
 ## What it is
 
-| Fact                                                                                                                                 | Evidence                                                                                                                                        | Checked     |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| It is for every school that takes a fee before the visa: high schools, private and state universities, colleges and language schools | The contract knows a school only by its address: `contracts/arrivalpay/src/types.rs`                                                            | 27 Dec 2026 |
-| A school promises a refund. A proven refusal pays the family the full promised amount from money that an agent keeps ready           | Examples 1 and 3 of the demo, `contracts/arrivalpay/src/test/settling.rs`                                                                       | 27 Dec 2026 |
-| The school then owes this amount to the agent: seven days without a fee, then 1 %                                                    | Examples 1 and 4 of the demo, `contracts/arrivalpay/src/test/payments.rs`. The seven days are in `STANDARD_TIMES`                               | 27 Dec 2026 |
-| Two of three checkers must confirm the official list                                                                                 | Example 1 of the demo, `contracts/arrivalpay/src/test/evidence.rs`                                                                              | 27 Dec 2026 |
-| Ireland and Czechia are two examples. A country can be added if its visa offices publish their decisions                             | A made-up third country was added in a copy with the recipe in [EXTENDING.md](EXTENDING.md): a settings file, a reader and its name in one list | 27 Dec 2026 |
-| The contract and the shared code name no country                                                                                     | `scripts/lib/visa-sources.test.ts`                                                                                                              | 27 Dec 2026 |
-| First days are payment links, money from the family to the student and a swap from XLM. They use no contract and no visa list        | The demo, `scripts/boundaries.test.ts`                                                                                                          | 27 Dec 2026 |
+| Fact                                                                                                                                                                                                           | Evidence                                                                                                                                                                                                                                                                                                                                  | Checked     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| It is for students who go abroad to language schools, high schools, private and public universities, and colleges. No kind of school is treated differently                                                    | The contract knows a school only by its address: `contracts/arrivalpay/src/types.rs`                                                                                                                                                                                                                                                      | 27 Dec 2026 |
+| A school promises a refund. A proven refusal pays the family the full promised amount from money that an agent keeps ready                                                                                     | Examples 1 and 3 of the demo, `contracts/arrivalpay/src/test/settling.rs`                                                                                                                                                                                                                                                                 | 27 Dec 2026 |
+| The school then owes this amount to the agent: seven days without a fee, then 1 %                                                                                                                              | Examples 1 and 4 of the demo, `contracts/arrivalpay/src/test/payments.rs`. The seven days are in `STANDARD_TIMES`                                                                                                                                                                                                                         | 27 Dec 2026 |
+| Two of three checkers must confirm the official list                                                                                                                                                           | Example 1 of the demo, `contracts/arrivalpay/src/test/evidence.rs`                                                                                                                                                                                                                                                                        | 27 Dec 2026 |
+| Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added                                                                                                       | In a copy of the repository, a made-up third country with its own list format got a settings file, a reader and its name in one list. The unchanged contract code then [paid its family](https://stellar.expert/explorer/testnet/tx/e5fc2a97df5f69af9408134a24ead02f5e5acafd05fcb8fdd7e2d5e1ca080a5f). `scripts/lib/visa-sources.test.ts` | 27 Dec 2026 |
+| First-days payments don't depend on the country                                                                                                                                                                | In the same copy, a new city and a new seller got an entry in `config/first-days.json`, and a student [paid there](https://stellar.expert/explorer/testnet/tx/bdddb25a28a8a67e67063649f9b0cd706accb1ccfcce27872436befc4f219a72). `packages/core/src/payment-request/places.test.ts`                                                       | 27 Dec 2026 |
+| The contract and the shared code name no country                                                                                                                                                               | `scripts/lib/visa-sources.test.ts`                                                                                                                                                                                                                                                                                                        | 27 Dec 2026 |
+| The first days continue after the decision: a refunded family applies again, and a student with a visa gets money from the family and pays in the new city. They are plain Stellar payments without a contract | The demo, `scripts/boundaries.test.ts`                                                                                                                                                                                                                                                                                                    | 27 Dec 2026 |
 
 What it does not do is in [LIMITS.md](LIMITS.md).
 
@@ -21,17 +47,17 @@ What it does not do is in [LIMITS.md](LIMITS.md).
 
 The first five need only Node 24 or newer and Git. The README names the tools for the others.
 
-| Command                                              | What it shows                                                                       | Result                                      | Measured    |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
-| `npm run demo`                                       | Four refund examples, first days and a swap                                         | `RESULT: every example ended as it should.` | 27 Dec 2026 |
-| `npm run list:check -- --source <id> …`              | An official list, without showing a number                                          | See [Official lists](#official-lists)       | 27 Dec 2026 |
-| `npm run check:ankara`                               | One row of the list in the lasting contract, checked on chain without publishing it | `row: yes / changed row: no`                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                        | 415 tests passed                            | 27 Dec 2026 |
-| `npm run scan:secrets`                               | Looks for secret keys in the files                                                  | `No secret keys found.`                     | 27 Dec 2026 |
-| `cargo test --locked`                                | The tests of the contract                                                           | 93 tests passed                             | 27 Dec 2026 |
-| `cargo clippy --locked --all-targets -- -D warnings` | Rust lint                                                                           | No warning                                  | 27 Dec 2026 |
-| `stellar contract build --locked`                    | The Wasm of the contract                                                            | 26,554 bytes with the hash below            | 27 Dec 2026 |
-| `npm run setup:testnet`                              | Uploads the code and deploys a new lasting contract                                 | Writes `config/deployments.testnet.json`    | 27 Dec 2026 |
+| Command                                              | What it shows                                                                                          | Result                                      | Measured    |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- | ----------- |
+| `npm run demo`                                       | Four refund examples, first days and a swap                                                            | `RESULT: every example ended as it should.` | 27 Dec 2026 |
+| `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                             | See [Official lists](#official-lists)       | 27 Dec 2026 |
+| `npm run check:ankara`                               | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland) | `row: yes / changed row: no`                | 27 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 415 tests passed                            | 27 Dec 2026 |
+| `npm run scan:secrets`                               | Looks for secret keys in the files                                                                     | `No secret keys found.`                     | 27 Dec 2026 |
+| `cargo test --locked`                                | The tests of the contract                                                                              | 93 tests passed                             | 27 Dec 2026 |
+| `cargo clippy --locked --all-targets -- -D warnings` | Rust lint                                                                                              | No warning                                  | 27 Dec 2026 |
+| `stellar contract build --locked`                    | The Wasm of the contract                                                                               | 26,554 bytes with the hash below            | 27 Dec 2026 |
+| `npm run setup:testnet`                              | Uploads the code and deploys a new lasting contract                                                    | Writes `config/deployments.testnet.json`    | 27 Dec 2026 |
 
 The checks also run on GitHub for every push: `.github/workflows/ci.yml`.
 
@@ -51,9 +77,10 @@ at any time.
 
 ## Official lists
 
-No file is stored and no number is shown. A list with days can be confirmed in the contract. The Czech
-consulate publishes one growing list without days, so it can only be checked, and its counts change. Real
-lists move no money: `movesMoney` is `false` for all three.
+Three real lists from the two example countries. No file is stored and no number is shown. A list with
+days can be confirmed in the contract. The Czech consulate publishes one growing list without days, so it
+can only be checked, and its counts change. Real lists move no money: `movesMoney` is `false` for all
+three.
 
 | Office                       | Days                   | Rows | Approved | Refused | Root                                                               | Evidence                                                                                                                                                                    | Measured    |
 | ---------------------------- | ---------------------- | ---- | -------- | ------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -68,12 +95,12 @@ From one run of `npm run demo`. The same run made every link under
 
 | What                                                         | Measured | Evidence                       | When               |
 | ------------------------------------------------------------ | -------- | ------------------------------ | ------------------ |
-| From the second confirmation to the family having the money  | 3.5 s    | Printed at the end of the demo | 27 Dec 2026, 20:14 |
-| From the start of the command to the family having the money | 52.0 s   | Printed at the end of the demo | 27 Dec 2026, 20:14 |
-| From the refund to its use at a new school                   | 16.0 s   | Printed at the end of the demo | 27 Dec 2026, 20:14 |
-| The whole demo                                               | 112.2 s  | Printed at the end of the demo | 27 Dec 2026, 20:14 |
+| From the second confirmation to the family having the money  | 5.7 s    | Printed at the end of the demo | 27 Dec 2026, 21:02 |
+| From the start of the command to the family having the money | 46.8 s   | Printed at the end of the demo | 27 Dec 2026, 21:02 |
+| From the refund to its use at a new school                   | 15.2 s   | Printed at the end of the demo | 27 Dec 2026, 21:02 |
+| The whole demo                                               | 106.7 s  | Printed at the end of the demo | 27 Dec 2026, 21:02 |
 
-The other runs of that day, with nothing else running on the computer, took 3.9 to 5.9 seconds after the
+The other runs of that day, with nothing else running on the computer, took 3.5 to 5.9 seconds after the
 second confirmation, 44 to 54 seconds from the start, 8 to 16 seconds from the refund to the new school,
 and 104 to 123 seconds as a whole. One run on a busy computer took 96 seconds until the refund and 151 as a
 whole. Most of the time before the refund goes into new accounts and contracts.
@@ -86,17 +113,17 @@ In XLM, paid to the network. The rows with a link are from the same run.
 | Who and what                                                                       | Fee        | Evidence                                                                                                                   | Measured    |
 | ---------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | The family, for its refund                                                         | 0          | It sends no transaction. Printed at the end of the demo                                                                    | 27 Dec 2026 |
-| The school, for a promise                                                          | 0.1190801  | [Transaction](https://stellar.expert/explorer/testnet/tx/e287a703c052833d7cf37c7d128264f6551d4117418b206a03d5fce5e8ca0f91) | 27 Dec 2026 |
-| The school, for repaying the agent                                                 | 0.0015899  | [Transaction](https://stellar.expert/explorer/testnet/tx/db791e8f6ebc7816db58a3b55d65474741463ae18290622be21b350cd9d27e12) | 27 Dec 2026 |
-| The agent, for putting money into the reserve                                      | 0.0102061  | [Transaction](https://stellar.expert/explorer/testnet/tx/a365fc8fc3413c90636c2837d098689cfb47a809aec36940b33649f89b8e8af7) | 27 Dec 2026 |
-| The agent, for the limit of a school                                               | 0.0546681  | [Transaction](https://stellar.expert/explorer/testnet/tx/078118330d5a08f3bed6a775841d4829030e39855f31cefe87650ebf3fc5ba96) | 27 Dec 2026 |
-| The checker who confirms a list first, with the rent for storing it                | 0.0967640  | [Transaction](https://stellar.expert/explorer/testnet/tx/08af495a374a37ff05fa9d186272c7f60b4972e886e69fb3aa8cb56b06e19127) | 27 Dec 2026 |
-| The checker who confirms it second                                                 | 0.0007654  | [Transaction](https://stellar.expert/explorer/testnet/tx/6a1719825a94e1ca03d501eda7cefb7a247f52d3338461c76989ed06d42df576) | 27 Dec 2026 |
-| Whoever proves the refusal                                                         | 0.0023277  | [Transaction](https://stellar.expert/explorer/testnet/tx/4888bd64308cbc1db3e032262ceb648ce000acda1aef0d6000f9e8e490872340) | 27 Dec 2026 |
-| One payment of the first days                                                      | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/bac7c53b02b163795f70b04ad24496720609dc47fc7dc36ff15510e57427366f) | 27 Dec 2026 |
-| One swap                                                                           | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/7ef2ad5f083c8e76475cf08c49da354514b01260c2c10853a1ea8e1fa7749f5c) | 27 Dec 2026 |
-| Daily use in the four examples together                                            | 1.5150718  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
-| Accounts, token and four contracts of the demo                                     | 0.7314123  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
+| The school, for a promise                                                          | 0.1190800  | [Transaction](https://stellar.expert/explorer/testnet/tx/5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f) | 27 Dec 2026 |
+| The school, for repaying the agent                                                 | 0.0015899  | [Transaction](https://stellar.expert/explorer/testnet/tx/244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91) | 27 Dec 2026 |
+| The agent, for putting money into the reserve                                      | 0.0102061  | [Transaction](https://stellar.expert/explorer/testnet/tx/c248833a7b164b5c901e78d4686b94dbf2846903c042dd8b7c3dbd4c0e726dab) | 27 Dec 2026 |
+| The agent, for the limit of a school                                               | 0.0546681  | [Transaction](https://stellar.expert/explorer/testnet/tx/1e2cdc0bc9c75290c18328c6cfa0bd1709bc787d9775fb8302bcc3eccc7e3486) | 27 Dec 2026 |
+| The checker who confirms a list first, with the rent for storing it                | 0.0967640  | [Transaction](https://stellar.expert/explorer/testnet/tx/284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6) | 27 Dec 2026 |
+| The checker who confirms it second                                                 | 0.0007654  | [Transaction](https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a) | 27 Dec 2026 |
+| Whoever proves the refusal                                                         | 0.0023277  | [Transaction](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7) | 27 Dec 2026 |
+| One payment of the first days                                                      | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738) | 27 Dec 2026 |
+| One swap                                                                           | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) | 27 Dec 2026 |
+| Daily use in the four examples together                                            | 1.5150712  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
+| Accounts, token and four contracts of the demo                                     | 0.7301871  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
 | New code: the upload                                                               | 1.6316753  | [Transaction](https://stellar.expert/explorer/testnet/tx/26f1b7f44c7b008b23ab8be77fb8992a754cf56a182a484c302b31fb789523d1) | 27 Dec 2026 |
 | New code: the first contract from it, which pays the rent of the code for 180 days | 40.3089212 | [Transaction](https://stellar.expert/explorer/testnet/tx/45f121ef5b2a5ff753f979e93bc860e70c2061f448b7399992f69f896a46951b) | 27 Dec 2026 |
 | The next contract from the same code                                               | 0.1921576  | [Transaction](https://stellar.expert/explorer/testnet/tx/30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645) | 27 Dec 2026 |
@@ -108,85 +135,85 @@ Testnet. A step that the demo shows as "Blocked, as it should be" has no link, b
 
 ### Example 1: the visa is refused (Ireland)
 
-Contract `CBT6RMK3IEI5SJN67RU7LY52GTBICVYDG4O2UW6W6OHWRYIOC2RS3FXA`
+Contract `CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2`
 
 | Step                                        | Time     | Transaction                                                                                                                                                                     |
 | ------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Checker 2 confirms last week's list         | 20:14:55 | [6cbc783309625abd985ccc6e9bff34ecc6de75873509d4b8f5a147e5c1a7d210](https://stellar.expert/explorer/testnet/tx/6cbc783309625abd985ccc6e9bff34ecc6de75873509d4b8f5a147e5c1a7d210) |
-| Checker 1 confirms last week's list         | 20:14:55 | [1e49ff40f3893c1fc734abaa6b938317d208b1ac54282fa7dbf5f338c863ddf7](https://stellar.expert/explorer/testnet/tx/1e49ff40f3893c1fc734abaa6b938317d208b1ac54282fa7dbf5f338c863ddf7) |
-| The agent puts 100 into the reserve         | 20:14:55 | [a365fc8fc3413c90636c2837d098689cfb47a809aec36940b33649f89b8e8af7](https://stellar.expert/explorer/testnet/tx/a365fc8fc3413c90636c2837d098689cfb47a809aec36940b33649f89b8e8af7) |
-| The agent lets the school promise up to 50  | 20:15:00 | [078118330d5a08f3bed6a775841d4829030e39855f31cefe87650ebf3fc5ba96](https://stellar.expert/explorer/testnet/tx/078118330d5a08f3bed6a775841d4829030e39855f31cefe87650ebf3fc5ba96) |
-| The school promises to refund 25            | 20:15:10 | [e287a703c052833d7cf37c7d128264f6551d4117418b206a03d5fce5e8ca0f91](https://stellar.expert/explorer/testnet/tx/e287a703c052833d7cf37c7d128264f6551d4117418b206a03d5fce5e8ca0f91) |
-| Checker 1 confirms the new list             | 20:15:15 | [08af495a374a37ff05fa9d186272c7f60b4972e886e69fb3aa8cb56b06e19127](https://stellar.expert/explorer/testnet/tx/08af495a374a37ff05fa9d186272c7f60b4972e886e69fb3aa8cb56b06e19127) |
-| Checker 2 confirms the new list             | 20:15:20 | [6a1719825a94e1ca03d501eda7cefb7a247f52d3338461c76989ed06d42df576](https://stellar.expert/explorer/testnet/tx/6a1719825a94e1ca03d501eda7cefb7a247f52d3338461c76989ed06d42df576) |
-| A stranger proves that the visa was refused | 20:15:25 | [4888bd64308cbc1db3e032262ceb648ce000acda1aef0d6000f9e8e490872340](https://stellar.expert/explorer/testnet/tx/4888bd64308cbc1db3e032262ceb648ce000acda1aef0d6000f9e8e490872340) |
-| The school repays the agent, without a fee  | 20:15:30 | [db791e8f6ebc7816db58a3b55d65474741463ae18290622be21b350cd9d27e12](https://stellar.expert/explorer/testnet/tx/db791e8f6ebc7816db58a3b55d65474741463ae18290622be21b350cd9d27e12) |
+| Checker 2 confirms last week's list         | 21:02:35 | [cecad6af1b12cdbc35f0f17395ba6709093736d34fea9dd546d34535b0620488](https://stellar.expert/explorer/testnet/tx/cecad6af1b12cdbc35f0f17395ba6709093736d34fea9dd546d34535b0620488) |
+| Checker 1 confirms last week's list         | 21:02:35 | [8d985a0d8cad18d5b6629b651c9ce0e88a1dd5a7e484f4a0586da95fd0d47e20](https://stellar.expert/explorer/testnet/tx/8d985a0d8cad18d5b6629b651c9ce0e88a1dd5a7e484f4a0586da95fd0d47e20) |
+| The agent puts 100 into the reserve         | 21:02:35 | [c248833a7b164b5c901e78d4686b94dbf2846903c042dd8b7c3dbd4c0e726dab](https://stellar.expert/explorer/testnet/tx/c248833a7b164b5c901e78d4686b94dbf2846903c042dd8b7c3dbd4c0e726dab) |
+| The agent lets the school promise up to 50  | 21:02:40 | [1e2cdc0bc9c75290c18328c6cfa0bd1709bc787d9775fb8302bcc3eccc7e3486](https://stellar.expert/explorer/testnet/tx/1e2cdc0bc9c75290c18328c6cfa0bd1709bc787d9775fb8302bcc3eccc7e3486) |
+| The school promises to refund 25            | 21:02:45 | [5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f](https://stellar.expert/explorer/testnet/tx/5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f) |
+| Checker 1 confirms the new list             | 21:02:50 | [284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6](https://stellar.expert/explorer/testnet/tx/284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6) |
+| Checker 2 confirms the new list             | 21:02:55 | [c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a](https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a) |
+| A stranger proves that the visa was refused | 21:03:00 | [25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7) |
+| The school repays the agent, without a fee  | 21:03:05 | [244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91](https://stellar.expert/explorer/testnet/tx/244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91) |
 
 ### Example 2: the visa is approved (Czechia)
 
-Contract `CCPI6CGERANFWK6M436XAAHS7BCLINVI2UVLPE5ZRCIR4TAN5GPGPION`
+Contract `CCDR3J427TEYSS2GBHBJMT3EIG3ZCESVNSKUJR2HSOZA6Q3DRLPL4HHB`
 
 | Step                                                                           | Time     | Transaction                                                                                                                                                                     |
 | ------------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent puts 100 into the reserve                                            | 20:14:55 | [7566729056d1378aa504e9d65b604daf3792802e5383407e480fa44d83e8d028](https://stellar.expert/explorer/testnet/tx/7566729056d1378aa504e9d65b604daf3792802e5383407e480fa44d83e8d028) |
-| The agent lets the school promise up to 50                                     | 20:15:00 | [dc532dd7710e7b24edb8ee33dc9886d929c271f82fe3a123f96361c3b54c1779](https://stellar.expert/explorer/testnet/tx/dc532dd7710e7b24edb8ee33dc9886d929c271f82fe3a123f96361c3b54c1779) |
-| The school promises to refund 25                                               | 20:15:10 | [9e4093cfd39f7b1603b75a543d2dd2c33ba8197e1134d1689a12f7b57ca68f67](https://stellar.expert/explorer/testnet/tx/9e4093cfd39f7b1603b75a543d2dd2c33ba8197e1134d1689a12f7b57ca68f67) |
-| Checker 1 confirms a list of another visa office (Ireland)                     | 20:15:15 | [e1e5396e2c8990d49b97d43d5f6d1c75b11110927da9b62eecc59284693f46f6](https://stellar.expert/explorer/testnet/tx/e1e5396e2c8990d49b97d43d5f6d1c75b11110927da9b62eecc59284693f46f6) |
-| Checker 2 confirms a list of another visa office (Ireland)                     | 20:15:20 | [9e278acf4695fd5c23959fc43f5e0b37a820325b4e8914ea93ffd9e2a630821e](https://stellar.expert/explorer/testnet/tx/9e278acf4695fd5c23959fc43f5e0b37a820325b4e8914ea93ffd9e2a630821e) |
-| Checker 1 confirms the new list                                                | 20:15:25 | [2dbdfe979c5b0dc97c5f984ef30b7d8305e867e961130068fb376f134d022d05](https://stellar.expert/explorer/testnet/tx/2dbdfe979c5b0dc97c5f984ef30b7d8305e867e961130068fb376f134d022d05) |
-| Checker 2 confirms the new list                                                | 20:15:30 | [89b6df416e239644abb3b9212b514bd5fc2eb5dee81d1f18442296a6324e5516](https://stellar.expert/explorer/testnet/tx/89b6df416e239644abb3b9212b514bd5fc2eb5dee81d1f18442296a6324e5516) |
-| A stranger proves that the visa was approved: the promise ends, nobody is paid | 20:15:35 | [d1e2207e42c0377ed872dfb45c4b3749bea2408c7751db58a1a1be3f0395ccf9](https://stellar.expert/explorer/testnet/tx/d1e2207e42c0377ed872dfb45c4b3749bea2408c7751db58a1a1be3f0395ccf9) |
+| The agent puts 100 into the reserve                                            | 21:02:35 | [330d6066c6164a5a8351616da05dc7807847e097ea1286ec6a4c78e7d091b368](https://stellar.expert/explorer/testnet/tx/330d6066c6164a5a8351616da05dc7807847e097ea1286ec6a4c78e7d091b368) |
+| The agent lets the school promise up to 50                                     | 21:02:40 | [eaea55144115da7e78db86058bf9aa2ec9b2a7b3f3d0fbe775abe33e4348d48c](https://stellar.expert/explorer/testnet/tx/eaea55144115da7e78db86058bf9aa2ec9b2a7b3f3d0fbe775abe33e4348d48c) |
+| The school promises to refund 25                                               | 21:02:45 | [107ebd1ab69ca0ceb63867931e5b04e73f222a06fda09062966e612b721e1520](https://stellar.expert/explorer/testnet/tx/107ebd1ab69ca0ceb63867931e5b04e73f222a06fda09062966e612b721e1520) |
+| Checker 1 confirms a list of another visa office (Ireland)                     | 21:02:50 | [72303be37f9e8164f17a074aaaf700495b7dc483d1163f0eccc9eefe7dc36208](https://stellar.expert/explorer/testnet/tx/72303be37f9e8164f17a074aaaf700495b7dc483d1163f0eccc9eefe7dc36208) |
+| Checker 2 confirms a list of another visa office (Ireland)                     | 21:02:55 | [2e3909f19941b8c26313c21d488c66006e2240cff346e5056361c0a789a5b17c](https://stellar.expert/explorer/testnet/tx/2e3909f19941b8c26313c21d488c66006e2240cff346e5056361c0a789a5b17c) |
+| Checker 1 confirms the new list                                                | 21:03:00 | [f347fe1ecbf0d14190b86414684c8a976e6584726f54ebc55b1365d1ea88eda1](https://stellar.expert/explorer/testnet/tx/f347fe1ecbf0d14190b86414684c8a976e6584726f54ebc55b1365d1ea88eda1) |
+| Checker 2 confirms the new list                                                | 21:03:05 | [d20b50379dd81ff243c20c3de8761506b2c3af29a0192828d059f07f77a0f56c](https://stellar.expert/explorer/testnet/tx/d20b50379dd81ff243c20c3de8761506b2c3af29a0192828d059f07f77a0f56c) |
+| A stranger proves that the visa was approved: the promise ends, nobody is paid | 21:03:10 | [a4ee9f12a237f0f730db2aa9586f39a04585c604d0531f0816a9d6fac7a26ba2](https://stellar.expert/explorer/testnet/tx/a4ee9f12a237f0f730db2aa9586f39a04585c604d0531f0816a9d6fac7a26ba2) |
 
 ### Example 3: the visa is refused, but the reserve is too low (Czechia)
 
-Contract `CDWFU6UKTA2TJWUWHOGXNBZ32G46VAMC7TIM6X6A5TU2ETNYKOX6ISEI`
+Contract `CCAOABOMMB5J2DEJBMNMQXUTKKAUKYWCVCRTQMXGVQKMMN4H4MQWCTJX`
 
 | Step                                                                      | Time     | Transaction                                                                                                                                                                     |
 | ------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent puts 10 into the reserve                                        | 20:14:55 | [0158d31ddacb3f24c4dd62ee32f8e171b6260bfc9feb4a56fa14aa301dee156b](https://stellar.expert/explorer/testnet/tx/0158d31ddacb3f24c4dd62ee32f8e171b6260bfc9feb4a56fa14aa301dee156b) |
-| The agent lets the school promise up to 50                                | 20:15:00 | [80fb86141177088f0f1750c4df9fa2a3638790da2068526f65f7738ad5b4d9c0](https://stellar.expert/explorer/testnet/tx/80fb86141177088f0f1750c4df9fa2a3638790da2068526f65f7738ad5b4d9c0) |
-| The school promises to refund 25                                          | 20:15:10 | [acd50c7bea78f6b95b1cf71b15c5ca86a25faacf7bf0e3413766c3c67893d984](https://stellar.expert/explorer/testnet/tx/acd50c7bea78f6b95b1cf71b15c5ca86a25faacf7bf0e3413766c3c67893d984) |
-| Checker 1 confirms the new list                                           | 20:15:15 | [7c10cb5d2cfa57eeaef161d03271c6f034e0c7fed955d9103dabeaca6f6a4afe](https://stellar.expert/explorer/testnet/tx/7c10cb5d2cfa57eeaef161d03271c6f034e0c7fed955d9103dabeaca6f6a4afe) |
-| Checker 2 confirms the new list                                           | 20:15:20 | [cc8f1acdc8c58f0aef20f70f82b55cf48ddd45aa1df3d0eed039dd95b98181ca](https://stellar.expert/explorer/testnet/tx/cc8f1acdc8c58f0aef20f70f82b55cf48ddd45aa1df3d0eed039dd95b98181ca) |
-| A stranger proves that the visa was refused: it is recorded, not paid yet | 20:15:25 | [d50c3337c65cfe7717f0d97507fa21e866220b284d25db8c7ef20e763ef068da](https://stellar.expert/explorer/testnet/tx/d50c3337c65cfe7717f0d97507fa21e866220b284d25db8c7ef20e763ef068da) |
-| The agent adds 90                                                         | 20:15:30 | [4c7124d74f59092fcc01ff22fe14bb7986838fc8235061e25dcda35c306b0753](https://stellar.expert/explorer/testnet/tx/4c7124d74f59092fcc01ff22fe14bb7986838fc8235061e25dcda35c306b0753) |
-| The same proof again: now the family is paid                              | 20:15:35 | [0393cc8179c44208b56e3dfdb045087f714b59989441f7b24d0ea737cbd47969](https://stellar.expert/explorer/testnet/tx/0393cc8179c44208b56e3dfdb045087f714b59989441f7b24d0ea737cbd47969) |
+| The agent puts 10 into the reserve                                        | 21:02:35 | [3f5b40685e184759729664ff3cada929bb58ed30cec47e43e194de08b5a2e0c6](https://stellar.expert/explorer/testnet/tx/3f5b40685e184759729664ff3cada929bb58ed30cec47e43e194de08b5a2e0c6) |
+| The agent lets the school promise up to 50                                | 21:02:40 | [7bf0e1f9d697ee2dd844f38bf2978e4236e99192efbdeeca52123dc80244c0a3](https://stellar.expert/explorer/testnet/tx/7bf0e1f9d697ee2dd844f38bf2978e4236e99192efbdeeca52123dc80244c0a3) |
+| The school promises to refund 25                                          | 21:02:50 | [1326b7977c96a1b20e4fecc10b6f5a39e31892670f6c126c633d246c08320b61](https://stellar.expert/explorer/testnet/tx/1326b7977c96a1b20e4fecc10b6f5a39e31892670f6c126c633d246c08320b61) |
+| Checker 1 confirms the new list                                           | 21:02:55 | [83dc94d440aa11d25214b9beaf2086fedcc750b6a6f21f8adf2aba6c339907e1](https://stellar.expert/explorer/testnet/tx/83dc94d440aa11d25214b9beaf2086fedcc750b6a6f21f8adf2aba6c339907e1) |
+| Checker 2 confirms the new list                                           | 21:03:00 | [8176786240b752c2b75474522245aaa6276c6e2d8ec5a6986656f20c238fef37](https://stellar.expert/explorer/testnet/tx/8176786240b752c2b75474522245aaa6276c6e2d8ec5a6986656f20c238fef37) |
+| A stranger proves that the visa was refused: it is recorded, not paid yet | 21:03:05 | [79a43f6f7d9db6d9ed9af21284cbcc172a4d6cf39a88689e9d7750e38586e870](https://stellar.expert/explorer/testnet/tx/79a43f6f7d9db6d9ed9af21284cbcc172a4d6cf39a88689e9d7750e38586e870) |
+| The agent adds 90                                                         | 21:03:10 | [b13e1cda55c297caf2e213457636bd59448c6d788039f4c50a13b37a09a99e61](https://stellar.expert/explorer/testnet/tx/b13e1cda55c297caf2e213457636bd59448c6d788039f4c50a13b37a09a99e61) |
+| The same proof again: now the family is paid                              | 21:03:15 | [ef9582397e148bb5e028dd120a47ccef732028d99f55cfdd8c45dd17fc2630a6](https://stellar.expert/explorer/testnet/tx/ef9582397e148bb5e028dd120a47ccef732028d99f55cfdd8c45dd17fc2630a6) |
 
 ### Example 4: rules that normally wait for days, with short time limits
 
-Contract `CBONUTNPQADZB2UMFBSS7HWG64AL2ZZMLUQ5PWYRIALDDNVP5JELI72H`
+Contract `CCYOGVIMO57ZOQF5B6QSDC3K5JSRJURZZ4ZRKYAHNNWK5JKVP7DMVEU4`
 
 | Step                                                                | Time     | Transaction                                                                                                                                                                     |
 | ------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent puts 10 into the reserve                                  | 20:14:55 | [9eb61d49df9b0a9f23c33c350c0e1c9ee03a987d7777b5c6ef7a1e2a5ebcdf3c](https://stellar.expert/explorer/testnet/tx/9eb61d49df9b0a9f23c33c350c0e1c9ee03a987d7777b5c6ef7a1e2a5ebcdf3c) |
-| The agent lets the school promise up to 50                          | 20:15:00 | [51131aafeac8ca12623056bd556279cd0203df00181c48e328ea54bcfedc5185](https://stellar.expert/explorer/testnet/tx/51131aafeac8ca12623056bd556279cd0203df00181c48e328ea54bcfedc5185) |
-| The school makes a promise that nobody will need                    | 20:15:10 | [7caebf1049ff815aa0484685e8ffed560e9622d5e99b8170c7bbbaa0e5309812](https://stellar.expert/explorer/testnet/tx/7caebf1049ff815aa0484685e8ffed560e9622d5e99b8170c7bbbaa0e5309812) |
-| The school promises to refund 25                                    | 20:15:15 | [3db5eed32123104aa655fe0d756f0cba5aac3b320a6f6505e49797318da25a43](https://stellar.expert/explorer/testnet/tx/3db5eed32123104aa655fe0d756f0cba5aac3b320a6f6505e49797318da25a43) |
-| The agent announces that it will take out 10                        | 20:15:20 | [13be8f3460a2990166a2c34c6f21da81c8cabca0a3291468f606392e746d819f](https://stellar.expert/explorer/testnet/tx/13be8f3460a2990166a2c34c6f21da81c8cabca0a3291468f606392e746d819f) |
-| Checker 1 confirms the new list                                     | 20:15:25 | [6c46d2fc68456debbdc1ba0fc4c2308ca18665cc44c4e92edc0b13010b785926](https://stellar.expert/explorer/testnet/tx/6c46d2fc68456debbdc1ba0fc4c2308ca18665cc44c4e92edc0b13010b785926) |
-| Checker 2 confirms the new list                                     | 20:15:30 | [5d90ac8e1743df05af2ffaf88e1bc11c26d15730368f42cfc902fbb3d1475846](https://stellar.expert/explorer/testnet/tx/5d90ac8e1743df05af2ffaf88e1bc11c26d15730368f42cfc902fbb3d1475846) |
-| A stranger proves that the visa was refused: the reserve is too low | 20:15:35 | [748ce4208889951ca3bc25d6f040cf1b27cae81d2dc2c07462f4451194a1d3fc](https://stellar.expert/explorer/testnet/tx/748ce4208889951ca3bc25d6f040cf1b27cae81d2dc2c07462f4451194a1d3fc) |
-| The agent adds 90                                                   | 20:15:50 | [616d97b3f037834a7f285a987ceede981e589b20ed576ec9f0962790b55924af](https://stellar.expert/explorer/testnet/tx/616d97b3f037834a7f285a987ceede981e589b20ed576ec9f0962790b55924af) |
-| The same proof again: now the family is paid                        | 20:15:55 | [230214470cdaa134f8fe655c855eb5ae33938f4753a2eb7a2ec50d6544241d05](https://stellar.expert/explorer/testnet/tx/230214470cdaa134f8fe655c855eb5ae33938f4753a2eb7a2ec50d6544241d05) |
-| The agent takes out the announced 10                                | 20:16:00 | [425b154e5e751753bbbfeecf192ef6b1ae5aabb5317710469091a2fafd7a73e5](https://stellar.expert/explorer/testnet/tx/425b154e5e751753bbbfeecf192ef6b1ae5aabb5317710469091a2fafd7a73e5) |
-| The school repays late, with a fee of 1 %                           | 20:16:20 | [de4582b97b4de6c1039b68219d40e8a4f0b07aa9a7f44a318fb400361441df9a](https://stellar.expert/explorer/testnet/tx/de4582b97b4de6c1039b68219d40e8a4f0b07aa9a7f44a318fb400361441df9a) |
-| Anyone closes the unused promise after its time                     | 20:16:25 | [017729886a5e1fe427cf36fc9e20172cc08808437a457973a71ca10f48017284](https://stellar.expert/explorer/testnet/tx/017729886a5e1fe427cf36fc9e20172cc08808437a457973a71ca10f48017284) |
+| The agent puts 10 into the reserve                                  | 21:02:35 | [556fdb04bed3f0a20cc3af5f932386b87c836b55c90d130d75200b148c976bea](https://stellar.expert/explorer/testnet/tx/556fdb04bed3f0a20cc3af5f932386b87c836b55c90d130d75200b148c976bea) |
+| The agent lets the school promise up to 50                          | 21:02:40 | [259ff9c2e8cd378849d72afe7e637873c7bd7a93c8b3b00ec8a75e3a3e7283e8](https://stellar.expert/explorer/testnet/tx/259ff9c2e8cd378849d72afe7e637873c7bd7a93c8b3b00ec8a75e3a3e7283e8) |
+| The school makes a promise that nobody will need                    | 21:02:45 | [3a538883c54d50ba22a1d1de8a3d3c744f2aa415629f3feda6734ad21aa51879](https://stellar.expert/explorer/testnet/tx/3a538883c54d50ba22a1d1de8a3d3c744f2aa415629f3feda6734ad21aa51879) |
+| The school promises to refund 25                                    | 21:02:50 | [b7e9f462749ef4b006540ec4e6b8b0e7b6e1dc380cd2aa1d3263bc2d9dbf8a89](https://stellar.expert/explorer/testnet/tx/b7e9f462749ef4b006540ec4e6b8b0e7b6e1dc380cd2aa1d3263bc2d9dbf8a89) |
+| The agent announces that it will take out 10                        | 21:02:55 | [e56870b78eadd7c0d8a2046f4f87d26e6e9541ee1164a614cfc6bff98ea68609](https://stellar.expert/explorer/testnet/tx/e56870b78eadd7c0d8a2046f4f87d26e6e9541ee1164a614cfc6bff98ea68609) |
+| Checker 1 confirms the new list                                     | 21:03:00 | [e1860ac7e5424b6eaf7c467cbe1d3904164175be87ad6b097dd23608a424ccc2](https://stellar.expert/explorer/testnet/tx/e1860ac7e5424b6eaf7c467cbe1d3904164175be87ad6b097dd23608a424ccc2) |
+| Checker 2 confirms the new list                                     | 21:03:05 | [3b7e7d5369e73addbc23d4cb45095b1ff10e031a39db6cb0ab4bbe60ee6345cb](https://stellar.expert/explorer/testnet/tx/3b7e7d5369e73addbc23d4cb45095b1ff10e031a39db6cb0ab4bbe60ee6345cb) |
+| A stranger proves that the visa was refused: the reserve is too low | 21:03:10 | [1f95694a4450de293c32b428e75d56eff54717a26e8760aebd1262ffc895c3d8](https://stellar.expert/explorer/testnet/tx/1f95694a4450de293c32b428e75d56eff54717a26e8760aebd1262ffc895c3d8) |
+| The agent adds 90                                                   | 21:03:25 | [a608e45adbb24fefcd26501bfb0938b0bd9e39cf040ac88ca107cd256a31f86f](https://stellar.expert/explorer/testnet/tx/a608e45adbb24fefcd26501bfb0938b0bd9e39cf040ac88ca107cd256a31f86f) |
+| The same proof again: now the family is paid                        | 21:03:30 | [4d02c3305d90eb82725678ffa1d030ce7c8c4e845b69f581d2fc1cc3430028d6](https://stellar.expert/explorer/testnet/tx/4d02c3305d90eb82725678ffa1d030ce7c8c4e845b69f581d2fc1cc3430028d6) |
+| The agent takes out the announced 10                                | 21:03:35 | [1dd52a69c881d730f377986832f77a08469856bd21260b88042b0daa991ff932](https://stellar.expert/explorer/testnet/tx/1dd52a69c881d730f377986832f77a08469856bd21260b88042b0daa991ff932) |
+| The school repays late, with a fee of 1 %                           | 21:03:55 | [a142d481827aedd1b82f13ad6cb8a6d9a7073d25240091601ad7ca45c4296e27](https://stellar.expert/explorer/testnet/tx/a142d481827aedd1b82f13ad6cb8a6d9a7073d25240091601ad7ca45c4296e27) |
+| Anyone closes the unused promise after its time                     | 21:04:00 | [09c72f62f944cdcadccb740c05b1f23b0de85fab73aac6605ffd58d4cfcf8089](https://stellar.expert/explorer/testnet/tx/09c72f62f944cdcadccb740c05b1f23b0de85fab73aac6605ffd58d4cfcf8089) |
 
-### First days: plain payments, no contract
+### First days: what comes after the decision
 
 | Step                                                | Time     | Transaction                                                                                                                                                                     |
 | --------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The family pays the application fee from its refund | 20:15:40 | [bac7c53b02b163795f70b04ad24496720609dc47fc7dc36ff15510e57427366f](https://stellar.expert/explorer/testnet/tx/bac7c53b02b163795f70b04ad24496720609dc47fc7dc36ff15510e57427366f) |
-| The family pays the link that the student sent      | 20:15:50 | [3abe3e9c15d917b1f0e6e3b54f2110d71bb7681a639cc00ee1cd2930cabb9019](https://stellar.expert/explorer/testnet/tx/3abe3e9c15d917b1f0e6e3b54f2110d71bb7681a639cc00ee1cd2930cabb9019) |
-| The student presses Pay twice: there is one payment | 20:16:00 | [33c49ea49a7f4859c5110827b30eb9a53d05d32e348552022b46d4fa35c2c1cb](https://stellar.expert/explorer/testnet/tx/33c49ea49a7f4859c5110827b30eb9a53d05d32e348552022b46d4fa35c2c1cb) |
-| The student buys a SIM card                         | 20:16:10 | [cc69fc302a3db3d702f8909a969946bacda59542117694b0a93852c2202ffbb4](https://stellar.expert/explorer/testnet/tx/cc69fc302a3db3d702f8909a969946bacda59542117694b0a93852c2202ffbb4) |
+| The family pays the application fee from its refund | 21:03:15 | [a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738) |
+| The family pays the link that the student sent      | 21:03:25 | [27ddca861a67b3bec080e0a8947727929e398ca668600ce0c3a5ef9520dfa723](https://stellar.expert/explorer/testnet/tx/27ddca861a67b3bec080e0a8947727929e398ca668600ce0c3a5ef9520dfa723) |
+| The student presses Pay twice: there is one payment | 21:03:30 | [bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625) |
+| The student buys a SIM card                         | 21:03:40 | [e49c4460c1c1eec2816ed56521c47468f6920318f303571c7f47eee63d0df1ca](https://stellar.expert/explorer/testnet/tx/e49c4460c1c1eec2816ed56521c47468f6920318f303571c7f47eee63d0df1ca) |
 
 ### XLM into TESTUSD: at a made-up rate
 
 | Step                        | Time     | Transaction                                                                                                                                                                     |
 | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The demo offers 100 TESTUSD | 20:16:15 | [b608b2138c744f371d787fac0aefd2b0c22cfe5eb41431b6faf58d7e95eccbba](https://stellar.expert/explorer/testnet/tx/b608b2138c744f371d787fac0aefd2b0c22cfe5eb41431b6faf58d7e95eccbba) |
-| The student swaps 20 XLM    | 20:16:20 | [7ef2ad5f083c8e76475cf08c49da354514b01260c2c10853a1ea8e1fa7749f5c](https://stellar.expert/explorer/testnet/tx/7ef2ad5f083c8e76475cf08c49da354514b01260c2c10853a1ea8e1fa7749f5c) |
+| The demo offers 100 TESTUSD | 21:03:45 | [a1a0c55bc0fbca98884598f957a3d2e985dced069c4333069d0f21196feaced0](https://stellar.expert/explorer/testnet/tx/a1a0c55bc0fbca98884598f957a3d2e985dced069c4333069d0f21196feaced0) |
+| The student swaps 20 XLM    | 21:03:55 | [e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) |
 
 ## Tried on Testnet
 

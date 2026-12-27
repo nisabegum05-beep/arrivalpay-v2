@@ -1,5 +1,13 @@
 # ArrivalPay v2
 
+Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
+side safer, starting with the hardest moment: a refused visa. After the decision it goes on with the
+first days: a new application, or the first payments in a new city.
+
+Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
+First-days payments don't depend on the country. See
+[what works today and what is next](docs/FACTS.md#product-story).
+
 The demo needs only Node 24+ and an internet connection. It makes its own test accounts, keeps
 their keys in memory and uses made-up people, lists and test money.
 

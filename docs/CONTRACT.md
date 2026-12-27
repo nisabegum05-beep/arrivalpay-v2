@@ -4,6 +4,10 @@ A school promises to refund a fee if a visa is refused. When the refusal is prov
 official list, the family receives the full promised amount from money that an agent keeps ready in
 the contract, and the school then owes that amount to the agent.
 
+The contract is the refund part of ArrivalPay. The payments of the first days, which continue after the
+decision, do not use it. The contract knows a school and a family only by their addresses and a visa
+office only by a hash, so no country and no kind of school is built in.
+
 One contract belongs to one agent. Its token, agent, three checkers, times and rates are fixed at
 deployment. No call can upgrade the contract, change an address or move money to anyone other than
 the recorded family, the agent or the contract itself.

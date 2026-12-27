@@ -1,5 +1,6 @@
 {
   "name": "@arrivalpay/core",
+  "description": "ArrivalPay without a network: amounts, decision lists, refund files and payment requests.",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",

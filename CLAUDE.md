@@ -1,24 +1,29 @@
 # ArrivalPay v2
 
-A Soroban contract and the TypeScript modules that use it. Everything runs on Stellar testnet.
+Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
+side safer, starting with the hardest moment: a refused visa.
+
+A Soroban contract holds the refund after a refusal. Plain Stellar payments continue from there with the
+first days: a new application, or the first payments in a new city. The TypeScript modules use both.
+Everything runs on Stellar Testnet.
 
 ## Commands
 
-| Command                                                                                  | What it does                                                                              |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `npm ci`                                                                                 | Install the exact locked dependencies                                                     |
-| `npm run check`                                                                          | Format, lint, types and TypeScript tests                                                  |
-| `npm run format`                                                                         | Rewrite files in the project format                                                       |
-| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                         |
-| `npm run demo`                                                                           | Run the four examples on Testnet. Needs no `.env`, key or Rust                            |
-| `npm run check:ankara`                                                                   | Check a row of the published Ankara list on chain, without showing it                     |
-| `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json` |
-| `npm run list:check -- --source cz-losangeles`                                           | Check the cumulative list on the web pages of an office. Takes 40 seconds                 |
-| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                       |
-| `cargo fmt --check`                                                                      | Rust format                                                                               |
-| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                 |
-| `cargo test --locked`                                                                    | Contract tests                                                                            |
-| `stellar contract build --locked`                                                        | Build the contract to Wasm                                                                |
+| Command                                                                                  | What it does                                                                                |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `npm ci`                                                                                 | Install the exact locked dependencies                                                       |
+| `npm run check`                                                                          | Format, lint, types and TypeScript tests                                                    |
+| `npm run format`                                                                         | Rewrite files in the project format                                                         |
+| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                           |
+| `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust |
+| `npm run check:ankara`                                                                   | Check a row of a real list on chain, without showing it (example: Ireland)                  |
+| `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`   |
+| `npm run list:check -- --source cz-losangeles`                                           | Check a cumulative list on web pages (example: Czechia). Takes 40 seconds                   |
+| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                         |
+| `cargo fmt --check`                                                                      | Rust format                                                                                 |
+| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                   |
+| `cargo test --locked`                                                                    | Contract tests                                                                              |
+| `stellar contract build --locked`                                                        | Build the contract to Wasm                                                                  |
 
 Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secrets` must pass.
 
@@ -96,11 +101,21 @@ These never go into the repository, logs, error messages or test output:
 Official lists are only read from memory or from a path outside the repository. Tests and CI never
 download them. An application that is not in a list has no decision: never treat it as a refusal.
 
-Ireland and Czechia are only examples. No title, text or command presents the product as made for one
-country: first say what happens, then name the country as an example, and show both.
-
-What is particular to a country lives in its settings file and its reader in
-`packages/core/src/sources/readers`. A test fails if other package code names a country or a city of
-`config/first-days.json`.
-
 Errors name the position of a row, never its number. Tests use made-up numbers only.
+
+## Scope and wording
+
+- The product is for students, whatever their country and their kind of school. Name the kinds together:
+  language schools, high schools, private and public universities, colleges.
+- Ireland and Czechia are only examples. No title, text or command presents the product as made for one
+  country: first say what happens, then name the country as an example, and show both.
+- About countries say: "Any country whose visa office publishes its decisions can be added. First-days
+  payments don't depend on the country." Never say that it works everywhere.
+- The first days are the continuation, not a product of their own: after a refusal the next application,
+  after an approval the arrival in the new city.
+- Keep what works today apart from what is next. Local money in and out, school fees in instalments and
+  new countries are next: today everyone uses the same test dollar. "Product story" in `docs/FACTS.md`
+  has both, with the evidence.
+- What is particular to a country lives in its settings file and its reader in
+  `packages/core/src/sources/readers`. A test fails if other package code names a country or a city of
+  `config/first-days.json`.

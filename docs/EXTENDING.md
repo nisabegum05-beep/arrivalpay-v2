@@ -5,11 +5,13 @@ Five recipes. Each one names the files to change and the test to write first. Be
 
 Recipes 1, 2 and 3 were carried out from the failing to the passing test in a separate copy of the
 repository on 27 December 2026 and then undone: a made-up country with its own file format, a payment for
-books and a call that reads whether a promise is open.
+books and a call that reads whether a promise is open. The made-up country and a new city then ran on
+Testnet too, with the contract code unchanged. The transactions are in [FACTS.md](FACTS.md#what-it-is).
 
 ## 1. A new country or visa office
 
-It must publish its decisions with application numbers. Another office with the same kind of file
+It must publish its decisions with application numbers. A number here has up to 32 capital letters and
+digits; the reader leaves out anything else, such as a hyphen. Another office with the same kind of file
 needs only step 1.
 
 | Step | File                                                                                                                                  |

@@ -1,7 +1,7 @@
 # Limits
 
-What ArrivalPay does not do, and what a school, a family or an agent should know before using it.
-Everything here runs on Stellar Testnet with test money.
+What ArrivalPay does not do, and what a student, a family, a school or an agent should know before
+using it. Everything here runs on Stellar Testnet with test money.
 
 ## The refund
 
@@ -26,6 +26,16 @@ Everything here runs on Stellar Testnet with test money.
   without it the payment fails and can be repeated later.
 - **The refund file is needed to prove a decision.** The contract keeps no copy of it.
 
+## Money and currency
+
+- **Everyone uses the same test dollar.** The family, the student, the schools and the sellers pay and
+  receive TESTUSD, so the currency does not change when the country changes. A contract has one
+  currency, which is chosen when it is deployed.
+- **Local money is not connected.** There is no way to load money from a bank account or a card, for
+  example in Turkish lira, and none to withdraw it. The only exchange is from XLM into the test dollar.
+- **The school fee itself is paid outside ArrivalPay.** Only the promise to refund it is here.
+  Paying a fee in instalments is not built.
+
 ## Privacy
 
 - **The application number is public once a decision is proven**, because it is part of the
@@ -36,7 +46,7 @@ Everything here runs on Stellar Testnet with test money.
 ## Decision lists
 
 - **The refund needs a visa office that publishes its decisions**, and a reader for its files. Ireland
-  and Czechia are two examples.
+  and Czechia are two examples. Another country has to be added first.
 - **One list may cover at most 14 days** with the standard times. An office that publishes only once a
   month would need a contract with other times.
 - **An application that is not in a list has no decision.** It is not a refusal.

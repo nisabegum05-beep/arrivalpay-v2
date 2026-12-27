@@ -1,16 +1,22 @@
 # Architecture
 
-ArrivalPay is for every school that takes a fee before the visa: high schools, private and state
-universities, colleges and language schools. It has two parts that do not depend on each other.
+Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
+side safer, starting with the hardest moment: a refused visa. It makes no difference between language
+schools, high schools, private and public universities, and colleges.
 
-- **Refund after a refusal.** A school promises a family to refund a fee if the visa is refused. An
+It follows the student in two steps:
+
+- **The refund after a refusal.** A school promises a family to refund a fee if the visa is refused. An
   agent keeps the money ready in a contract. When the refusal is proven from the official list, the
-  contract pays the family, and the school then owes the amount to the agent. This works for visa
-  offices that publish their decisions. Ireland and Czechia are two examples.
-- **First days.** Plain Stellar payments for the time around the arrival: a payment link of a seller,
-  a student who asks the family for money, and a swap from XLM. It uses no contract and no visa list.
+  contract pays the family, and the school then owes the amount to the agent. Ireland and Czechia are
+  two examples. Any country whose visa office publishes its decisions can be added.
+- **The first days.** They continue from there. After a refusal the family uses the refund to apply to
+  another school. After an approval the student gets money from the family and makes the first payments
+  in the new city. These are plain Stellar payments without a contract, and they don't depend on the
+  country.
 
-Everything runs on Stellar Testnet.
+Everything runs on Stellar Testnet with one test currency. [FACTS.md](FACTS.md#product-story) keeps what
+works today apart from what is next.
 
 ## Layers
 
@@ -22,9 +28,9 @@ Everything runs on Stellar Testnet.
 | `contracts/arrivalpay` | The rules for the refund money, on chain                              | Nothing of this repository    |
 
 The direction is `scripts` → `packages/stellar` → `packages/core`, never back. Inside
-`packages/stellar`, `refund` and `first-days` do not import each other; what both need is in
-`accounts`, `network` and `errors`. ESLint enforces this, and `scripts/boundaries.test.ts` tests the
-rules themselves.
+`packages/stellar`, `refund` and `first-days` do not import each other, so that each can be changed
+without breaking the other; what both need is in `accounts`, `network` and `errors`. ESLint enforces
+this, and `scripts/boundaries.test.ts` tests the rules themselves.
 
 Both packages run in a browser. They never see a secret key: whoever signs, such as a wallet, is
 passed in as a function.

@@ -1,5 +1,6 @@
 {
   "name": "arrivalpay-v2",
+  "description": "Students cross borders for language schools, high schools and universities. ArrivalPay makes the money side safer, starting with the hardest moment: a refused visa.",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",

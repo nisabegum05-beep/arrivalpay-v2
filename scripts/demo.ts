@@ -11,11 +11,17 @@ import { assertCodeOnTestnet, readDeployment } from "./lib/deployments.ts";
 const show: Print = (line) => console.log(line);
 const INTRODUCTION = `ArrivalPay demo on Stellar Testnet, with made-up people, lists and test money.
 
+Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
+side safer, starting with the hardest moment: a refused visa.
+
 A school promises a family to refund 25 TESTUSD if the visa is refused.
 An agent keeps the money ready in a contract, so that the family does not wait for the school.
 Three checkers read the official decision list, and two of them must confirm it.
 
+After the decision come the first days: a new application, or the first payments in a new city.
+
 Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
+First-days payments don't depend on the country.
 `;
 
 /** Runs an example out of sight and returns what it wrote, so that the first one stays readable. */
@@ -75,7 +81,7 @@ async function run(): Promise<void> {
   // Starts only now, so that it cannot slow down the refund.
   let untilNewSchool = 0;
   const payments = later(
-    (print) => new Story("FIRST DAYS · Plain payments, no contract", fees, print, "firstDays"),
+    (print) => new Story("FIRST DAYS · What comes after the decision", fees, print, "firstDays"),
     async (story) => {
       untilNewSchool = await firstDays(story, worlds, visitors, { ...timing, approval: approved });
     },

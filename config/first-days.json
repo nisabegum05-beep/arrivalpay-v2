@@ -3,13 +3,13 @@
   "places": [
     {
       "id": "dublin",
-      "name": "Dublin, Ireland",
+      "name": "Dublin, Ireland (example)",
       "sellers": [
         {
           "id": "new-school",
           "name": "Demo merchant: new school",
           "kind": "application-fee",
-          "description": "Next semester",
+          "description": "Next term",
           "amount": "5"
         },
         {
@@ -44,7 +44,7 @@
     },
     {
       "id": "prague",
-      "name": "Prague, Czechia",
+      "name": "Prague, Czechia (example)",
       "sellers": [
         {
           "id": "tram",
