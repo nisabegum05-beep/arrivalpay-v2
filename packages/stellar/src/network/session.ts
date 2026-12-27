@@ -43,18 +43,27 @@ export class SigningSession {
     return this.#unresolved;
   }
 
+  /** Calls a contract. */
   async run(
     method: string,
     operation: xdr.Operation,
     feeLimit = MAX_FEE_STROOPS,
   ): Promise<InvocationResult> {
+    return this.send(() => prepareInvocation(method, operation, this.address, feeLimit));
+  }
+
+  /**
+   * Prepares a transaction, has it signed and sends it. What `prepare` finds on the chain stays
+   * true for this account until then, because nothing else is sent in between.
+   */
+  async send(prepare: () => Promise<PreparedInvocation>): Promise<InvocationResult> {
     if (this.#isBusy)
       throw new SorobanError("NOT_CONFIRMED", "Another transaction is still being sent.");
     this.#isBusy = true;
     try {
       await this.#resolveEarlier();
       await assertTestnet();
-      const prepared = await prepareInvocation(method, operation, this.address, feeLimit);
+      const prepared = await prepare();
       const signed = await this.#sign(prepared).catch(() => {
         throw new SorobanError(
           "WALLET_REJECTED",

@@ -1,7 +1,7 @@
 import { Keypair, Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { network } from "./testnet.ts";
 import { horizon } from "./horizon.ts";
-import { httpStatus, safeError, StellarError, transactionCodes } from "../errors/stellar-error.ts";
+import { httpStatus, safeError, StellarError } from "../errors/stellar-error.ts";
 
 export type TransactionResult = {
   hash: string;
@@ -80,27 +80,6 @@ export async function transactionStatus(
       return { hash, state: "pending" };
     }
     throw safeError(error);
-  }
-}
-
-export async function submitSignedTransaction(
-  transaction: Transaction,
-): Promise<TransactionResult> {
-  const hash = transactionHash(transaction);
-  try {
-    const result = await horizon.submitTransaction(transaction);
-    if (result.hash !== hash || !result.successful) return transactionStatus(hash);
-    return { hash, state: "confirmed" };
-  } catch (error) {
-    if (transactionCodes(error).length)
-      return { hash, state: "failed", message: safeError(error).message };
-    // A dropped connection or 504 does not prove rejection. Preserve the hash
-    // and query it instead of blindly submitting a newly sequenced transaction.
-    return {
-      hash,
-      state: "pending",
-      message: "The result is not confirmed yet. Check this transaction before trying again.",
-    };
   }
 }
 

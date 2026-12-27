@@ -65,7 +65,7 @@ export function listId({ source, fileSha256, root, start, end }: VisaListData): 
   );
 }
 
-function labelledHash(label: string, ...parts: Uint8Array[]): string {
+export function labelledHash(label: string, ...parts: Uint8Array[]): string {
   return bytesToHex(hash(Uint8Array.from([ascii(label), ...parts].flatMap((part) => [...part]))));
 }
 

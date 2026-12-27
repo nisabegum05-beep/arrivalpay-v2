@@ -8,6 +8,9 @@ export type StellarErrorCode =
   | "TRUSTLINE_EXISTS"
   | "INVALID_RESPONSE"
   | "TRANSACTION_FAILED"
+  | "LOW_BALANCE"
+  | "RECIPIENT"
+  | "NOT_CHECKED"
   | "NETWORK";
 
 export class StellarError extends Error {

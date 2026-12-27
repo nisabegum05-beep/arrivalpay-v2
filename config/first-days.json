@@ -1,0 +1,80 @@
+{
+  "paymentPage": "https://arrivalpay.example/pay",
+  "places": [
+    {
+      "id": "dublin",
+      "name": "Dublin, Ireland",
+      "sellers": [
+        {
+          "id": "new-school",
+          "name": "Demo merchant: new school",
+          "kind": "application-fee",
+          "description": "Next semester",
+          "amount": "5"
+        },
+        {
+          "id": "bus",
+          "name": "Demo merchant: city bus",
+          "kind": "transport",
+          "description": "Weekly ticket",
+          "amount": "6"
+        },
+        {
+          "id": "hostel",
+          "name": "Demo merchant: student hostel",
+          "kind": "housing",
+          "description": "First night",
+          "amount": "20"
+        },
+        {
+          "id": "sim",
+          "name": "Demo merchant: phone shop",
+          "kind": "sim",
+          "description": "30 days of data",
+          "amount": "4"
+        },
+        {
+          "id": "canteen",
+          "name": "Demo merchant: canteen",
+          "kind": "food",
+          "description": "Lunch",
+          "amount": "3"
+        }
+      ]
+    },
+    {
+      "id": "prague",
+      "name": "Prague, Czechia",
+      "sellers": [
+        {
+          "id": "tram",
+          "name": "Demo merchant: tram and metro",
+          "kind": "transport",
+          "description": "Monthly ticket",
+          "amount": "6"
+        },
+        {
+          "id": "dormitory",
+          "name": "Demo merchant: dormitory",
+          "kind": "housing",
+          "description": "First night",
+          "amount": "15"
+        },
+        {
+          "id": "sim",
+          "name": "Demo merchant: phone shop",
+          "kind": "sim",
+          "description": "30 days of data",
+          "amount": "4"
+        },
+        {
+          "id": "canteen",
+          "name": "Demo merchant: canteen",
+          "kind": "food",
+          "description": "Lunch",
+          "amount": "3"
+        }
+      ]
+    }
+  ]
+}
