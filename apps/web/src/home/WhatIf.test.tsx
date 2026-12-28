@@ -14,7 +14,9 @@ it("has the days and the fee of the contract", () => {
   const { lateGrace, lateFeeBps, withdrawNotice } = STANDARD_TIMES;
   expect([lateGrace / DAY, lateFeeBps / 100]).toEqual([7, 1]);
   expect(page).toContain("Seven days are without a fee. After that, 1 % is added.");
-  expect(page).toContain(`announce that ${withdrawNotice / DAY} days before`);
+  expect(page).toContain(
+    `announce that ${withdrawNotice / DAY} days before. Money for a proven refusal stays. A promise without a proven refusal is not kept back.`,
+  );
 });
 
 it("has the numbers of the examples that it starts", () => {

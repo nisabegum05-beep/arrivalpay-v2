@@ -46,10 +46,10 @@ function Intro({ onStart, problem }: IntroProps) {
       </p>
       <div className="start rise">
         <Button onPress={onStart}>Start demo</Button>
-        <WalletLink />
         <p className="soft">
           No wallet needed. Every step is a real transaction on a test network.
         </p>
+        <WalletLink />
       </div>
       {problem && <p role="alert">{problem}</p>}
     </div>

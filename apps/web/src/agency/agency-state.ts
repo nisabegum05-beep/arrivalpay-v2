@@ -7,6 +7,7 @@ import {
 } from "@arrivalpay/stellar";
 import { shown } from "../ui/amount.ts";
 import { dayOf, lengthOf } from "../ui/date.ts";
+import { WHAT_STAYS } from "../ui/what-stays.ts";
 
 export type AgencyFacts = {
   /** Of the one promise in this demo. Undefined before the school signs. */
@@ -78,7 +79,7 @@ function owedToYou({ agentPaidAt, openTotal, times, now }: AgencyFacts): AgencyV
 /** A family can see an announcement long before any money leaves. */
 export function withdrawalText(pending: PendingWithdrawal | null): string {
   if (!pending || pending.state === "over")
-    return "You must announce it 21 days before, so that every family can see it. Money that a family is owed always stays.";
+    return `You must announce it 21 days before, so that every family can see it. ${WHAT_STAYS}`;
   const { amount, earliest, latest } = pending;
   return `Announced: ${shown(amount)} can leave from ${dayOf(earliest)} to ${dayOf(latest)}. Every family can see this.`;
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { DemoId } from "../examples/cards.ts";
 import { Stamp } from "../examples/Stamp.tsx";
 import { Button } from "../ui/Button.tsx";
+import { WHAT_STAYS } from "../ui/what-stays.ts";
 import { useStart } from "../app/use-start.ts";
 import { Counting } from "./Counting.tsx";
 import { Underlined } from "./Underlined.tsx";
@@ -53,7 +54,7 @@ const CASES: Case[] = [
   },
   {
     title: "the agency wants its money back?",
-    text: "It has to announce that 21 days before. What a family is still owed stays there.",
+    text: `It has to announce that 21 days before. ${WHAT_STAYS}`,
     picture: (
       <strong className="figure">
         <Counting>21</Counting> days

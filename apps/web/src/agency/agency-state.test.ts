@@ -83,6 +83,9 @@ describe("taking money out", () => {
 
   it("needs an announcement first", () => {
     expect(withdrawalText(null)).toMatch(/21 days before/);
+    expect(withdrawalText(null)).toMatch(
+      /Money for a proven refusal stays\. A promise without a proven refusal is not kept back\.$/,
+    );
   });
 
   it("says from when until when", () => {

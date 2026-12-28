@@ -39,7 +39,9 @@ describe("what the agency has announced to take out", () => {
     expect(text).toMatch(
       /The agency has announced to take out 50, from 5 Feb 2027 to 12 Feb 2027\./,
     );
-    expect(text).toMatch(/What a family is owed always stays\./);
+    expect(text).toMatch(
+      /Money for a proven refusal stays\. A promise without a proven refusal is not kept back\.$/,
+    );
   });
 
   it("is gone when it can no longer be used", () => {

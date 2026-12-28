@@ -1,6 +1,7 @@
 import type { PendingWithdrawal, PromiseStatus } from "@arrivalpay/stellar";
 import { shown } from "../ui/amount.ts";
 import { dayOf } from "../ui/date.ts";
+import { WHAT_STAYS } from "../ui/what-stays.ts";
 
 export type ReadyMoneyFacts = {
   status: PromiseStatus | undefined;
@@ -24,5 +25,5 @@ export function readyMoneyText({ status, reserve, openTotal, owed }: ReadyMoneyF
 export function announcedText(pending: PendingWithdrawal | null): string | undefined {
   if (!pending || pending.state === "over") return undefined;
   const { amount, earliest, latest } = pending;
-  return `The agency has announced to take out ${shown(amount)}, from ${dayOf(earliest)} to ${dayOf(latest)}. What a family is owed always stays.`;
+  return `The agency has announced to take out ${shown(amount)}, from ${dayOf(earliest)} to ${dayOf(latest)}. ${WHAT_STAYS}`;
 }
