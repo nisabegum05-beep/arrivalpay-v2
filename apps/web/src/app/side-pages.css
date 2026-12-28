@@ -1,0 +1,57 @@
+/* The name of the page on each side waits behind the edge of the window. */
+.doors {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: clip;
+  pointer-events: none;
+}
+.door {
+  position: absolute;
+  top: 42%;
+  padding: 16px 9px;
+  border: var(--line);
+  background: var(--paper);
+  font-size: 1.1rem;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  writing-mode: vertical-rl;
+  transition:
+    translate 0.32s var(--enter),
+    background-color 0.16s,
+    color 0.16s;
+}
+.door[data-side="back"] {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  translate: min(0px, var(--pull, 0px) - 100%);
+}
+.door[data-side="forward"] {
+  right: 0;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  translate: max(0px, var(--pull, 0px) + 100%);
+}
+.doors[data-held] .door {
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+/* Letting go now changes the page. */
+.doors[data-enough] .door {
+  background: var(--teal-deep);
+  color: #fff;
+}
+
+main {
+  transition: translate 0.32s var(--enter);
+}
+main[data-held] {
+  transition: none;
+  will-change: translate;
+}
+/* Sideways on a touchpad changes the page here. Everywhere else the browser goes back. */
+html:has(.door) {
+  overscroll-behavior-x: none;
+}

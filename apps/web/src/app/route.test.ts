@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { directionTo, pageAt } from "./route.ts";
+import { directionBetween, pageAt, pageBeside } from "./route.ts";
 
 it.each([
   ["/", "home"],
@@ -17,7 +17,26 @@ it.each([
   expect(pageAt(path)).toBe(page);
 });
 
-it("goes back when the visitor uses the back button", () => {
-  expect(directionTo(3, 2)).toBe("back");
-  expect(directionTo(2, 3)).toBe("forward");
+it.each([
+  ["family", "school", "forward"],
+  ["school", "student", "forward"],
+  ["checkers", "family", "back"],
+  ["home", "family", "forward"],
+  ["agency", "home", "back"],
+  ["student", "pay", "forward"],
+] as const)("the way from %s to %s is %s", (from, to, direction) => {
+  expect(directionBetween(from, to)).toBe(direction);
+});
+
+it.each([
+  ["family", undefined, "school"],
+  ["school", "family", "agency"],
+  ["agency", "school", "checkers"],
+  ["checkers", "agency", "student"],
+  ["student", "checkers", undefined],
+  ["home", undefined, undefined],
+  ["pay", undefined, undefined],
+] as const)("%s has %s on the left and %s on the right", (page, left, right) => {
+  expect(pageBeside(page, "back")).toBe(left);
+  expect(pageBeside(page, "forward")).toBe(right);
 });

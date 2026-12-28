@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import type { Start } from "../examples/cards.ts";
 import { isCalm } from "../ui/calm.ts";
 import { newListeners } from "./listeners.ts";
-import { type Direction, directionTo, type Page, pageAt } from "./route.ts";
+import { directionBetween, type Page, pageAt, type RolePage } from "./route.ts";
 
 type PageModule = {
   default: ComponentType;
@@ -23,21 +23,21 @@ const TITLES: Record<Page, string> = {
   student: "The student · ArrivalPay",
   pay: "A payment · ArrivalPay",
 };
+const person = (role: RolePage) => () => import("./people.ts").then((people) => people[role]);
 /** Only the pages that use the network load the Stellar code. */
 const LOADERS: Record<Page, () => Promise<PageModule>> = {
   home: () => import("../home/Home.tsx"),
   start: () => import("../start/page.ts"),
-  family: () => import("../family/page.ts"),
-  school: () => import("../school/page.ts"),
-  agency: () => import("../agency/page.ts"),
-  checkers: () => import("../checkers/page.ts"),
-  student: () => import("../student/page.ts"),
+  family: person("family"),
+  school: person("school"),
+  agency: person("agency"),
+  checkers: person("checkers"),
+  student: person("student"),
   pay: () => import("../pay/page.ts"),
 };
 const loaded = new Map<Page, PageModule>();
 const { tell, subscribe } = newListeners();
 let shown: Shown | undefined;
-let position = 0;
 
 export function load(page: Page): Promise<PageModule> {
   const known = loaded.get(page);
@@ -54,10 +54,9 @@ export const shownPage = () => shown!;
 /** Shows the page of the address that the tab was opened with. */
 export async function openFirstPage(): Promise<void> {
   history.scrollRestoration = "manual";
-  position = positionInHistory();
-  history.replaceState({ position }, "");
-  addEventListener("popstate", () => void goBackOrForward());
-  await show(pageAt(location.pathname));
+  const showAddress = () => show(pageAt(location.pathname));
+  addEventListener("popstate", () => void showAddress());
+  await showAddress();
 }
 
 /** `start` begins this example on the page that opens. */
@@ -65,23 +64,13 @@ export async function navigate(address: string, start?: Start): Promise<void> {
   const page = pageAt(new URL(address, location.href).pathname);
   // Loaded first: when that fails, the address must not have changed.
   await load(page);
-  position += 1;
-  history.pushState({ position }, "", address);
-  await show(page, "forward", start);
+  history.pushState(null, "", address);
+  await show(page, start);
 }
 
-async function goBackOrForward(): Promise<void> {
-  const direction = directionTo(position, positionInHistory());
-  position = positionInHistory();
-  await show(pageAt(location.pathname), direction);
-}
-
-function positionInHistory(): number {
-  return (history.state as { position?: number } | null)?.position ?? 0;
-}
-
-async function show(page: Page, direction?: Direction, start?: Start): Promise<void> {
+async function show(page: Page, start?: Start): Promise<void> {
   const { default: Screen, enter } = await load(page);
+  const before = shown?.page;
   const change = () => {
     enter?.(start);
     shown = { page, address: location.href, Screen };
@@ -89,8 +78,8 @@ async function show(page: Page, direction?: Direction, start?: Start): Promise<v
     flushSync(tell);
     scrollTo(0, 0);
   };
-  if (!direction || !("startViewTransition" in document) || isCalm()) return change();
-  document.documentElement.dataset.direction = direction;
+  if (!before || !("startViewTransition" in document) || isCalm()) return change();
+  document.documentElement.dataset.direction = directionBetween(before, page);
   const transition = document.startViewTransition(change);
   // Turning the phone can end the animation early. The page has changed all the same.
   transition.ready.catch(() => undefined);

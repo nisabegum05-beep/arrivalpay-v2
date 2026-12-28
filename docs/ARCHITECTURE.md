@@ -111,7 +111,7 @@ plays every person, each on a page of their own.
 
 | Folder in `apps/web/src`                                   | What is in it                                                                                                                  |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `app`                                                      | The addresses, the change from page to page and the bar at the top                                                             |
+| `app`                                                      | The addresses, the bar at the top, and the change from page to page: by a link, a finger or a touchpad                         |
 | `home`                                                     | The first page. It is shown without the Stellar code, which is loaded in the background a moment later                         |
 | `start`, `examples`                                        | Picking an example, or connecting a wallet first                                                                               |
 | `family`, `school`, `agency`, `checkers`, `student`, `pay` | One page each. A function such as `familyState` turns what the chain says into one state with its words, and has tests for all |

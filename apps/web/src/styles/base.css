@@ -19,6 +19,7 @@ body {
   min-height: 100dvh;
 }
 /* Not on the body: a browser hands that over to the window, and a phone then shrinks the whole page. */
+#root,
 main {
   overflow-x: clip;
 }

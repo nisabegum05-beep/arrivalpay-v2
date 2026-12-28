@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { shownPage, subscribe } from "./navigation.ts";
+import { SidePages } from "./SidePages.tsx";
 import { TopBar } from "./TopBar.tsx";
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
       <main ref={main} tabIndex={-1} key={address}>
         <Screen />
       </main>
+      <SidePages page={page} main={main} />
     </>
   );
 }
