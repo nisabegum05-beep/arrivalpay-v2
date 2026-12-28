@@ -85,7 +85,7 @@ lists all of them with their inputs, results and error sentences.
 | School: make a promise                 | `createRefundFile` → `refundFileText` (the family saves it) → `RefundClient.signPromise`       |
 | Family: check the file on the same day | `parseRefundFile` → `checkFileOnChain`, `readReserve`, `readPendingWithdrawal`                 |
 | Family: prove a decision               | `parseRefundFile` → `readVisaList` → `readConfirmations` → `resultFor` → `RefundClient.settle` |
-| School: repay                          | `readPromise` → `RefundClient.pay`                                                             |
+| School: repay                          | `readPromise` → `repayment`, show the sum → `RefundClient.pay`                                 |
 | Checker: confirm a list                | `readVisaList`, show the counts → `RefundClient.confirmList`                                   |
 | Agent                                  | `setLimit`, `deposit`, `announceWithdraw`, `withdraw`                                          |
 | Seller or student: ask for money       | `createRequest` → `requestLink`, later `findPayment`                                           |

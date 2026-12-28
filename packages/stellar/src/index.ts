@@ -21,5 +21,6 @@ export * from "./refund/deployment.ts";
 export * from "./refund/family-account.ts";
 export * from "./refund/pending-withdrawal.ts";
 export * from "./refund/reads.ts";
+export * from "./refund/repayment.ts";
 export * from "./refund/storage-life.ts";
 export * from "./refund/times.ts";
