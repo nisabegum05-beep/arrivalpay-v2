@@ -41,7 +41,9 @@
 
 ## What families go through
 
-Families pay a school before they know if the visa will be approved. If it is refused, many don't know what they will get back, or when. These are real cases from the news and official pages:
+**Why I built this.** A friend of mine, a computer engineering student from Türkiye, wanted to study at a university in Germany. My friend took language exams, prepared document after document, and set aside the money the university asked for. Then came the wait for the visa. Watching that wait made me ask: if the answer is no, what happens to the money? That question became ArrivalPay.
+
+Many families face the same question. They pay a school before they know if the visa will be approved. If it is refused, many don't know what they will get back, or when. These are real cases from the news and official pages:
 
 | Where                        | What happened                                                                                                                    | Source                                                                                           |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
