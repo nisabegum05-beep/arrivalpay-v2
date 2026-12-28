@@ -48,13 +48,14 @@ its diff shows exactly what changed.
 
 ## Work of others
 
-The drawings of the website and of `docs/images` were made for this project, and the screens in `docs/images`
-are from the website itself. These parts come from others:
+The drawings of the website, of `docs/images` and of the demo film were made for this project, and so were the
+sounds of the film. The screens in `docs/images` are from the website itself. These parts come from others:
 
-| What                          | Where                                                                                                                       | From                                         | Licence                                                |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
-| The font Figtree              | The website, and the texts in the pictures of `docs/images`                                                                 | `@fontsource-variable/figtree` 5.3.1         | SIL Open Font License 1.1                              |
-| The outlines of the world map | `apps/web/src/home/world-map.svg`, `apps/web/src/home/cases-map.svg`, `docs/images/cases-*.svg`, `apps/web/src/home/map.ts` | `world-atlas` 2.0.2, made from Natural Earth | ISC. The data of Natural Earth is in the public domain |
+| What                                           | Where                                                                                                                                      | From                                         | Licence                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------ |
+| The font Figtree                               | The website, the demo film, and the texts in the pictures of `docs/images`                                                                 | `@fontsource-variable/figtree` 5.3.1         | SIL Open Font License 1.1                              |
+| The outlines of the world map                  | `apps/web/src/home/world-map.svg`, `apps/web/src/home/cases-map.svg`, `docs/images/cases-*.svg`, `apps/web/src/home/map.ts`, the demo film | `world-atlas` 2.0.2, made from Natural Earth | ISC. The data of Natural Earth is in the public domain |
+| The voice of the demo film, made by a computer | The demo film                                                                                                                              | The voice `af_heart` of Kokoro-82M           | Apache License 2.0                                     |
 
 ## Other files
 

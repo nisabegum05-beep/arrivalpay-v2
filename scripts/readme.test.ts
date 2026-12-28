@@ -25,10 +25,12 @@ describe("README", () => {
     expect(commands.filter((command) => !(command in scripts))).toEqual([]);
   });
 
-  it("takes every transaction, contract and number of tests from docs/FACTS.md", () => {
+  it("takes every transaction, contract, film and number of tests from docs/FACTS.md", () => {
     const onChain = found(/testnet\/(?:tx|contract)\/(\w+)/g);
     expect(onChain.length).toBeGreaterThan(10);
-    expect(onChain.filter((id) => !facts.includes(id))).toEqual([]);
+    const films = found(/(https:\/\/x\.com\/[^)"\s]+)/g);
+    expect(films).toHaveLength(1);
+    expect([...onChain, ...films].filter((link) => !facts.includes(link))).toEqual([]);
     for (const count of found(/(\d+) (?:TypeScript|contract) (?:and|tests)/g))
       expect(facts).toContain(`${count} tests passed`);
   });

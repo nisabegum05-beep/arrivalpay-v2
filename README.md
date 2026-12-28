@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://arrivalpay.vercel.app"><img src="docs/images/open-the-app.svg" height="48" alt="Open the app"></a>
   <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7"><img src="docs/images/live-on-stellar-testnet.svg" height="48" alt="Live on Stellar testnet"></a>
+  <a href="https://x.com/begumerklch/status/2137615963822399515"><img src="docs/images/watch-the-demo.svg" height="48" alt="Watch the demo"></a>
 </p>
 
 **Try it now**
@@ -158,6 +159,8 @@ Follow a refund yourself: with your own wallet, without one, or in a terminal. E
 - **With your own wallet:** press `Use your own wallet` in [the app](https://arrivalpay.vercel.app) and connect Varial, formerly Freighter. You sign for the family.
 - **Without a wallet:** press `Start demo` and play every role. Preparing takes about half a minute.
 - **In a terminal:** `npm ci && npm run demo` takes about two minutes and reports `RESULT: every example ended as it should.`
+
+[Watch the demo](https://x.com/begumerklch/status/2137615963822399515) in 75 seconds.
 
 One refund, from the promise to the next application:
 
