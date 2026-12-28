@@ -22,6 +22,13 @@ describe("the first page", () => {
     expect(places).toEqual([...places].sort((one, other) => one - other));
   });
 
+  it("shows other countries between the problem and the solution", () => {
+    const sections = [...renderToStaticMarkup(<Home />).matchAll(/<section[^>]*="([\w-]+)"/g)];
+    const names = sections.map(([, name]) => name);
+    expect(names.indexOf("cases")).toBe(names.indexOf("problem") + 1);
+    expect(names.indexOf("cases")).toBe(names.indexOf("solution") - 1);
+  });
+
   it("claims nothing that is not true", () => {
     expect(page).not.toMatch(/trustless|guarantee|insur|automatic|government.verified|real USDC/i);
     expect(page).not.toMatch(/every country|any school|worldwide|everywhere/i);
@@ -130,6 +137,7 @@ describe("the first page", () => {
     expect([...lines].map(([, word]) => word)).toEqual([
       "today",
       "before",
+      "other countries",
       "promise",
       "if…",
       "gets",

@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import facts from "../../../../docs/FACTS.md?raw";
 import { words } from "../testing/demo-state.ts";
+import { sameNumbers } from "../testing/same-numbers.ts";
 import { Audience } from "./Audience.tsx";
 import { AGENCIES, HELD_BACK, PAID_FIRST, QUOTE, SCHOOLS } from "./audience.ts";
 
@@ -71,8 +72,3 @@ describe("what the note reports", () => {
     expect(facts).toContain(`"${QUOTE.text.replace(/\.$/, "")}"`);
   });
 });
-
-function sameNumbers(text: string, row: string) {
-  const numbers = text.match(/\d[\d,.]*\d|\d+/g) ?? [];
-  return numbers.every((number) => row.includes(number));
-}

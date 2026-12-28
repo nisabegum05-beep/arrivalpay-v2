@@ -1,4 +1,5 @@
 import { Audience } from "./Audience.tsx";
+import { Cases } from "./Cases.tsx";
 import { Ending } from "./Ending.tsx";
 import { Goal } from "./Goal.tsx";
 import { Hero } from "./Hero.tsx";
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <Audience />
       <Problem />
+      <Cases />
       <HowItWorks />
       <WhatIf />
       <WhoGains />
