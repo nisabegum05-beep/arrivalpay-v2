@@ -1,0 +1,14 @@
+{
+  "name": "@arrivalpay/test-world",
+  "description": "Made-up people, lists and test money on Stellar Testnet, for the demo and the website.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@arrivalpay/core": "0.1.0",
+    "@arrivalpay/stellar": "0.1.0",
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}

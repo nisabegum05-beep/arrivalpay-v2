@@ -1,35 +1,28 @@
 import { displayAmount, formatAmount, type IssuedAsset } from "@arrivalpay/core";
 import {
-  type ContractTimes,
-  deployContract,
   type InvocationResult,
-  network,
   readBalance,
   RefundClient,
   SigningSession,
 } from "@arrivalpay/stellar";
-import { Asset, Keypair } from "@stellar/stellar-sdk";
 import {
-  createAccounts,
-  deployAssetContract,
-  fundAccount,
+  createWorlds as createOnTestnet,
   keypairSigner,
   offerAsset,
-} from "../lib/testnet-setup.ts";
-import { type Balances, confirmed, type FeeBook } from "./story.ts";
+  type Role,
+  type SetupStep,
+  type TestWorld,
+  tokenOf,
+  type Visitor,
+  type WorldPlan,
+} from "@arrivalpay/test-world";
+import type { Balances, FeeBook } from "./story.ts";
 
-const ASSET_CODE = "TESTUSD";
-const ROLES = [
-  "deployer",
-  "agent",
-  "school",
-  "family",
-  "checker 1",
-  "checker 2",
-  "checker 3",
-  "stranger",
-] as const;
-export type Role = (typeof ROLES)[number];
+const FEE_NAMES: Record<SetupStep, string> = {
+  accounts: "accounts",
+  token: "TESTUSD contract",
+  contract: "deployer of contracts",
+};
 
 /** One contract and the made-up people around it. The keys exist only while the demo runs. */
 export type World = {
@@ -38,10 +31,7 @@ export type World = {
   client: (role: Role) => RefundClient;
   money: () => Promise<Balances>;
 };
-type Plan = { times: ContractTimes; familyStartsWith?: string };
 
-const VISITORS = ["student", "new school", "tram", "phone shop"] as const;
-type Visitor = (typeof VISITORS)[number];
 /** The student and the demo merchants. They never touch a contract. */
 export type Visitors = {
   asset: IssuedAsset;
@@ -53,52 +43,22 @@ export type Visitors = {
 };
 export type Demo<Name extends string> = { worlds: Record<Name, World>; visitors: Visitors };
 
-/** Every example gets its own accounts, so that all of them can run at the same time. */
 export async function createWorlds<Name extends string>(
   wasmHash: string,
-  plan: Record<Name, Plan>,
+  plan: Record<Name, WorldPlan>,
   fees: FeeBook,
 ): Promise<Demo<Name>> {
-  const funder = Keypair.random();
-  const issuer = Keypair.random();
-  const asset = { code: ASSET_CODE, issuer: issuer.publicKey() };
-  const people = Object.entries<Plan>(plan).map(([name, { times, familyStartsWith = "0" }]) => ({
+  const { asset, issuer, worlds, visitors } = await createOnTestnet(
+    wasmHash,
+    plan,
+    (step, { fee }) => fees.add("setup", FEE_NAMES[step], fee ?? "0"),
+  );
+  const forDemo = Object.entries<TestWorld>(worlds).map(([name, world]) => [
     name,
-    times,
-    familyStartsWith,
-    keys: newKeys(ROLES),
-  }));
-  const visitors = newKeys(VISITORS);
-
-  await fundAccount(funder.publicKey());
-  const accounts = await createAccounts({
-    funder,
-    issuer,
-    assetCode: ASSET_CODE,
-    holders: [
-      ...people.flatMap(({ keys, familyStartsWith }) => [
-        { key: keys.agent, amount: "100" },
-        { key: keys.school, amount: "100" },
-        { key: keys.family, amount: familyStartsWith },
-      ]),
-      ...Object.values(visitors).map((key) => ({ key, amount: "0" })),
-    ],
-    others: people.flatMap(({ keys }) =>
-      ROLES.filter((role) => !["agent", "school", "family"].includes(role)).map((r) => keys[r]),
-    ),
-  });
-  confirmed("Creating the accounts", accounts);
-  fees.add("setup", "accounts", accounts.fee ?? "0");
-
-  const [, ...worlds] = await Promise.all([
-    createToken(issuer, asset, fees),
-    ...people.map(async ({ name, times, keys }) => {
-      const world = await createWorld(wasmHash, times, keys, asset, fees);
-      return [name, world] as const;
-    }),
+    worldForDemo(world, asset),
   ]);
   return {
-    worlds: Object.fromEntries(worlds) as Record<Name, World>,
+    worlds: Object.fromEntries(forDemo) as Record<Name, World>,
     visitors: {
       asset,
       address: (who) => visitors[who].publicKey(),
@@ -109,48 +69,15 @@ export async function createWorlds<Name extends string>(
   };
 }
 
-function newKeys<Who extends string>(names: readonly Who[]): Record<Who, Keypair> {
-  return Object.fromEntries(names.map((who) => [who, Keypair.random()])) as Record<Who, Keypair>;
-}
-
-const tokenOf = ({ code, issuer }: IssuedAsset) =>
-  new Asset(code, issuer).contractId(network.passphrase);
-
-async function shownBalance(asset: IssuedAsset, holder: string): Promise<string> {
-  return displayAmount(formatAmount(await readBalance(tokenOf(asset), holder)));
-}
-
-async function createToken(issuer: Keypair, asset: IssuedAsset, fees: FeeBook): Promise<void> {
-  const token = await deployAssetContract(issuer, asset);
-  confirmed("Creating the TESTUSD contract", token);
-  fees.add("setup", "TESTUSD contract", token.fee ?? "0");
-}
-
-async function createWorld(
-  wasmHash: string,
-  times: ContractTimes,
-  keys: Record<Role, Keypair>,
-  asset: IssuedAsset,
-  fees: FeeBook,
-): Promise<World> {
+function worldForDemo({ contract, keys }: TestWorld, asset: IssuedAsset): World {
   const address = (role: Role) => keys[role].publicKey();
-  const deployed = await deployContract(
-    new SigningSession(keypairSigner(keys.deployer)),
-    wasmHash,
-    {
-      token: tokenOf(asset),
-      agent: address("agent"),
-      checkers: [address("checker 1"), address("checker 2"), address("checker 3")],
-      times,
-    },
-  );
-  confirmed("Creating a contract", deployed);
-  fees.add("setup", "deployer of contracts", deployed.fee ?? "0");
-
-  const contract = deployed.value!;
-  const clients = Object.fromEntries(
-    ROLES.map((role) => [role, new RefundClient(contract, keypairSigner(keys[role]))]),
-  ) as Record<Role, RefundClient>;
+  const clients = new Map<Role, RefundClient>();
+  // One client for each account, because it keeps the transaction whose result is still open.
+  const client = (role: Role) => {
+    const known = clients.get(role) ?? new RefundClient(contract, keypairSigner(keys[role]));
+    clients.set(role, known);
+    return known;
+  };
   const money = async () => {
     const [family, reserve, school, agent] = await Promise.all(
       [address("family"), contract, address("school"), address("agent")].map((holder) =>
@@ -159,5 +86,9 @@ async function createWorld(
     );
     return { family: family!, reserve: reserve!, school: school!, agent: agent! };
   };
-  return { contract, address, client: (role) => clients[role], money };
+  return { contract, address, client, money };
+}
+
+async function shownBalance(asset: IssuedAsset, holder: string): Promise<string> {
+  return displayAmount(formatAmount(await readBalance(tokenOf(asset), holder)));
 }

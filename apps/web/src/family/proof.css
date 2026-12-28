@@ -1,0 +1,21 @@
+.proof {
+  padding: 14px 20px;
+}
+.proof summary {
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.proof summary span {
+  margin-left: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.proof ol {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}

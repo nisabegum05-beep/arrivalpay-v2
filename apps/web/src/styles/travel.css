@@ -1,0 +1,46 @@
+/* From page to page: the new one pushes the old one aside. The bar and the student stay. */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    view-transition-name: page;
+  }
+  .bar {
+    view-transition-name: bar;
+  }
+  .student {
+    view-transition-name: student;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.48s;
+    animation-timing-function: var(--enter);
+  }
+  ::view-transition-old(page) {
+    animation: push-out 0.48s var(--enter) both;
+  }
+  ::view-transition-new(page) {
+    animation: push-in 0.48s var(--enter) both;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-group(student) {
+    z-index: 2;
+  }
+  ::view-transition-group(bar) {
+    z-index: 3;
+  }
+  html[data-direction="back"] {
+    --way: -1;
+  }
+}
+@keyframes push-out {
+  to {
+    translate: calc(var(--way, 1) * -100%);
+  }
+}
+@keyframes push-in {
+  from {
+    translate: calc(var(--way, 1) * 100%);
+  }
+}

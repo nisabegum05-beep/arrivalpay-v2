@@ -1,0 +1,150 @@
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  border: var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 18px;
+  border-radius: 12px 0 0;
+  background: var(--teal-deep);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.ticket-amount {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 6px;
+}
+.ticket-amount strong {
+  font-size: 2.9rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.ticket-amount span {
+  max-width: 13rem;
+  line-height: 1.25;
+}
+.ticket dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+  padding: 6px 18px 15px;
+}
+.ticket dt {
+  color: var(--soft-ink);
+  font-size: 0.8rem;
+}
+.ticket dd {
+  margin: 0;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.ticket-stub {
+  position: relative;
+  border-left: 3px dashed var(--ink);
+}
+.ticket-stub svg {
+  position: absolute;
+  inset: 18px 20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 36px);
+  fill: var(--ink);
+}
+/* Half circles cut out where the pass is torn off. */
+.ticket-stub::before,
+.ticket-stub::after {
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 13px;
+  border: var(--line);
+  background: var(--paper);
+  content: "";
+}
+.ticket-stub::before {
+  top: -3px;
+  border-top: 0;
+  border-radius: 0 0 13px 13px;
+}
+.ticket-stub::after {
+  bottom: -3px;
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+}
+.ticket-stamp {
+  position: absolute;
+  right: 104px;
+  bottom: 20px;
+  width: 222px;
+  mix-blend-mode: multiply;
+}
+.ticket[data-signed="false"] {
+  border-color: var(--quiet-line);
+  border-style: dashed;
+  color: var(--soft-ink);
+}
+.ticket[data-signed="false"] .ticket-head {
+  background: var(--quiet-line);
+  color: var(--ink);
+}
+.ticket[data-signed="false"] .ticket-stub,
+.ticket[data-signed="false"] .ticket-stub::before,
+.ticket[data-signed="false"] .ticket-stub::after {
+  border-color: var(--quiet-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-stamp .stamp {
+    animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) 0.25s backwards;
+  }
+}
+@media (max-width: 560px) {
+  .ticket {
+    grid-template-columns: 1fr 48px;
+  }
+  .ticket-head {
+    padding: 6px 13px;
+    font-size: 0.76rem;
+  }
+  .ticket-amount {
+    gap: 10px;
+    padding: 9px 13px 4px;
+    font-size: 0.92rem;
+  }
+  .ticket-amount strong {
+    font-size: 2.3rem;
+  }
+  .ticket dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 22px;
+    padding: 4px 13px 11px;
+    font-size: 0.9rem;
+  }
+  .ticket dl > :nth-child(2) {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .ticket dt {
+    font-size: 0.72rem;
+  }
+  .ticket-stub svg {
+    inset: 14px 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 28px);
+  }
+  .ticket-stamp {
+    right: 8px;
+    bottom: 5px;
+    width: 122px;
+  }
+}

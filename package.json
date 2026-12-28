@@ -1,12 +1,13 @@
 {
   "name": "arrivalpay-v2",
-  "description": "Students cross borders for language schools, high schools and universities. ArrivalPay makes the money side safer, starting with the hardest moment: a refused visa.",
+  "description": "The school signs its refund promise up front. If the visa is refused, the family is paid from money the education agency keeps ready, as long as it covers the refund.",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "engines": {
     "node": ">=24"
@@ -15,9 +16,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc",
+    "typecheck": "tsc && tsc -p apps/web",
     "test": "vitest run",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "web": "vite apps/web --config apps/web/vite.config.ts",
+    "web:build": "vite build apps/web --config apps/web/vite.config.ts",
     "demo": "node scripts/demo.ts",
     "setup:testnet": "node scripts/setup-testnet.ts",
     "check:onchain": "node scripts/check-onchain.ts",

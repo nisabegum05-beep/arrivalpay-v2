@@ -81,6 +81,6 @@ using it. Everything here runs on Stellar Testnet with test money.
 - **A Testnet reset deletes everything.** `npm run setup:testnet` makes a new lasting contract.
 - **Only ordinary accounts with one key can sign.** Accounts that need several signatures are not
   supported.
-- **No wallet has been connected yet.** Every signature so far was made by the commands and tests of
-  this repository.
+- **No wallet has been connected yet.** The commands sign with keys in memory, and the website with throwaway
+  keys that it makes in the visitor's tab. They disappear when the tab is closed.
 - **There has been no independent security audit.**

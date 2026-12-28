@@ -1,0 +1,141 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+.steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  transition:
+    background-color 0.42s,
+    border-color 0.42s;
+}
+/* The thread from one step to the next. */
+.steps li + li::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 28px;
+  border-top: 2.5px dashed var(--ink);
+  content: "";
+}
+.steps svg {
+  flex: none;
+  width: 32px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+.steps div {
+  display: grid;
+  line-height: 1.25;
+}
+.steps strong {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.steps div > span:last-child {
+  color: var(--soft-ink);
+  font-size: 0.84rem;
+}
+.steps [data-mark="done"] circle {
+  fill: var(--teal-light);
+}
+.steps [data-mark="now"] {
+  background: var(--peach);
+}
+.steps [data-mark="now"] .dot {
+  fill: var(--red);
+  stroke: none;
+  transform-origin: center;
+}
+.steps [data-mark="next"] {
+  border-color: var(--quiet-line);
+  border-style: dashed;
+  background: transparent;
+}
+.steps [data-mark="next"] circle {
+  stroke: var(--quiet-line);
+  stroke-dasharray: 4 6;
+}
+.steps [data-mark="next"] strong {
+  color: var(--soft-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps [data-mark="done"] path {
+    stroke-dasharray: 30;
+    animation: check 0.42s var(--enter) backwards;
+  }
+  .steps [data-mark="now"] .dot {
+    animation: beat 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes check {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+@keyframes beat {
+  to {
+    scale: 1.45;
+  }
+}
+
+/* On a phone only the current step has words, below the row. */
+@media (max-width: 860px) {
+  .steps {
+    position: relative;
+    gap: 0;
+  }
+  .steps:has([data-mark="now"]) {
+    padding-bottom: 48px;
+  }
+  .steps::before {
+    position: absolute;
+    top: 14px;
+    right: 12.5%;
+    left: 12.5%;
+    border-top: 2.5px dashed var(--ink);
+    content: "";
+  }
+  .steps li,
+  .steps [data-mark] {
+    position: static;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .steps li + li::before {
+    content: none;
+  }
+  .steps svg {
+    position: relative;
+  }
+  .steps svg > circle:first-child {
+    fill: var(--paper);
+  }
+  .steps [data-mark="done"] svg > circle:first-child {
+    fill: var(--teal-light);
+  }
+  .steps li div {
+    display: none;
+  }
+  .steps [data-mark="now"] div {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    text-align: center;
+  }
+}

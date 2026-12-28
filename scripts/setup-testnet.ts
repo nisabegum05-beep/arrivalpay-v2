@@ -14,16 +14,16 @@ import {
   storedUntil,
   uploadContractCode,
 } from "@arrivalpay/stellar";
-import { Asset, Keypair } from "@stellar/stellar-sdk";
-import { type Deployment, writeDeployment } from "./lib/deployments.ts";
-import { KEYS_FOLDER, saveKeys } from "./lib/key-file.ts";
-import { loadListFile } from "./lib/list-file.ts";
 import {
   createAccounts,
   deployAssetContract,
   fundAccount,
   keypairSigner,
-} from "./lib/testnet-setup.ts";
+} from "@arrivalpay/test-world";
+import { Asset, Keypair } from "@stellar/stellar-sdk";
+import { type Deployment, writeDeployment } from "./lib/deployments.ts";
+import { KEYS_FOLDER, saveKeys } from "./lib/key-file.ts";
+import { loadListFile } from "./lib/list-file.ts";
 import { loadVisaSource } from "./lib/visa-sources.ts";
 
 const WASM = resolve(import.meta.dirname, "../target/wasm32v1-none/release/arrivalpay.wasm");

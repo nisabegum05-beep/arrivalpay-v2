@@ -1,0 +1,46 @@
+.stamp {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  rotate: -7deg;
+}
+.stamp.refused {
+  color: var(--red);
+}
+.stamp.approved {
+  color: var(--teal-deep);
+  rotate: 5deg;
+}
+.stamp rect,
+.stamp ellipse {
+  stroke: currentcolor;
+}
+.stamp text {
+  fill: currentcolor;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.stamp.approved text {
+  font-size: 27px;
+  letter-spacing: 0.01em;
+  translate: 0 -2.5px;
+}
+
+/* Comes down on the paper. */
+@media (prefers-reduced-motion: no-preference) {
+  .stamp.falls {
+    animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 2.6;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.93;
+  }
+}

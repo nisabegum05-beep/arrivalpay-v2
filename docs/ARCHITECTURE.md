@@ -1,39 +1,39 @@
 # Architecture
 
-Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
-side safer, starting with the hardest moment: a refused visa. It makes no difference between language
-schools, high schools, private and public universities, and colleges.
+Families pay a school before they know if the visa will be approved. With ArrivalPay, the school signs its
+refund promise up front. If the visa is refused, the family is paid from money the education agency keeps
+ready, as long as it covers the refund. The school then owes the agency.
 
-It follows the student in two steps:
-
-- **The refund after a refusal.** A school promises a family to refund a fee if the visa is refused. An
-  agent keeps the money ready in a contract. When the refusal is proven from the official list, the
-  contract pays the family, and the school then owes the amount to the agent. Ireland and Czechia are
-  two examples. Any country whose visa office publishes its decisions can be added.
-- **The first days.** They continue from there. After a refusal the family uses the refund to apply to
-  another school. After an approval the student gets money from the family and makes the first payments
-  in the new city. These are plain Stellar payments without a contract, and they don't depend on the
-  country.
+- **The refund is the product.** The agency, called the agent in the code, keeps the money in a contract.
+  When the refusal is proven from the official list, the contract pays the family. Ireland and Czechia
+  are two examples. Any country whose visa office publishes its decisions can be added.
+- **The first days are where it goes on.** After a refusal the family uses the refund to apply to another
+  school. After an approval the student gets money from the family and makes the first payments in the new
+  city. These are plain Stellar payments without a contract.
 
 Everything runs on Stellar Testnet with one test currency. [FACTS.md](FACTS.md#product-story) keeps what
 works today apart from what is next.
 
 ## Layers
 
-| Layer                  | What it does                                                          | What it may use               |
-| ---------------------- | --------------------------------------------------------------------- | ----------------------------- |
-| `scripts`              | Commands: demo, setup, checks. No business rules                      | `packages/stellar` and `core` |
-| `packages/stellar`     | Everything that talks to the network                                  | `packages/core`               |
-| `packages/core`        | Amounts, hashes, lists, the refund file, payment requests. No network | Nothing of this repository    |
-| `contracts/arrivalpay` | The rules for the refund money, on chain                              | Nothing of this repository    |
+| Layer                  | What it does                                                                              | What it may use               |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------- |
+| `apps/web`             | The website. Shows what the chain says and sends what the visitor presses. No money rules | The packages, by their names  |
+| `scripts`              | Commands: demo, setup, checks. No business rules                                          | The packages                  |
+| `packages/test-world`  | Made-up people, lists and test money on Testnet, for the demo and the website             | `packages/stellar` and `core` |
+| `packages/stellar`     | Everything that talks to the network                                                      | `packages/core`               |
+| `packages/core`        | Amounts, hashes, lists, the refund file, payment requests. No network                     | Nothing of this repository    |
+| `contracts/arrivalpay` | The rules for the refund money, on chain                                                  | Nothing of this repository    |
 
-The direction is `scripts` → `packages/stellar` → `packages/core`, never back. Inside
+The direction is `scripts` and `apps/web` → `packages/test-world` → `packages/stellar` → `packages/core`,
+never back. Inside
 `packages/stellar`, `refund` and `first-days` do not import each other, so that each can be changed
 without breaking the other; what both need is in `accounts`, `network` and `errors`. ESLint enforces
 this, and `scripts/boundaries.test.ts` tests the rules themselves.
 
-Both packages run in a browser. They never see a secret key: whoever signs, such as a wallet, is
-passed in as a function.
+The packages run in a browser. `core` and `stellar` never see a secret key: whoever signs, such as a
+wallet, is passed in as a function. Only `test-world` makes keys. They are throwaway keys for Testnet, and
+the website keeps them in the visitor's tab, where they survive a reload and end with the tab.
 
 The contract and `packages/core` compute the same hashes separately, in
 `contracts/arrivalpay/src/hashing.rs` and `packages/core/src/format/hashing.ts`. The files in

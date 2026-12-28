@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="124 111 1130 1130" role="img" aria-label="ArrivalPay">
+  <defs>
+    <!-- The two arcs of the ring. Each one starts behind the letter and ends in front of it, under the plane. -->
+    <g id="ring">
+      <path d="M470 606C430 630 400 649 386 658C342 686 294 715 252 753C218 782 151 847 162 896C179 976 360 954 425 944C470 936 516 924 561 912L640 890V858L557 878C469 897 380 924 285 909C271 906 260 902 250 896C229 882 222 870 222 846C222 785 309 723 353 691C362 685 372 680 381 673C410 650 440 630 470 606Z"/>
+      <path d="M840 466C870 457 900 451 923 446C1000 433 1079 422 1144 437C1190 446 1226 472 1212 516C1180 611 1057 685 979 736C950 754 930 763 903 778L850 806V770L933 720C943 712 965 702 974 697C1020 666 1169 567 1146 498C1138 473 1116 458 1097 453C1070 445 1040 442 1011 444C980 446 950 450 925 453C895 457 870 461 840 466Z"/>
+    </g>
+    <!-- Where the ring passes in front. The colour starts a little earlier than the line, so no seam shows. -->
+    <clipPath id="front-line"><path d="M100 800H700V1000H100ZM700 560H1260V1000H700Z"/></clipPath>
+    <clipPath id="front-fill"><path d="M100 770H700V1000H100ZM700 530H1260V1000H700Z"/></clipPath>
+  </defs>
+  <use href="#ring" fill="#77cfcf" stroke="#360001" stroke-width="48" stroke-linejoin="round" paint-order="stroke"/>
+  <g fill-rule="evenodd">
+    <path d="M609 212H791L1186 1141H964L893 957H507L437 1141H214ZM700 447L562 800H838Z" fill="#15b8ba" stroke="#360001" stroke-width="52" paint-order="stroke"/>
+    <path d="M700 304L926 780L1035 1046L1186 1141H964L893 957H507L437 1141H214L363 1048L474 780ZM700 447L562 800H838Z" fill="#027d7d"/>
+    <path d="M609 212H791L700 304Z" fill="#77cfcf"/>
+  </g>
+  <g clip-path="url(#front-line)"><use href="#ring" fill="none" stroke="#360001" stroke-width="48" stroke-linejoin="round"/></g>
+  <g clip-path="url(#front-fill)"><use href="#ring" fill="#77cfcf"/></g>
+  <path d="M447 782L963 673L751 1031L677 957L591 1023L566 868Z" fill="#360001"/>
+  <path d="M500 794L872 716L584 854Z" fill="#e9472b"/>
+  <path d="M546 806L872 716L584 854Z" fill="#ce0c0f"/>
+  <path d="M591 865L836 752L627 891L603 965Z" fill="#7c0000"/>
+  <path d="M635 913L665 942L614 978Z" fill="#7c0000"/>
+  <path d="M643 898L905 721L748 997Z" fill="#e9472b"/>
+  <path d="M682 902L905 721L748 997Z" fill="#ce0c0f"/>
+</svg>

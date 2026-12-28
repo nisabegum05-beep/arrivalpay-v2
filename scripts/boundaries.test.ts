@@ -21,6 +21,8 @@ const CORE = "packages/core/src/amount/amount.ts";
 const NETWORK = "packages/stellar/src/network/client.ts";
 const REFUND = "packages/stellar/src/refund/settle.ts";
 const FIRST_DAYS = "packages/stellar/src/first-days/pay.ts";
+const TEST_WORLD = "packages/test-world/src/create-worlds.ts";
+const SITE = "apps/web/src/main.tsx";
 
 describe("import boundaries", () => {
   it.each([
@@ -38,6 +40,17 @@ describe("import boundaries", () => {
     ["first-days → refund", FIRST_DAYS, "../refund/settle.ts"],
     ["refund → package index, which re-exports first-days", REFUND, "../index.ts"],
     ["refund → scripts", REFUND, "../../../../scripts/demo.ts"],
+    ["core → test world, which holds keys", CORE, "@arrivalpay/test-world"],
+    ["stellar → test world, which holds keys", NETWORK, "@arrivalpay/test-world"],
+    ["refund → test world by path", REFUND, "../../../test-world/src/index.ts"],
+    ["test world → Node module", TEST_WORLD, "node:crypto"],
+    ["test world → scripts", TEST_WORLD, "../../../scripts/demo/story.ts"],
+    ["core → site", CORE, "../../../../apps/web/src/main.tsx"],
+    ["stellar → site", FIRST_DAYS, "../../../../apps/web/src/main.tsx"],
+    ["test world → site", TEST_WORLD, "../../../apps/web/src/main.tsx"],
+    ["site → scripts", SITE, "../../../scripts/lib/places.ts"],
+    ["site → Node module", SITE, "node:fs"],
+    ["site → package by path, past its index", SITE, "../../../packages/core/src/index.ts"],
   ])(
     "rejects %s",
     async (_name, file, target) => {
@@ -66,6 +79,11 @@ describe("import boundaries", () => {
     ["core → Stellar SDK types without network", CORE, "@stellar/stellar-sdk/base"],
     ["stellar → full Stellar SDK", NETWORK, "@stellar/stellar-sdk"],
     ["scripts → stellar", "scripts/demo.ts", "@arrivalpay/stellar"],
+    ["scripts → test world", "scripts/demo.ts", "@arrivalpay/test-world"],
+    ["test world → stellar", TEST_WORLD, "@arrivalpay/stellar"],
+    ["site → stellar", SITE, "@arrivalpay/stellar"],
+    ["site → test world", SITE, "@arrivalpay/test-world"],
+    ["site → settings", SITE, "../../../config/sources/test-ie.json"],
   ])("allows %s", async (_name, file, target) => {
     expect(await violations(file, `import "${target}";`)).toEqual([]);
   });

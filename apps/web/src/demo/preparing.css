@@ -1,0 +1,108 @@
+.preparing {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  max-width: 1080px;
+  min-height: min(calc(100dvh - 90px), 760px);
+  margin: 0 auto;
+  padding: 0 28px 7vh;
+}
+.preparing h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4rem);
+}
+.preparing > p {
+  font-size: 1.1rem;
+}
+
+/* The student runs one part of the way for every finished step. */
+.track {
+  --runner: clamp(120px, 17vw, 190px);
+
+  position: relative;
+  height: calc(var(--runner) * 0.86);
+  margin-block: 14px 8px;
+  border-bottom: 4px dashed var(--ink);
+}
+.track .student {
+  position: absolute;
+  bottom: calc(var(--runner) * -0.045);
+  left: calc(var(--done) * (100% - var(--runner)));
+  width: var(--runner);
+}
+.preparing ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.preparing li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.preparing li strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.preparing li::before {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+}
+.preparing li[data-mark="done"]::before {
+  background: var(--teal);
+}
+.preparing li[data-mark="now"]::before {
+  background: var(--red);
+}
+.preparing li[data-mark="next"]::before {
+  border-color: var(--quiet-line);
+  border-style: dashed;
+}
+.preparing li[data-mark="next"] strong {
+  color: var(--soft-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track .student {
+    transition: left 1.6s cubic-bezier(0.4, 0.1, 0.3, 1);
+  }
+  .preparing li::before {
+    transition: background-color 0.42s;
+  }
+  .preparing li[data-mark="now"]::before {
+    animation: beat-dot 0.7s ease-in-out infinite alternate;
+  }
+}
+@keyframes beat-dot {
+  to {
+    scale: 0.72;
+  }
+}
+
+@media (max-width: 860px) {
+  .preparing {
+    align-content: start;
+    min-height: 0;
+    padding: 14px 18px 40px;
+  }
+  .preparing ol {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .preparing li {
+    grid-template-columns: 34px 1fr;
+    gap: 0;
+  }
+  .preparing li::before {
+    grid-row: span 2;
+    margin: 1px 0 0;
+  }
+}

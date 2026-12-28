@@ -1,0 +1,8 @@
+{
+  "test-ie": { "refused": "00000042", "approved": "00000017", "other": "00001234" },
+  "test-cz": {
+    "refused": "LOSA000000000042",
+    "approved": "LOSA000000000017",
+    "other": "LOSA000000001234"
+  }
+}

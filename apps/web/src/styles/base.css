@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  background: var(--ice);
+  color: var(--ink);
+  font-family: "Figtree Variable", system-ui, sans-serif;
+  /* Grows with a large screen, and starts from the size that this person has chosen. */
+  font-size: clamp(100%, 25% + 0.9vw, 131%);
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+button {
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+/* Focused by the page itself, so that reading goes on there. Nothing to press. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--teal-deep);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.soft {
+  color: var(--soft-ink);
+}
+.card {
+  border: var(--line);
+  border-radius: var(--round);
+  background: var(--paper);
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.9s var(--enter) backwards;
+    animation-delay: calc(var(--turn, 0) * 80ms);
+  }
+}
+/* Every animation asks for permission where it is written. This is for the short transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+/* Of every paper plane that waits. */
+@keyframes hover {
+  from {
+    translate: -3px 3px;
+  }
+  to {
+    translate: 3px -3px;
+  }
+}

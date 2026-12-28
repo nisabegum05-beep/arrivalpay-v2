@@ -1,0 +1,82 @@
+.money {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.money p {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+}
+.money strong {
+  font-size: 4.9rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+.money span {
+  font-size: 0.88rem;
+}
+.money > svg {
+  width: 58px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+.money .after strong {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--teal-deep);
+  paint-order: stroke;
+}
+.money[data-arrived="true"] .after strong {
+  color: var(--teal-deep);
+}
+.burst {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 50%;
+  width: 190px;
+  opacity: 0;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-width: 3.5;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waits for the plane, which needs 0.9 s. */
+  .money .after strong {
+    transition: color 0.32s 0.82s;
+  }
+  .money.lands .after strong {
+    animation: land 0.6s var(--bounce) 0.82s;
+  }
+  .money.lands .burst {
+    animation: burst 0.7s var(--enter) 0.86s;
+  }
+}
+@keyframes land {
+  35% {
+    scale: 1.22;
+  }
+}
+@keyframes burst {
+  from {
+    opacity: 1;
+    scale: 0.55;
+  }
+  to {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@media (max-width: 560px) {
+  .money strong {
+    font-size: 4.2rem;
+  }
+}

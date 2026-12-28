@@ -1,0 +1,21 @@
+{
+  "name": "@arrivalpay/web",
+  "description": "The website of ArrivalPay. It sends real transactions to Stellar Testnet.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@arrivalpay/core": "0.1.0",
+    "@arrivalpay/stellar": "0.1.0",
+    "@arrivalpay/test-world": "0.1.0",
+    "@fontsource-variable/figtree": "5.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1"
+  }
+}

@@ -1,0 +1,17 @@
+.chooser {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 9vh 20px 60px;
+  text-align: center;
+}
+.chooser h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.chooser div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 26px;
+}

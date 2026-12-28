@@ -1,0 +1,38 @@
+.example-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 12rem;
+  padding: 12px 14px 14px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 5px 6px 0 var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  transition:
+    translate 0.16s var(--enter),
+    box-shadow 0.16s var(--enter),
+    background-color 0.32s;
+}
+.example-card .stamp-place {
+  width: min(7.6rem, 96%);
+}
+.example-card strong {
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.example-card .number {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.example-card:hover,
+.example-card[data-lit="true"] {
+  background: var(--peach);
+  box-shadow: 7px 10px 0 var(--ink);
+}
+.example-card:active {
+  box-shadow: 1px 1px 0 var(--ink);
+}

@@ -1,11 +1,12 @@
 # ArrivalPay v2
 
-Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
-side safer, starting with the hardest moment: a refused visa.
+Families pay a school before they know if the visa will be approved. With ArrivalPay, the school signs its
+refund promise up front. If the visa is refused, the family is paid from money the education agency keeps
+ready, as long as it covers the refund. The school then owes the agency.
 
-A Soroban contract holds the refund after a refusal. Plain Stellar payments continue from there with the
-first days: a new application, or the first payments in a new city. The TypeScript modules use both.
-Everything runs on Stellar Testnet.
+The ready money is in a Soroban contract. After the decision, plain Stellar payments continue the story: a
+new application, or the first payments in a new city. The TypeScript modules use both, and the website uses
+the modules. Everything runs on Stellar Testnet.
 
 ## Commands
 
@@ -17,6 +18,8 @@ Everything runs on Stellar Testnet.
 | `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                           |
 | `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust |
 | `npm run check:onchain`                                                                  | Check a row of a real list on chain, without showing it (example: Ireland)                  |
+| `npm run web`                                                                            | Start the website on this computer: http://localhost:5173                                   |
+| `npm run web:build`                                                                      | Build the website into `apps/web/dist`                                                      |
 | `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`   |
 | `npm run list:check -- --source cz-losangeles`                                           | Check a cumulative list on web pages (example: Czechia). Takes 40 seconds                   |
 | `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                         |
@@ -42,19 +45,23 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 
 ## Folders
 
-| Folder                   | What belongs there                                       |
-| ------------------------ | -------------------------------------------------------- |
-| `contracts/arrivalpay`   | The Soroban contract                                     |
-| `packages/core`          | Pure logic: no network, no Node API, runs in a browser   |
-| `packages/stellar`       | Everything that talks to the network. Runs in a browser  |
-| `scripts`                | Thin commands. They call the packages, no business rules |
-| `config/sources`         | One settings file for each visa office                   |
-| `config/first-days.json` | Example cities and demo merchants for the first payments |
-| `test-vectors`           | Expected hashes that the Rust and TypeScript tests share |
+| Folder                      | What belongs there                                                                |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `contracts/arrivalpay`      | The Soroban contract                                                              |
+| `packages/core`             | Pure logic: no network, no Node API, runs in a browser                            |
+| `packages/stellar`          | Everything that talks to the network. Runs in a browser                           |
+| `packages/test-world`       | Made-up people, lists and test money on Testnet. The only package that makes keys |
+| `apps/web`                  | The website, one folder for each page. Texts and motion, no money rules           |
+| `scripts`                   | Thin commands. They call the packages, no business rules                          |
+| `config/sources`            | One settings file for each visa office                                            |
+| `config/made-up-lists.json` | The made-up application numbers of the demo and the website                       |
+| `config/first-days.json`    | Example cities and demo merchants for the first payments                          |
+| `test-vectors`              | Expected hashes that the Rust and TypeScript tests share                          |
 
 ## Import direction
 
-`scripts` → `packages/stellar` → `packages/core`, never the other way. Inside `packages/stellar`,
+`scripts` and `apps/web` → `packages/test-world` → `packages/stellar` → `packages/core`, never the other
+way. `apps/web` never imports `scripts` or a Node module. Inside `packages/stellar`,
 `refund` and `first-days` do not import each other; shared code belongs in `accounts` or `network`.
 `core` may use only the
 `@stellar/stellar-sdk/base` part of the SDK, which has no network clients. ESLint enforces this and `scripts/boundaries.test.ts` tests the rules.
@@ -76,7 +83,7 @@ Every row has its evidence and its day. Never write an estimate as a measurement
   vector does not match, fix the code and never the vector.
 - Write the test first. Do not change an expected result to make a test pass.
 
-- Both packages run in a browser and never see a secret key: whoever signs is passed in as a
+- `core` and `stellar` run in a browser and never see a secret key: whoever signs is passed in as a
   `Signer`. `scripts/browser-build.test.ts` builds them for a browser and runs the result.
 - Send contract calls through `SigningSession`. After any doubt it looks for the transaction on chain
   and sends nothing new until the result is known.
@@ -87,6 +94,11 @@ Every row has its evidence and its day. Never write an estimate as a measurement
 - The name in a payment request is what its maker wrote. Show it with the full address, never as checked.
 - The demo calls the contract only through `RefundClient`. A step that is not confirmed, or a balance
   that is not the expected one, stops it with exit code 1.
+- The website shows a result only after it is confirmed and read from the chain again. A state of a promise
+  is one function with a test, such as `familyState`, and never a condition inside a component.
+- On the screens of the family and the student there are no technical words. Proof is one click away.
+- Motion ends in the same picture when the device asks for less motion. A button keeps its place and focus
+  while it works.
 - `~/.arrivalpay-keys/` holds the keys of the lasting contracts. Nothing reads or prints it.
 - Every error of the contract has a sentence in `packages/stellar/src/errors/contract-error.ts`.
 
@@ -108,14 +120,16 @@ Errors name the position of a row, never its number. Tests use made-up numbers o
 
 ## Scope and wording
 
-- The product is for students, whatever their country and their kind of school. Name the kinds together:
-  language schools, high schools, private and public universities, colleges.
+- The product is the refund after a refused visa. Tell it in this order: the problem, the solution, where
+  we are going. The exact words are in "Product story" in `docs/FACTS.md`. Do not make them wider.
+- A payment to the family always comes with its condition: as long as the ready money covers it.
+- The students move abroad for language school, high school or university. Longer lists of schools confuse.
 - Ireland and Czechia are only examples. No title, text or command presents the product as made for one
   country: first say what happens, then name the country as an example, and show both.
-- About countries say: "Any country whose visa office publishes its decisions can be added. First-days
-  payments don't depend on the country." Never say that it works everywhere.
-- The first days are the continuation, not a product of their own: after a refusal the next application,
-  after an approval the arrival in the new city.
+- About new countries say only: "Any country whose visa office publishes its decisions can be added." Never
+  say that it works everywhere.
+- The first days are where we are going, not a second product: after a refusal the next application, after
+  an approval the first payments in the new city.
 - Keep what works today apart from what is next. Local money in and out, school fees in instalments and
   new countries are next: today everyone uses the same test dollar. "Product story" in `docs/FACTS.md`
   has both, with the evidence.

@@ -1,0 +1,11 @@
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 12px 16px 14px;
+  border: 2px solid var(--peach-line);
+  border-radius: 13px;
+  background: var(--peach);
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}

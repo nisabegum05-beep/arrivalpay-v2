@@ -1,6 +1,7 @@
 import { Keypair, Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { network } from "@arrivalpay/stellar";
 import { describe, expect, it, vi } from "vitest";
+import { confirmed, SetupError } from "./confirmed.ts";
 import { accountsTransaction, fundAccount } from "./testnet-setup.ts";
 
 const answer = (status: number) => Promise.resolve(new Response("", { status }));
@@ -17,9 +18,17 @@ describe("friendbot", () => {
     ["it does not answer", () => Promise.reject(new Error("offline")), /no answer/],
   ])("gives one clear sentence when %s", async (_, download, reason) => {
     const error = await fundAccount("G", download, 0).catch((e: unknown) => e as Error);
+    expect(error).toBeInstanceOf(SetupError);
     expect((error as Error).message).toMatch(reason);
     expect((error as Error).message).toMatch(/Friendbot.*Try again in a few minutes/);
   });
+});
+
+it("names the step and the transaction when a setup transaction did not succeed", () => {
+  const failed = () =>
+    confirmed("Creating the accounts", { hash: "ab", state: "failed", message: "It expired." });
+  expect(failed).toThrow(SetupError);
+  expect(failed).toThrow("Creating the accounts: It expired. Transaction ab");
 });
 
 it("creates every account, trustline and starting balance in one transaction", () => {

@@ -1,0 +1,44 @@
+.ready-money {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 20px;
+}
+.ready-money strong {
+  justify-self: start;
+  margin-block: 6px 2px;
+  font-size: 2.9rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.level {
+  height: 20px;
+  margin-bottom: 8px;
+  overflow: clip;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ice);
+}
+.level i {
+  position: relative;
+  display: block;
+  width: calc(var(--ready) * 1%);
+  height: 100%;
+  border-right: 2.5px solid var(--ink);
+  background: var(--teal);
+}
+/* The part that open promises can need. */
+.level i::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--open) / max(var(--ready), 1) * 100%);
+  max-width: 100%;
+  background: repeating-linear-gradient(-55deg, var(--peach) 0 6px, var(--red-bright) 6px 9px);
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .level i,
+  .level i::after {
+    transition: width 0.9s var(--enter);
+  }
+}

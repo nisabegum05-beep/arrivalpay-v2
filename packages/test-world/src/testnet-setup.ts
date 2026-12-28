@@ -14,11 +14,12 @@ import {
 import {
   Account,
   Asset,
-  type Keypair,
+  Keypair,
   Operation,
   type Transaction,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
+import { SetupError } from "./confirmed.ts";
 
 const FRIENDBOT_TIMEOUT_MS = 45_000;
 const FRIENDBOT_TRIES = 3;
@@ -55,7 +56,7 @@ export async function fundAccount(
     if (answer) reason = `HTTP ${answer.status}`;
     await new Promise((resolve) => setTimeout(resolve, pauseMs));
   }
-  throw new Error(
+  throw new SetupError(
     `Friendbot, which gives out free test XLM, could not create an account (${reason}). Try again in a few minutes.`,
   );
 }
@@ -143,4 +144,9 @@ export function keypairSigner(key: Keypair): Signer {
       return Promise.resolve(transaction.toXDR());
     },
   };
+}
+
+/** The same for a browser tab, which keeps its throwaway keys as text to survive a reload. */
+export function signerOf(secret: string): Signer {
+  return keypairSigner(Keypair.fromSecret(secret));
 }

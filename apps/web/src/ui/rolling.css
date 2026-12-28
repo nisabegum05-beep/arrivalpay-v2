@@ -1,0 +1,21 @@
+.rolling {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: top;
+}
+.digit > span {
+  display: block;
+  translate: 0 calc(var(--digit) * -1em);
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .digit > span {
+    transition: translate 0.9s var(--enter);
+  }
+}

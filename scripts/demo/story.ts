@@ -1,13 +1,13 @@
 import { formatAmount, parseAmount } from "@arrivalpay/core";
 import {
   type CallResult,
-  type InvocationResult,
   SorobanError,
   type SorobanErrorCode,
   StellarError,
   type StellarErrorCode,
   transactionUrl,
 } from "@arrivalpay/stellar";
+import { confirmed } from "@arrivalpay/test-world";
 
 export type Print = (line: string) => void;
 /** Balances in TESTUSD by holder, as shown and in the order in which they are shown. */
@@ -116,11 +116,4 @@ export class Story {
     this.print(`    TESTUSD:  ${amounts.join("   ")}`);
     this.#money = now;
   }
-}
-
-/** Throws unless the transaction is known to have succeeded. */
-export function confirmed(text: string, { state, message, hash }: InvocationResult): void {
-  if (state === "confirmed") return;
-  const reason = message ?? "The result is not known.";
-  throw new Error(`${text}: ${reason} Transaction ${hash}`);
 }

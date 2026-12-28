@@ -1,0 +1,57 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 28px;
+  border: var(--line);
+  border-radius: 16px;
+  background: var(--button);
+  box-shadow: 5px 6px 0 var(--ink);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  transition:
+    translate 0.16s var(--enter),
+    box-shadow 0.16s var(--enter),
+    background-color 0.32s;
+}
+.button.second {
+  background: var(--paper);
+  color: var(--ink);
+}
+.button.small {
+  min-height: 46px;
+  padding: 7px 18px;
+  border-radius: 13px;
+  background: var(--teal-deep);
+  box-shadow: 4px 5px 0 var(--ink);
+  font-size: 1rem;
+}
+.button:hover {
+  box-shadow: 7px 9px 0 var(--ink);
+  translate: -2px -3px;
+}
+.button:active,
+.button[aria-disabled="true"] {
+  box-shadow: 0 0 0 var(--ink);
+  translate: 5px 6px;
+}
+.button[aria-disabled="true"] {
+  background: var(--teal-deep);
+  color: #fff;
+  cursor: progress;
+}
+
+/* Something is on its way. */
+.button .plane {
+  flex: none;
+  width: 1.7em;
+  margin: -4px 10px -4px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button .plane {
+    animation: hover 0.7s ease-in-out infinite alternate;
+  }
+}
