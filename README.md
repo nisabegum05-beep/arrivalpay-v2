@@ -26,8 +26,8 @@
 
 **Try it now**
 
-- **With your own wallet:** [open the app](https://arrivalpay.vercel.app) and press `Use your own wallet`
-- **Without a wallet:** open the app and press `Start demo`
+- **Without a wallet:** [open the app](https://arrivalpay.vercel.app) and press `Start demo`
+- **With your own wallet:** open the app and press `Use your own wallet`
 - **In a terminal:** `npm ci && npm run demo`
 
 <p align="center">
@@ -64,7 +64,6 @@ Families pay a school before they know if the visa will be approved. If it is re
 - **United Kingdom:** Some students said that they had not been told the refund rule ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
 - **United Kingdom:** Several agents each reported 50 to 100 open disputes after failed visa interviews ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
 - **South Korea:** About 400 foreign students of one university waited for refunds of 2.8 billion won in all ([The Korea Herald, October 2026](https://www.koreaherald.com/article/10895948)).
-- **Australia:** The student ombudsman found that a college knew its refund duties and chose not to follow them ([The Koala News, September 2026](https://thekoalanews.com/nso-puts-providers-on-notice-over-unfair-refund-practices/)).
 - **France:** Applicants wrote on a forum that they had waited 7 and 8 months for a refund from a private college ([Survive France](https://www.survivefrance.com/t/need-help-university-refund-issue-in-france/59506)).
 
 </details>
@@ -107,6 +106,19 @@ With ArrivalPay, the school promises the refund before the visa answer, and the 
   <sub>Measured on Stellar testnet on 27 December 2026, from <a href="https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a">the second check</a> to <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7">the refund</a>.</sub>
 </p>
 
+## What's new, and why Stellar
+
+The school locks no money; it only signs its promise. The published visa decision opens the payment, and the family is paid from the agency's ready money, as long as it covers the refund. An escrow account works the other way round: the fee is set aside until the visa answer, and the school still has to send it back. Ireland, for example, already requires one.
+
+ArrivalPay is built with this year's Stellar tools: soroban-sdk 30, Stellar CLI 30 and Varial, formerly Freighter, which signs for the family.
+
+Why it runs on Stellar:
+
+- **Fast and cheap:** the refund came 5.7 seconds after the second check, for a network fee of 0.0023 XLM, Stellar's own currency. A first-days payment costs 0.00001 XLM.
+- **One record for everyone:** school, family and agency see the same promise and the same ready money, even from three countries.
+- **Money kept for the family:** once a refusal is proven, the agency can't withdraw what the family is owed ([rule](contracts/arrivalpay/src/reserve.rs), [test](contracts/arrivalpay/src/test/withdrawals.rs)).
+- **One kind of money:** it pays the refund, the next application and the first tram ticket.
+
 ## Who gains what
 
 ArrivalPay is for education agencies, the schools they work with, and the families who pay those schools in advance.
@@ -117,7 +129,11 @@ ArrivalPay is for education agencies, the schools they work with, and the famili
 | <img src="docs/images/school.svg" width="56" alt=""><br>**School** | Asks families to pay while the visa is uncertain. If refunds come late, it can lose its place on the official list of approved courses, as [one school did](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/) | Gives families a signed promise and ties up no money. After a refusal, ready money can refund the family before the school pays |
 | <img src="docs/images/agency.svg" width="56" alt=""><br>**Agency** | Has refused students whose money is stuck at a school                                                                                                                                                                                | Refunds the student and keeps them for the next application. The school owes it the amount                                      |
 
-The agency stays in control of its ready money. It sets how much each school may promise, and with 21 days' notice it can take money back.
+The agency stays in control of its ready money. It sets how much each school may promise, and with 21 days' notice it can take money back. Money for a proven refusal stays. A promise without a proven refusal is not kept back.
+
+**Why would an agency do this?** Agencies earn when a student enrols. In a [2026 survey of US institutions](https://monitor.icef.com/2026/07/survey-provides-a-snapshot-of-agency-commission-practices-of-us-institutions/), 67% paid no commission until all tuition and fees had arrived. After a refusal, a family that has its money back can apply again with the same agency.
+
+**What if the school never repays?** Then the loss is the agency's. That is why it sets a limit for each school. An unpaid debt keeps using up that limit, so the agency knows in advance the most it can lose with one school.
 
 ## Try it yourself
 
@@ -160,17 +176,6 @@ The contract, the program on Stellar that paid this refund: [`CB3K4ZN3KW5MFJ25QL
   <sub>The student's page on the live site, after three payments.</sub>
 </p>
 
-## What's new, and why Stellar
-
-The school locks no money; it only signs its promise. The decision that the visa office publishes opens the payment, and the family gets its refund from the agency's ready money without waiting for the school.
-
-Why it runs on Stellar:
-
-- **Fast and cheap:** the refund came 5.7 seconds after the second check, for a network fee of 0.0023 XLM, Stellar's own currency. A first-days payment costs 0.00001 XLM.
-- **One record for everyone:** school, family and agency see the same promise and the same ready money, even from three countries.
-- **Money kept for the family:** once a refusal is proven, the agency can't withdraw what the family is owed ([rule](contracts/arrivalpay/src/reserve.rs), [test](contracts/arrivalpay/src/test/withdrawals.rs)).
-- **One kind of money:** it pays the refund, the next application and the first tram ticket.
-
 ## Built and working
 
 Everything here works today, and every row has its proof.
@@ -197,7 +202,7 @@ This repository was started on 27 December 2026, during Full Orbit. Some files c
 - **Loading and withdrawing local money** will follow. XLM can already [be changed](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) into the test dollar.
 - Next, we want to **try it with agencies** on the live site, where every step already runs.
 
-Ireland and Czechia are our two examples. Any country whose visa office publishes its decisions can be added. First-days payments don't depend on the country. How to add a country: [docs/EXTENDING.md](docs/EXTENDING.md)
+Ireland and Czechia are our two examples. Any country whose visa office publishes its decisions can be added. Its lists need dates, and with the standard time limits each list may cover at most 14 days. First-days payments don't depend on the country. How to add a country: [docs/EXTENDING.md](docs/EXTENDING.md)
 
 ## How to run
 

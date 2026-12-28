@@ -12,6 +12,9 @@ using it. Everything here runs on Stellar Testnet with test money.
 - **The agent can take money out of the reserve**, but must announce it 21 days before with the standard
   times. Money for refusals that are already proven stays. `readPendingWithdrawal` shows an
   announcement.
+- **An agent can keep an announcement ready.** By announcing again each time one runs out, it can take
+  money out without further waiting in 7 of every 28 days with the standard times, even in the week
+  when a refusal is published but not yet proven.
 - **The contract cannot make a school pay the agent.** It records the debt and keeps the room under the
   school's limit taken. Collecting the money is a matter between the two.
 - **Two of the three checkers decide what counts as the list.** If two of them confirm a wrong list,
@@ -25,6 +28,14 @@ using it. Everything here runs on Stellar Testnet with test money.
   the key of that account loses access to the refund. The account must also keep its trustline open;
   without it the payment fails and can be repeated later.
 - **The refund file is needed to prove a decision.** The contract keeps no copy of it.
+- **A code is not tied to one school.** If another school with a limit from the same agent signs the
+  same code for an account of its own, the proof that pays the first family also pays that account, up
+  to the limit of that school.
+- **One application can stand behind several promises.** The contract does not check who an application
+  belongs to. A school can sign several promises for the same application, and one refusal pays all of
+  them, up to the limit of that school.
+- **The check of a refund file trusts the contract named in the file.** It does not check that this is
+  the ArrivalPay contract, so a family has to know the right address.
 
 ## Money and currency
 

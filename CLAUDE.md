@@ -141,8 +141,9 @@ Errors name the position of a row, never its number. Tests use made-up numbers o
   country: first say what happens, then name the country as an example, and show both.
 - In the README, what is next stands only in "Where this goes next" and what is an example only in "About this
   demo". Everything else in it works today and has its proof.
-- About new countries say only: "Any country whose visa office publishes its decisions can be added." Never
-  say that it works everywhere.
+- About new countries say only: "Any country whose visa office publishes its decisions can be added." In the
+  README it goes on: "Its lists need dates, and with the standard time limits each list may cover at most
+  14 days." Never say that it works everywhere.
 - The first days are where we are going, not a second product: after a refusal the next application, after
   an approval the first payments in the new city.
 - Keep what works today apart from what is next. Local money in and out, school fees in instalments and
