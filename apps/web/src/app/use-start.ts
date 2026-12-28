@@ -2,7 +2,9 @@ import { useState } from "react";
 import type { Start } from "../examples/cards.ts";
 import { navigate } from "./navigation.ts";
 
-export const NOT_LOADED = "The next page could not be loaded. Check your connection and try again.";
+/** Pressing again would not help: the browser remembers that a file failed, and asks for it only after a reload. */
+export const NOT_LOADED =
+  "The next page could not be loaded. Check your connection, then reload this page.";
 
 /** Starts an example and opens it on the page of the family. */
 export function useStart() {
