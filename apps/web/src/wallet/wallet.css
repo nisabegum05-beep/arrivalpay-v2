@@ -5,6 +5,7 @@
   gap: 8px 22px;
   width: min(100%, 780px);
   padding: 20px 26px;
+  background: var(--sea);
   text-align: left;
   transition: background-color 0.32s;
 }
@@ -25,10 +26,26 @@
 
 @media (max-width: 720px) {
   .wallet {
-    grid-template-columns: 70px minmax(0, 1fr);
-    padding: 18px 16px 20px;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 14px 16px 18px;
+  }
+  .wallet .doodle {
+    align-self: start;
+  }
+  .wallet h2 {
+    font-size: 1.12rem;
+  }
+  .wallet p {
+    margin-top: 3px;
+    font-size: 0.87rem;
+    line-height: 1.36;
   }
   .wallet .button {
-    grid-column: 1 / -1;
+    grid-column: 2;
+    justify-self: start;
+    min-height: 44px;
+    padding-block: 5px;
+    font-size: 0.95rem;
   }
 }

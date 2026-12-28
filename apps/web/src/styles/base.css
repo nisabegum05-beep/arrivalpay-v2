@@ -86,7 +86,8 @@ a {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     transition-duration: 0s !important;
   }
 }

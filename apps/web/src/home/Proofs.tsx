@@ -1,11 +1,14 @@
 import { NewTabLink } from "../ui/NewTabLink.tsx";
 import { CONTRACT, PROOFS, transactionPage } from "./proofs.ts";
+import { Underlined } from "./Underlined.tsx";
 import "./proofs.css";
 
 export function Proofs() {
   return (
     <section className="band proofs" aria-labelledby="proofs">
-      <h2 id="proofs">Every step can be looked up</h2>
+      <h2 id="proofs">
+        <Underlined text="Every step can be looked up" word="looked up" />
+      </h2>
       <p className="band-lead">
         These transactions are from one run of our demo on 27&nbsp;December&nbsp;2026. When you try
         it, you get your own.

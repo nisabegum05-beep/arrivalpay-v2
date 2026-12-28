@@ -87,6 +87,22 @@ describe("the screen of the family", () => {
     expect(screen(STATES[8]![1], STATES[8]![2])).toMatch(/<title>Approved<\/title>/);
   });
 
+  it.each([
+    ["crawls while the ready money is too low", "refund waits", "crawling"],
+    ["still crawls after the refusal was recorded", "recorded", "crawling"],
+    ["cheers when the refund is there", "paid", "cheering"],
+    ["gives a thumbs-up when the closing of the promise is confirmed", "approved", "thumbs-up"],
+  ])("shows a student who %s", (_, state, pose) => {
+    const [, change, more] = STATES.find(([name]) => name === state)!;
+    expect(screen(change, more)).toContain(`class="doodle ${pose}"`);
+  });
+
+  it("lets nobody crawl for a refund that can be had now", () => {
+    const html = screen({ confirmations: 2, promise: { ...signed, status: "OwedToFamily" } });
+    expect(words(html)).toContain("Get my refund");
+    expect(html).toContain('class="doodle ok"');
+  });
+
   it("offers no new payment while the result of one is not known", () => {
     const claim: ActionState = { phase: "unknown", hash: HASH, message: "Not confirmed yet." };
     const html = screen({ confirmations: 2 }, { actions: { claim } });

@@ -1,5 +1,6 @@
 import { STANDARD_TIMES } from "@arrivalpay/stellar";
 import type { RolePage } from "../app/route.ts";
+import type { Pose } from "../drawings/Mouse.tsx";
 import type { FamilyState } from "../family/family-state.ts";
 import { lengthOf } from "../ui/date.ts";
 
@@ -34,6 +35,13 @@ export function nextStep(facts: StepFacts): NextStep {
   if (state === "approved" && isJourneyOver) return ARRIVED;
   if (state === "recorded" && isMoneyThere) return MONEY_IS_THERE;
   return STEPS(amount)[state];
+}
+
+/** `isDoneHere`: the step of this page was confirmed just now, and somebody else is next. */
+export function stepPose(who: RolePage | undefined, page: RolePage, isDoneHere: boolean): Pose {
+  if (who === page) return "ok";
+  if (!who) return "cheering";
+  return isDoneHere ? "thumbs-up" : "running";
 }
 
 const REPAID: NextStep = {

@@ -1,0 +1,210 @@
+/* Fills the window and scrolls, so that the paper can be longer than a small screen. */
+.note-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 30px 20px 40px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  opacity: 0;
+  transition:
+    opacity 0.32s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+.note-dialog::backdrop {
+  background: rgb(54 0 1 / 0.62);
+  opacity: 0;
+  transition:
+    opacity 0.32s,
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+.note-dialog[open],
+.note-dialog[open]::backdrop {
+  opacity: 1;
+}
+html:has(.note-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* A page of a notebook. Every line of text stands on a line of the paper. */
+.note {
+  --row: round(1.7rem, 1px);
+  --edge: 4.4rem;
+
+  position: relative;
+  width: min(58rem, 100%);
+  margin: auto;
+  padding: calc(var(--row) * 1.5) 3rem var(--row) calc(var(--edge) + 1.5rem);
+  border: var(--line);
+  background:
+    linear-gradient(
+      90deg,
+      transparent var(--edge),
+      rgb(233 71 43 / 0.5) var(--edge) calc(var(--edge) + 2px),
+      transparent calc(var(--edge) + 2px)
+    ),
+    repeating-linear-gradient(
+        transparent 0 calc(var(--row) - 1px),
+        rgb(119 207 207 / 0.7) calc(var(--row) - 1px) var(--row)
+      )
+      0 calc(var(--row) * 1.5 - 7px),
+    #fff;
+  box-shadow: 7px 9px 0 var(--ink);
+  line-height: var(--row);
+  rotate: -0.7deg;
+  transition:
+    rotate 0.52s var(--bounce),
+    translate 0.52s var(--bounce);
+}
+@starting-style {
+  .note-dialog[open],
+  .note-dialog[open]::backdrop {
+    opacity: 0;
+  }
+  .note-dialog[open] .note {
+    rotate: -7deg;
+    translate: 0 -70px;
+  }
+}
+/* Punched for a folder. */
+.note::before {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: calc(var(--edge) / 2 - 11px);
+  width: 22px;
+  background: radial-gradient(circle, #6d3f3b 0 6.5px, var(--ink) 7px 9.5px, transparent 10px) 0 0 /
+    22px 33.33% repeat-y;
+  content: "";
+}
+.note h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: calc(var(--row) * 2);
+}
+.note h3 {
+  font-size: 1.5rem;
+  line-height: var(--row);
+}
+.note mark {
+  background: linear-gradient(transparent 12%, rgb(252 206 150 / 0.62) 12% 88%, transparent 88%);
+  color: inherit;
+}
+.note a {
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+/* A sticker. */
+.note strong {
+  padding: 2px 9px 3px;
+  border-radius: 7px;
+  background: var(--teal-deep);
+  color: #fff;
+  font-size: 0.8rem;
+}
+.note-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--row) 3rem;
+  margin-top: var(--row);
+}
+
+.note figure {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-content: center;
+  column-gap: 2.2rem;
+  margin-top: var(--row);
+}
+.note figure .doodle {
+  grid-row: span 2;
+}
+.note blockquote {
+  align-self: end;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.note-change {
+  position: relative;
+  margin-top: var(--row);
+  padding-right: 14rem;
+}
+.note-change .doodle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12.4rem;
+}
+/* Ticked by hand. */
+.note-change li {
+  padding-left: 1.9rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath d='M4 14C7 17 9 20 11 23C15 14 20 8 27 3' fill='none' stroke='%23027d7d' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    0 0.3rem / 1.25rem no-repeat;
+}
+
+.note-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+.note-close:hover {
+  background: var(--ice);
+}
+.note-close svg {
+  display: block;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+@media (max-width: 860px) {
+  .note-dialog {
+    padding: 14px 10px 26px;
+  }
+  .note {
+    --edge: 1.5rem;
+
+    padding-right: 1.1rem;
+    padding-left: calc(var(--edge) + 0.8rem);
+    rotate: none;
+  }
+  .note::before {
+    display: none;
+  }
+  .note h2 {
+    font-size: 2rem;
+  }
+  .note-columns,
+  .note figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note figure .doodle {
+    width: 13rem;
+  }
+  .note-change {
+    padding-right: 0;
+  }
+  .note-change .doodle {
+    position: static;
+    width: 11rem;
+    margin: var(--row) 0 0 auto;
+  }
+}

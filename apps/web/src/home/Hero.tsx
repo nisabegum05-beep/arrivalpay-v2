@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
-import { Link } from "../app/Link.tsx";
 import { load } from "../app/navigation.ts";
 import { Button } from "../ui/Button.tsx";
-import { PaperPlane } from "../ui/PaperPlane.tsx";
+import { WalletLink } from "../wallet/WalletLink.tsx";
+import { Underlined } from "./Underlined.tsx";
 import { useTravel } from "./use-travel.ts";
 import { World } from "./World.tsx";
+import { ZeroTo25 } from "./ZeroTo25.tsx";
 import "./hero.css";
 
 /** After the opening, so that it does not slow it down. */
@@ -22,16 +23,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="headline">
       <Intro onStart={() => travel.go("refused")} problem={travel.trip.problem} />
       <World travel={travel} land={land} student={student} />
-      <p className="zero-to-25 card rise">
-        <span className="numbers">
-          0 <PaperPlane /> 25
-        </span>
-        What the family has before and after one press of a button.
-      </p>
-      <p className="scope soft rise">
-        For students moving abroad for language school, high school or university. Ireland and
-        Czechia are our first two examples.
-      </p>
+      <ZeroTo25 />
     </section>
   );
 }
@@ -44,10 +36,7 @@ function Intro({ onStart, problem }: IntroProps) {
         <span className="rise">Get your</span>
         <span className="rise">refund</span>
         <span className="rise">
-          <span className="today">
-            today
-            <Underline />
-          </span>
+          <Underlined text="today" word="today" />
         </span>
       </h1>
       <p className="lead rise">
@@ -56,20 +45,12 @@ function Intro({ onStart, problem }: IntroProps) {
       </p>
       <div className="start rise">
         <Button onPress={onStart}>Start demo</Button>
+        <WalletLink />
         <p className="soft">
-          No wallet needed. <Link to="/start">Or use your own</Link>. Every step is a real
-          transaction on a test network.
+          No wallet needed. Every step is a real transaction on a test network.
         </p>
       </div>
       {problem && <p role="alert">{problem}</p>}
     </div>
-  );
-}
-
-function Underline() {
-  return (
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M5 15C52 6 98 4 140 8C176 11 208 9 235 5C190 12 128 14 74 20" pathLength="1" />
-    </svg>
   );
 }

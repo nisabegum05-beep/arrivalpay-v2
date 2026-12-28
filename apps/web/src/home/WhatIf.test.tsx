@@ -23,3 +23,15 @@ it("has the numbers of the examples that it starts", () => {
   const { readyMoney } = EXAMPLES["too-low"];
   expect(page).toContain(`${shown(readyMoney)} of ${shown(PROMISED)} …the ready money is too low?`);
 });
+
+it("lets each number count up to exactly what is written there", () => {
+  const numbers = renderToStaticMarkup(<WhatIf />).matchAll(
+    /class="counting" data-fixed="([^"]*)" style="--to:(\d+)"[^>]*><span>([^<]*)</g,
+  );
+  const ends = [...numbers].map(([, fixed = "", to = "", text = ""]) => [fixed + to, text]);
+  expect(ends).toEqual([
+    ["10", "10"],
+    ["25.25", "25.25"],
+    ["21", "21"],
+  ]);
+});

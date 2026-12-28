@@ -3,6 +3,8 @@ import type { DemoId } from "../examples/cards.ts";
 import { Stamp } from "../examples/Stamp.tsx";
 import { Button } from "../ui/Button.tsx";
 import { useStart } from "../app/use-start.ts";
+import { Counting } from "./Counting.tsx";
+import { Underlined } from "./Underlined.tsx";
 import "./what-if.css";
 
 type Case = {
@@ -27,7 +29,8 @@ const CASES: Case[] = [
     text: "The refusal is recorded, and the school owes the family. The family can get its refund when the agency has added enough.",
     picture: (
       <strong className="figure">
-        10<small> of 25</small>
+        <Counting>10</Counting>
+        <small> of 25</small>
       </strong>
     ),
     start: "too-low",
@@ -35,7 +38,11 @@ const CASES: Case[] = [
   {
     title: "the school pays the agency late?",
     text: "Seven days are without a fee. After that, 1 % is added.",
-    picture: <strong className="figure">25.25</strong>,
+    picture: (
+      <strong className="figure">
+        <Counting fixed="25.">25.25</Counting>
+      </strong>
+    ),
     start: "late",
     note: "Short time limits",
   },
@@ -47,7 +54,11 @@ const CASES: Case[] = [
   {
     title: "the agency wants its money back?",
     text: "It has to announce that 21 days before. What a family is still owed stays there.",
-    picture: <strong className="figure">21 days</strong>,
+    picture: (
+      <strong className="figure">
+        <Counting>21</Counting> days
+      </strong>
+    ),
   },
 ];
 
@@ -55,7 +66,9 @@ export function WhatIf() {
   const { start, problem } = useStart();
   return (
     <section className="what-if" aria-labelledby="what-if">
-      <h2 id="what-if">What if…</h2>
+      <h2 id="what-if">
+        <Underlined text="What if…" word="if…" />
+      </h2>
       {problem && <p role="alert">{problem}</p>}
       <ul>
         {CASES.map((shown) => (
@@ -91,7 +104,8 @@ function CaseCard({ title, text, picture, start, note, onStart }: CardProps) {
 function MissingRow() {
   return (
     <svg className="missing-row" viewBox="0 0 170 78">
-      <path d="M12 14H122M140 14H158M12 66H108M140 66H158" />
+      <path d="M12 14H122M140 14H158" />
+      <path d="M12 66H108M140 66H158" />
       <rect x="6" y="28" width="158" height="24" rx="6" />
     </svg>
   );

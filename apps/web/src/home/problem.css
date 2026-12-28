@@ -1,5 +1,22 @@
+.problem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 37%;
+  column-gap: 40px;
+}
+.problem > * {
+  grid-column: 1 / -1;
+}
+.problem h2,
+.problem .band-lead {
+  grid-column: 1;
+}
 .problem h2 {
   max-width: 19ch;
+}
+/* Beside the headline, on its knees. */
+.hard-way {
+  grid-area: 1 / 2 / span 2;
+  align-self: end;
 }
 .wait {
   container-type: inline-size;
@@ -110,6 +127,11 @@
       animation-timeline: --wait;
       animation-range: cover 22% cover 30%;
     }
+    .hard-way {
+      animation: crawl-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 46%;
+    }
     .still-waiting {
       animation: along linear both;
       animation-timeline: --wait;
@@ -120,6 +142,11 @@
       animation-timeline: --wait;
       animation-range: cover 27% cover 52%;
     }
+  }
+}
+@keyframes crawl-in {
+  from {
+    translate: 46%;
   }
 }
 /* From month to month, and still waiting. */
@@ -142,6 +169,13 @@
 }
 
 @media (max-width: 860px) {
+  .problem {
+    display: block;
+  }
+  .hard-way {
+    width: min(78%, 21rem);
+    margin: 26px 0 0 auto;
+  }
   .wait > p:first-child {
     width: 60%;
   }

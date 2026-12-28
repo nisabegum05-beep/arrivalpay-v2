@@ -1,3 +1,4 @@
+import { Audience } from "./Audience.tsx";
 import { Ending } from "./Ending.tsx";
 import { Goal } from "./Goal.tsx";
 import { Hero } from "./Hero.tsx";
@@ -8,11 +9,12 @@ import { WhatIf } from "./WhatIf.tsx";
 import { WhoGains } from "./WhoGains.tsx";
 import "./sections.css";
 
-/** The problem, the solution, where we are going. In this order. */
+/** Who it is for, then the problem, the solution and where we are going. In this order. */
 export default function Home() {
   return (
     <>
       <Hero />
+      <Audience />
       <Problem />
       <HowItWorks />
       <WhatIf />

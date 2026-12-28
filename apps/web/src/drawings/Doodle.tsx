@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { Frame } from "./ink.tsx";
 import "./doodle.css";
 
@@ -15,7 +15,12 @@ type Props = {
 /** Drawn three times, each with a slightly different hand, and shown in turn. */
 export function Doodle({ name, size, defs, children }: Props) {
   return (
-    <svg className={`doodle ${name}`} viewBox={`0 0 ${size.join(" ")}`} aria-hidden="true">
+    <svg
+      ref={useSleep()}
+      className={`doodle ${name}`}
+      viewBox={`0 0 ${size.join(" ")}`}
+      aria-hidden="true"
+    >
       {defs}
       {FRAMES.map((frame) => (
         <g key={frame} className="frame">
@@ -26,4 +31,17 @@ export function Doodle({ name, size, defs, children }: Props) {
       ))}
     </svg>
   );
+}
+
+/** A drawing outside the window stands still. All of them together keep a phone busy. */
+function useSleep() {
+  const drawing = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      drawing.current?.toggleAttribute("data-asleep", !entry?.isIntersecting),
+    );
+    observer.observe(drawing.current!);
+    return () => observer.disconnect();
+  }, []);
+  return drawing;
 }

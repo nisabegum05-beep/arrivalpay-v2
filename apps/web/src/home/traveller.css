@@ -23,18 +23,9 @@
   transform: translate(-50%, -58%) rotate(-6deg);
 }
 .traveller .hint {
-  position: absolute;
   top: calc(var(--map-width) * 0.03);
   left: 0;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.82rem;
-  font-weight: 650;
   transform: translate(-50%, 0);
-  transition: opacity 0.16s;
-  white-space: nowrap;
 }
 .traveller:not([data-phase="waiting"]) .hint {
   opacity: 0;

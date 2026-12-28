@@ -1,8 +1,9 @@
-import { Link } from "../app/Link.tsx";
 import { useStart } from "../app/use-start.ts";
 import { Mouse } from "../drawings/Mouse.tsx";
 import { EXAMPLE_IDS } from "../examples/cards.ts";
 import { ExampleCard } from "../examples/ExampleCard.tsx";
+import { WalletLink } from "../wallet/WalletLink.tsx";
+import { Underlined } from "./Underlined.tsx";
 import "./ending.css";
 
 export function Ending() {
@@ -10,16 +11,19 @@ export function Ending() {
   return (
     <section className="ending" aria-labelledby="ending">
       <div>
-        <h2 id="ending">Which decision do you want to try?</h2>
+        <h2 id="ending">
+          <Underlined text="Which decision do you want to try?" word="decision" />
+        </h2>
         {problem && <p role="alert">{problem}</p>}
         <div className="ending-cards">
           {EXAMPLE_IDS.map((id) => (
             <ExampleCard key={id} id={id} onPick={() => start({ example: id })} />
           ))}
         </div>
-        <p className="own-wallet">
-          No wallet needed. <Link to="/start">Or use your own</Link>.
-        </p>
+        <div className="own-wallet">
+          <WalletLink />
+          <p>No wallet needed.</p>
+        </div>
       </div>
       <aside className="card">
         <div className="glad-student">

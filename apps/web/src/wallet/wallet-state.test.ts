@@ -32,9 +32,11 @@ describe("what is said about the wallet", () => {
     expect(walletWords(connected()).text).not.toMatch(/\d|XLM/);
   });
 
-  it("names both names of the wallet, because the old one is still in use", () => {
-    for (const phase of ["none", "missing"] as const)
-      expect(walletWords({ phase }).text).toMatch(/Varial \(formerly Freighter\)/);
+  it("says which wallet it is, by its name of today", () => {
+    for (const phase of ["none", "missing"] as const) {
+      expect(walletWords({ phase }).text).toMatch(/Varial/);
+      expect(walletWords({ phase }).text).not.toMatch(/Freighter/);
+    }
   });
 });
 

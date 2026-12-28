@@ -1,8 +1,10 @@
 import { memo, type ReactNode } from "react";
+import { Crawling } from "./Crawling.tsx";
 import { Doodle } from "./Doodle.tsx";
 import { FastFace, JoyFace, ProudFace, SmugFace, WorriedFace } from "./faces.tsx";
 import { Limbs, Line, type Moving } from "./ink.tsx";
 import { Bag, Cap, Head, OkHand, OpenHand } from "./parts.tsx";
+import { ThumbsUp } from "./ThumbsUp.tsx";
 import "./mouse.css";
 
 const CAP = <Cap at="translate(2 -142) rotate(-6)" />;
@@ -145,7 +147,7 @@ function Running() {
   );
 }
 
-export type Pose = "waiting" | "worried" | "running" | "ok" | "cheering";
+export type Pose = "waiting" | "worried" | "crawling" | "running" | "ok" | "thumbs-up" | "cheering";
 type Drawing = {
   size: [width: number, height: number];
   drawing: ReactNode;
@@ -155,8 +157,10 @@ type Drawing = {
 const POSES: Record<Pose, Drawing> = {
   waiting: { size: [520, 540], drawing: <Waiting face={<ProudFace />} /> },
   worried: { size: [520, 540], drawing: <Waiting face={<WorriedFace />} />, moves: "waiting" },
+  crawling: { size: [830, 510], drawing: <Crawling /> },
   running: { size: [660, 520], drawing: <Running /> },
   ok: { size: [560, 540], drawing: <Ok /> },
+  "thumbs-up": { size: [660, 600], drawing: <ThumbsUp /> },
   cheering: { size: [560, 620], drawing: <Cheering /> },
 };
 

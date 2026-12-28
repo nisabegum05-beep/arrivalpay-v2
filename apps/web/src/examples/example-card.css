@@ -1,5 +1,7 @@
 .example-card {
   display: grid;
+  /* Never wider than the card, not even with a long number. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 8px;
   width: 12rem;
@@ -27,6 +29,7 @@
 .example-card .number {
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .example-card:hover,
 .example-card[data-lit="true"] {

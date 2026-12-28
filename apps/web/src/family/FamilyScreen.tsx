@@ -10,7 +10,7 @@ import { Ticket } from "../roles/Ticket.tsx";
 import { useNews } from "../roles/use-news.ts";
 import { shown } from "../ui/amount.ts";
 import { FamilyActions } from "./FamilyActions.tsx";
-import { type FamilyState, familyView } from "./family-state.ts";
+import { type FamilyState, type FamilyView, familyView } from "./family-state.ts";
 import { moneyView } from "./money-view.ts";
 import { ReadyMoney } from "./ReadyMoney.tsx";
 import "./family.css";
@@ -18,10 +18,15 @@ import "./family.css";
 export type FamilyControls = Pick<Demo, "state" | "settle" | "release" | "lookAgain">;
 const POSES: Partial<Record<FamilyState, Pose>> = {
   "refund-ready": "ok",
-  "approval-open": "ok",
+  "refund-waits": "crawling",
+  recorded: "crawling",
   paid: "cheering",
-  approved: "cheering",
+  "approval-open": "ok",
+  approved: "thumbs-up",
 };
+/** Nobody has to crawl for a refund that can be had now. */
+const poseOf = ({ state, main }: FamilyView): Pose =>
+  main === "claim" ? "ok" : (POSES[state] ?? "waiting");
 
 export function FamilyScreen({ demo, guide }: ScreenProps<FamilyControls>) {
   const { state } = demo;
@@ -36,7 +41,7 @@ export function FamilyScreen({ demo, guide }: ScreenProps<FamilyControls>) {
       state={state}
       label="Your refund"
       view={view}
-      drawing={<Student pose={POSES[view.state] ?? "waiting"} />}
+      drawing={<Student pose={poseOf(view)} />}
       guide={guide}
       beside={
         <ReadyMoney

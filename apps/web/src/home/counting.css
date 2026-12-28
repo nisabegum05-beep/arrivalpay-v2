@@ -1,0 +1,26 @@
+@property --count {
+  inherits: false;
+  initial-value: 0;
+  syntax: "<integer>";
+}
+.counting {
+  font-variant-numeric: tabular-nums;
+}
+
+/* With less motion the number just stands there. */
+@media (prefers-reduced-motion: no-preference) {
+  .counting {
+    counter-reset: count var(--count);
+  }
+  .counting[data-seen="true"] {
+    transition: --count 2.2s cubic-bezier(0.3, 0.45, 0.4, 1);
+
+    --count: var(--to);
+  }
+  .counting::before {
+    content: attr(data-fixed) counter(count, decimal-leading-zero);
+  }
+  .counting > span {
+    display: none;
+  }
+}

@@ -1,0 +1,48 @@
+.student-group {
+  --hair-dark: #4a2418;
+  --hair-red: #b8482a;
+}
+.student-group text {
+  fill: var(--ink);
+  font-size: 45px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+/* In steps, like the lines: five students that move smoothly would be too much. */
+@media (prefers-reduced-motion: no-preference) {
+  .student-group .head {
+    transform-origin: 0 110px;
+    animation: nod 1.6s steps(5) infinite alternate;
+    animation-delay: calc(var(--turn) * -0.43s);
+  }
+  .student-group .eyes {
+    transform-origin: 3px -16px;
+    animation: blink 3.7s infinite;
+    animation-delay: calc(var(--turn) * -0.9s);
+  }
+  .student-group .wave {
+    transform-origin: 0 -138px;
+    animation: wave 0.7s steps(4) infinite alternate;
+    animation-delay: calc(var(--turn) * -0.3s);
+  }
+  .student-group .jump {
+    animation: hop-up 0.9s steps(6) infinite alternate;
+    animation-delay: calc(var(--turn) * -0.45s);
+  }
+}
+@keyframes hop-up {
+  from {
+    transform: translateY(26px);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+@keyframes wave {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}

@@ -49,6 +49,15 @@ describe("the page of a payment link", () => {
     expect(words(html)).toContain("Paid. 6 has arrived.");
   });
 
+  it("gives a thumbs-up only for a payment that is confirmed", () => {
+    const phases = ["sent", "settled"] as const;
+    const [before, after] = phases.map((phase) =>
+      screen("ticket", { actions: { ticket: { phase, hash: HASH } } }),
+    );
+    expect(before).not.toContain("thumbs-up");
+    expect(after).toContain('class="doodle thumbs-up"');
+  });
+
   it("shows why a link cannot be used", () => {
     const expired = () => {
       throw new Error("This request has expired. Ask for a new one.");

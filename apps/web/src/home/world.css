@@ -13,6 +13,9 @@
 .world {
   position: absolute;
   inset: 0;
+  /* Inside of the round corners of the panel. */
+  overflow: clip;
+  border-radius: 25px;
   container-type: size;
 
   --map-width: max(100cqw, 100cqh * 1280 / 700);
@@ -157,6 +160,8 @@
     gap: 14px;
     margin-inline: -18px;
     padding-inline: 18px;
+    overflow: visible;
+    border-radius: 0;
     container-type: inline-size;
 
     --window: 330px;

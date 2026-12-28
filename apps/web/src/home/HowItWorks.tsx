@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Scene } from "./Scene.tsx";
 import { PARTS } from "./story.ts";
+import { Underlined } from "./Underlined.tsx";
 import { useMiddle } from "./use-middle.ts";
 import { SOLUTION } from "./words.ts";
 import "./how-it-works.css";
@@ -13,7 +14,9 @@ export function HowItWorks() {
   return (
     <section className="how" aria-labelledby="solution">
       <div className="band">
-        <h2 id="solution">{title}</h2>
+        <h2 id="solution">
+          <Underlined text={title} word="promise" />
+        </h2>
         <p className="band-lead">{more.join(" ")}</p>
       </div>
       <div className="how-columns">

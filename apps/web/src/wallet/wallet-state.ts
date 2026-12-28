@@ -7,14 +7,12 @@ export type WalletState =
   | { phase: "connected"; address: string; xlm?: string | null };
 export type WalletWords = { title: string; text: string; button: string };
 
-const NAME = "Varial (formerly Freighter)";
-
 export function walletWords(state: WalletState): WalletWords {
   switch (state.phase) {
     case "none":
       return {
         title: "Have a Stellar wallet?",
-        text: `Connect ${NAME}, and you sign for the family yourself. Everyone else stays a test account.`,
+        text: "Connect Varial, and you sign for the family yourself. Everyone else stays a test account.",
         button: "Connect wallet",
       };
     case "connecting":
@@ -26,7 +24,7 @@ export function walletWords(state: WalletState): WalletWords {
     case "missing":
       return {
         title: "No wallet found",
-        text: `${NAME} is an extension for the browser of a computer. You can go on without one.`,
+        text: "Varial is an extension for the browser of a computer. You can go on without one.",
         button: "Try again",
       };
     case "refused":

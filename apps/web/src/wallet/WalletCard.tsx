@@ -17,7 +17,7 @@ export function WalletCard({ state, onConnect, onDisconnect }: Props) {
         <p>{text}</p>
       </div>
       <Button
-        kind="second"
+        kind={isConnected ? "second" : "small"}
         progress={state.phase === "connecting" ? button : undefined}
         onPress={isConnected ? onDisconnect : onConnect}
       >

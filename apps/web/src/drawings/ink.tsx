@@ -33,11 +33,12 @@ export type Limb = readonly [d: string, width: number];
 /** Limbs that move together, by the name of their animation. */
 export type Moving = { name: string; limbs: readonly Limb[] };
 
+type LimbsProps = { parts: readonly (Limb | Moving)[]; color?: string };
 /**
  * Limbs that melt into one outline: every ink line first, every filling after. A moving group is in
  * both layers under the same name, so both layers move the same way.
  */
-export function Limbs({ parts }: { parts: readonly (Limb | Moving)[] }) {
+export function Limbs({ parts, color = "var(--fur)" }: LimbsProps) {
   const layer = (draw: (limb: Limb) => ReactNode) =>
     parts.map((part, index) =>
       "name" in part ? (
@@ -54,7 +55,7 @@ export function Limbs({ parts }: { parts: readonly (Limb | Moving)[] }) {
         <Line key={d} d={d} width={width + 2 * LINE} />
       ))}
       {layer(([d, width]) => (
-        <Line key={d} d={d} width={width} color="var(--paper)" />
+        <Line key={d} d={d} width={width} color={color} />
       ))}
     </>
   );

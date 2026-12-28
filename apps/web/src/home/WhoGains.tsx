@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { Mouse } from "../drawings/Mouse.tsx";
 import { SchoolHouse } from "../drawings/SchoolHouse.tsx";
+import { Underlined } from "./Underlined.tsx";
 import "./who-gains.css";
 
 const PEOPLE: { name: string; gain: string; text: string; drawing: ReactNode }[] = [
@@ -9,7 +10,7 @@ const PEOPLE: { name: string; gain: string; text: string; drawing: ReactNode }[]
     name: "The family",
     gain: "gets its refund",
     text: "Once the refusal is proven, and as long as the ready money covers it.",
-    drawing: <Mouse pose="ok" />,
+    drawing: <Mouse pose="thumbs-up" />,
   },
   {
     name: "The school",
@@ -28,7 +29,9 @@ const PEOPLE: { name: string; gain: string; text: string; drawing: ReactNode }[]
 export function WhoGains() {
   return (
     <section className="band who-gains" aria-labelledby="who-gains">
-      <h2 id="who-gains">What each side gets</h2>
+      <h2 id="who-gains">
+        <Underlined text="What each side gets" word="gets" />
+      </h2>
       <ul>
         {PEOPLE.map(({ name, gain, text, drawing }) => (
           <li key={name}>

@@ -2,15 +2,15 @@ import { useEffect } from "react";
 import { navigate } from "../app/navigation.ts";
 import type { RolePage } from "../app/route.ts";
 import { setTurn } from "../app/turn.ts";
-import type { Pose } from "../drawings/Mouse.tsx";
 import { Student } from "../drawings/Student.tsx";
 import { familyState, isRepaid } from "../family/family-state.ts";
+import { useNews } from "../roles/use-news.ts";
 import { studentView } from "../student/student-state.ts";
 import { shown } from "../ui/amount.ts";
 import { Button } from "../ui/Button.tsx";
 import type { Demo } from "./demo.ts";
 import { familyFacts, studentFacts } from "./facts.ts";
-import { type NextStep, nextStep } from "./next-step.ts";
+import { type NextStep, nextStep, stepPose } from "./next-step.ts";
 import { OtherExamples } from "./OtherExamples.tsx";
 import type { DemoState } from "./state.ts";
 import { PROMISED } from "./terms.ts";
@@ -34,7 +34,7 @@ export function NextStepCard({ demo, page }: { demo: Demo; page: RolePage }) {
     return () => setTurn(undefined);
   }, [who]);
   const isHere = who === page;
-  const pose: Pose = isHere ? "ok" : who ? "running" : "cheering";
+  const isDoneHere = useNews(!isHere);
   return (
     <section
       className="next-step card"
@@ -46,7 +46,7 @@ export function NextStepCard({ demo, page }: { demo: Demo; page: RolePage }) {
         <h2>{isHere ? `You are ${NAMES[page]} now` : title}</h2>
         <p>{isHere ? todo : text}</p>
       </div>
-      {!HAS_STUDENT.includes(page) && <Student pose={pose} />}
+      {!HAS_STUDENT.includes(page) && <Student pose={stepPose(who, page, isDoneHere)} />}
       {who && !isHere && (
         <Button kind="small" onPress={() => void navigate(`/${who}`)}>
           Switch to {NAMES[who]}

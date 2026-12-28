@@ -86,9 +86,27 @@
   width: 172px;
 }
 
+/* Looks at the stamp from the free corner. */
+.slip-student {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  width: 156px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .slip-stamp .stamp {
     animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) 0.9s backwards;
+  }
+  .slip-student {
+    transform-origin: 50% 100%;
+    animation: pop-up 0.52s var(--bounce) 1.3s backwards;
+  }
+}
+@keyframes pop-up {
+  from {
+    opacity: 0;
+    scale: 0.3;
   }
 }
 @media (max-width: 860px) {
@@ -99,5 +117,12 @@
   }
   .slip-amount {
     font-size: 3.8rem;
+  }
+  /* Below the last line instead of beside it. */
+  .slip-paper:has(~ .slip-student) {
+    padding-bottom: 112px;
+  }
+  .slip-student {
+    width: 124px;
   }
 }

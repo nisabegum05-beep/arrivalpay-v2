@@ -1,0 +1,36 @@
+.underlined {
+  position: relative;
+  display: inline-block;
+}
+.underlined svg {
+  position: absolute;
+  bottom: -0.1em;
+  left: -2%;
+  width: 104%;
+  height: 0.17em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line-color, var(--red-bright));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 7;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .underlined {
+      view-timeline: --headline block;
+    }
+    .underlined path {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: --headline;
+      animation-range: cover 18% cover 46%;
+    }
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

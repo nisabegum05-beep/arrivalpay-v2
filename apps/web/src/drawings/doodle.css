@@ -3,9 +3,14 @@
   display: block;
   overflow: visible;
   --ear: #f2a08c;
+  --fur: var(--paper);
 }
 .doodle .frame + .frame {
   visibility: hidden;
+}
+/* Stronger than every animation, wherever it is written. */
+.doodle[data-asleep] * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {

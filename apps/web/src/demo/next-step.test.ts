@@ -1,7 +1,9 @@
 import { SHORT_TIMES, STANDARD_TIMES } from "@arrivalpay/stellar";
 import { describe, expect, it } from "vitest";
+import type { RolePage } from "../app/route.ts";
+import type { Pose } from "../drawings/Mouse.tsx";
 import type { FamilyState } from "../family/family-state.ts";
-import { nextStep, type StepFacts } from "./next-step.ts";
+import { nextStep, type StepFacts, stepPose } from "./next-step.ts";
 
 const facts: StepFacts = {
   state: "unsigned",
@@ -57,5 +59,21 @@ describe("the next step of the demo", () => {
     const { text, title } = step({ state: "paid" });
     expect(`${title} ${text}`).toMatch(/owes the agency/);
     expect(`${title} ${text}`).not.toMatch(/school (has )?paid/i);
+  });
+});
+
+describe("the student beside the next step, on the page of the school", () => {
+  it.each<[string, RolePage | undefined, boolean, Pose]>([
+    ["is ready while the school has something to do", "school", false, "ok"],
+    ["runs to the person who is next", "checkers", false, "running"],
+    [
+      "gives a thumbs-up when the step of the school was just confirmed",
+      "checkers",
+      true,
+      "thumbs-up",
+    ],
+    ["cheers when nothing is left to do", undefined, true, "cheering"],
+  ])("%s", (_, who, isDoneHere, pose) => {
+    expect(stepPose(who, "school", isDoneHere)).toBe(pose);
   });
 });

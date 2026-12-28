@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Mouse } from "../drawings/Mouse.tsx";
 import { NewTabLink } from "../ui/NewTabLink.tsx";
+import { Underlined } from "./Underlined.tsx";
 import { PROBLEM } from "./words.ts";
 import "./problem.css";
 
@@ -13,8 +14,13 @@ export function Problem() {
   const [title, lead, reported, missing] = PROBLEM;
   return (
     <section className="band problem" aria-labelledby="problem">
-      <h2 id="problem">{title}</h2>
+      <h2 id="problem">
+        <Underlined text={title} word="before" />
+      </h2>
       <p className="band-lead">{lead}</p>
+      <div className="hard-way">
+        <Mouse pose="crawling" />
+      </div>
       <div className="wait">
         <p>{reported}</p>
         <div className="still-waiting">

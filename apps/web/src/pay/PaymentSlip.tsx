@@ -1,5 +1,6 @@
 import type { PaymentPreview } from "@arrivalpay/core";
 import type { RefObject } from "react";
+import { Mouse } from "../drawings/Mouse.tsx";
 import { Stamp } from "../examples/Stamp.tsx";
 import { momentOf } from "../ui/date.ts";
 
@@ -36,9 +37,14 @@ export function PaymentSlip({ preview, isPaid, payee }: Props) {
         </dl>
       </div>
       {isPaid && (
-        <div className="slip-stamp">
-          <Stamp word="Paid" />
-        </div>
+        <>
+          <div className="slip-stamp">
+            <Stamp word="Paid" />
+          </div>
+          <div className="slip-student">
+            <Mouse pose="thumbs-up" />
+          </div>
+        </>
       )}
     </article>
   );

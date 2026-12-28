@@ -28,13 +28,59 @@ describe("the first page", () => {
 
   it("keeps what works apart from what is next", () => {
     expect(page).toMatch(/Works today means on a test network, with test money and made-up people/);
-    for (const goal of ["School fees in instalments", "Local money, in and out"])
-      expect(page).toMatch(new RegExp(`${goal} Next`));
+    const board = renderToStaticMarkup(<Home />).matchAll(/<li data-status=.*?<\/li>/g);
+    expect([...board].map(([row]) => words(row).trim())).toEqual([
+      "A refund after a refused visa Works today",
+      "The next application, paid from the refund Works today",
+      "Money from the family Works today",
+      "First payments in a new city Works today",
+      "Signing with your own wallet Works today",
+      "Real schools, agencies and sellers Next",
+      "School fees in instalments Next",
+      "Local money, in and out Next",
+    ]);
   });
 
   it("says once what this demo is", () => {
     expect(page.match(/About this demo/g)).toHaveLength(1);
     expect(page).toMatch(/you play them all/);
+  });
+
+  it("shows a student who crawls next to the problem, and a thumbs-up next to the refund", () => {
+    const html = renderToStaticMarkup(<Home />);
+    const part = (id: string) => html.split("<section").find((text) => text.includes(`id="${id}"`));
+    expect(part("problem")).toContain('class="doodle crawling"');
+    expect(part("who-gains")).toContain('class="doodle thumbs-up"');
+  });
+
+  it("offers the own wallet as a button at the start and at the end, and says that none is needed", () => {
+    const html = renderToStaticMarkup(<Home />);
+    const buttons = html.match(/<a class="button second[^>]*href="\/start".*?<\/a>/g) ?? [];
+    expect(buttons.map((button) => words(button).trim())).toEqual([
+      "Use your own wallet",
+      "Use your own wallet",
+    ]);
+    expect(page.match(/No wallet needed\./g)).toHaveLength(2);
+  });
+
+  it("lets the paper plane be thrown, with the keyboard, too", () => {
+    const html = renderToStaticMarkup(<Home />);
+    expect(html).toMatch(/<button[^>]*aria-label="Throw the paper plane"/);
+    expect(page).toContain("What the family has before and after one press of a button.");
+  });
+
+  it("draws a line under a word of every headline", () => {
+    const lines = renderToStaticMarkup(<Home />).matchAll(/class="underlined">([^<]*)<svg/g);
+    expect([...lines].map(([, word]) => word)).toEqual([
+      "today",
+      "before",
+      "promise",
+      "if…",
+      "gets",
+      "refused",
+      "looked up",
+      "decision",
+    ]);
   });
 
   it("starts each of the four examples", () => {

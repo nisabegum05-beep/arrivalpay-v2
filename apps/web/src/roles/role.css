@@ -54,6 +54,10 @@
 .situation .drawing {
   margin-block: -34px -4px;
 }
+/* Whoever crawls is longer than tall. */
+.situation:has(.crawling) {
+  grid-template-columns: 1fr clamp(180px, 18.5vw, 262px);
+}
 
 /* The numbers of this person, and what this person can do. */
 .bottom-row {
@@ -145,6 +149,13 @@
   .situation {
     grid-template-columns: 1fr 104px;
     gap: 8px;
+  }
+  .situation:has(.crawling) {
+    grid-template-columns: 1fr;
+  }
+  .situation .drawing:has(.crawling) {
+    width: 190px;
+    margin: -14px 0 -4px auto;
   }
   .situation h1 {
     font-size: 1.72rem;

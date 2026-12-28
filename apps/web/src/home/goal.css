@@ -2,6 +2,8 @@
   overflow: clip;
   background: var(--teal-deep);
   color: #fff;
+
+  --line-color: var(--peach-line);
 }
 .board-place {
   margin-top: 26px;
