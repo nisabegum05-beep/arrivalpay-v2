@@ -206,7 +206,7 @@ Everything here works today, and every row has its proof.
 | A browser wallet signs for the family                                                   | [Signed with Varial](https://stellar.expert/explorer/testnet/tx/7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b)                                                                                                                                                                                                                                |
 | 897 TypeScript and 93 contract tests pass                                               | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
 
-This repository was started on 27 December 2026, during Full Orbit. Some files come from an earlier project, ArrivalPAY. Everything else is new. Full list: [docs/ORIGIN.md](docs/ORIGIN.md)
+**Built during the hackathon.** This repository was started on 27 December 2026, during Stellar Hacks: Full Orbit. Some files come from an earlier project, ArrivalPAY. Everything else is new. Full list: [docs/ORIGIN.md](docs/ORIGIN.md)
 
 ## Where this goes next
 
