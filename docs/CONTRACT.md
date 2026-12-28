@@ -61,6 +61,8 @@ low. `OwedToAgent` → the family has its money and the school owes the agent. `
   `NotEnoughMoney` and records nothing. No real amount comes near this.
 - The late fee is `amount × late_fee_bps / 10,000`, rounded down. It applies from the second after
   `late_grace` ends, and only to money that the agent has advanced.
+- The signature for a repayment covers the exact sum. If the late fee begins between the signature and
+  the ledger, the call fails, no money moves, and it can be signed again.
 - If a token transfer fails, for example because the family has no trustline, the whole call is
   undone.
 

@@ -145,6 +145,11 @@ In XLM, paid to the network. The rows with a link are from the same run.
 | New code: the first contract from it, which pays the rent of the code for 180 days | 40.3089212 | [Transaction](https://stellar.expert/explorer/testnet/tx/45f121ef5b2a5ff753f979e93bc860e70c2061f448b7399992f69f896a46951b) | 27 Dec 2026 |
 | The next contract from the same code                                               | 0.1921576  | [Transaction](https://stellar.expert/explorer/testnet/tx/30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645) | 27 Dec 2026 |
 
+A contract call offers up to 0.001 XLM for its place in a ledger (`packages/stellar/src/network/invocations.ts`).
+Only what that ledger needs is charged, 0.00001 in a quiet one, so the fees above stay as they are. On 28
+December 2026 Testnet was busy: 20 calls with this offer were in a ledger after 3 to 5 seconds. With the lowest
+offer, two of four calls could not be found after 66 seconds.
+
 ## Transactions of the demo
 
 One run on 27 December 2026. The people, lists and balances are made up, and the transactions are on
@@ -240,13 +245,14 @@ Pay, the search for a payment, and a swap with its minimum.
 
 Outside the demo:
 
-| What                                                                    | Evidence                                                                                                                   | When               |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| The family closes a promise that was paid elsewhere (`release`)         | [Transaction](https://stellar.expert/explorer/testnet/tx/1e4e0e749e0dbad19a0bdebb430b6a550fc38c2da10f35fc50d68b6691e19391) | 27 Dec 2026, 17:21 |
-| Money to a student without a request (`sendToStudent`)                  | [Transaction](https://stellar.expert/explorer/testnet/tx/77677afba3968c6cb663241e9328818a2dd11cf5c6b394af8ff1b12b06d53193) | 27 Dec 2026, 18:26 |
-| A new trustline through the session of the account (`prepareTrustline`) | [Transaction](https://stellar.expert/explorer/testnet/tx/fd4116ea4f1d3526bd54f37940b3cf59529ad1b5a472b1a35bbf3a8b3d79fc72) | 27 Dec 2026, 19:27 |
-| Renewing a stored list with the command in [CONTRACT.md](CONTRACT.md)   | [Transaction](https://stellar.expert/explorer/testnet/tx/9636ee043025a5003052a8017ee89bc1502a5e425ae07143494dc7df18941733) | 27 Dec 2026, 17:02 |
-| A row of a real list, checked on chain and not sent                     | `npm run check:onchain`                                                                                                    | 27 Dec 2026        |
+| What                                                                                                          | Evidence                                                                                                                   | When               |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| The family closes a promise that was paid elsewhere (`release`)                                               | [Transaction](https://stellar.expert/explorer/testnet/tx/1e4e0e749e0dbad19a0bdebb430b6a550fc38c2da10f35fc50d68b6691e19391) | 27 Dec 2026, 17:21 |
+| Money to a student without a request (`sendToStudent`)                                                        | [Transaction](https://stellar.expert/explorer/testnet/tx/77677afba3968c6cb663241e9328818a2dd11cf5c6b394af8ff1b12b06d53193) | 27 Dec 2026, 18:26 |
+| A new trustline through the session of the account (`prepareTrustline`)                                       | [Transaction](https://stellar.expert/explorer/testnet/tx/fd4116ea4f1d3526bd54f37940b3cf59529ad1b5a472b1a35bbf3a8b3d79fc72) | 27 Dec 2026, 19:27 |
+| Renewing a stored list with the command in [CONTRACT.md](CONTRACT.md)                                         | [Transaction](https://stellar.expert/explorer/testnet/tx/9636ee043025a5003052a8017ee89bc1502a5e425ae07143494dc7df18941733) | 27 Dec 2026, 17:02 |
+| A repayment that was signed just before the late fee began, and ran just after: it failed, and no money moved | [Transaction](https://stellar.expert/explorer/testnet/tx/c1e5bf3e98b0bfa360e0a6fc10c72a6aceec9a2d2f9f56e678fbd300f5dad794) | 28 Dec 2026, 06:59 |
+| A row of a real list, checked on chain and not sent                                                           | `npm run check:onchain`                                                                                                    | 27 Dec 2026        |
 
 ## Tested only with a stand-in network
 

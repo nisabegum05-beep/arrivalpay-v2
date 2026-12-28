@@ -1,7 +1,8 @@
-import { Contract, Keypair, StrKey } from "@stellar/stellar-sdk";
+import { BASE_FEE, Contract, Keypair, StrKey, TransactionBuilder } from "@stellar/stellar-sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeRpc, testSigner } from "../../test/fixtures/fake-rpc.ts";
 import { SigningSession } from "./session.ts";
+import { network } from "./testnet.ts";
 
 const CONTRACT = StrKey.encodeContract(new Uint8Array(32).fill(1));
 const operation = new Contract(CONTRACT).call("fixture");
@@ -23,7 +24,17 @@ describe("what is checked before the signature", () => {
     fakeRpc({});
     const signer = testSigner();
     expect(await run(new SigningSession(signer))).toMatchObject({ state: "confirmed" });
-    expect(signer.signed[0]).toMatchObject({ method: "fixture", fee: "0.0001100" });
+    expect(signer.signed[0]).toMatchObject({ method: "fixture", fee: "0.0011000" });
+  });
+
+  it("offers a hundred times the lowest fee, because a full ledger leaves the lowest out", async () => {
+    fakeRpc({ simulate: () => ({ fee: "1000" }) });
+    const signer = testSigner();
+    await run(new SigningSession(signer));
+    const resources = 1_000;
+    const offer = 100 * Number(BASE_FEE);
+    const sent = TransactionBuilder.fromXDR(signer.signed[0]!.xdr, network.passphrase);
+    expect(Number(sent.fee)).toBe(resources + offer);
   });
 
   it.each([

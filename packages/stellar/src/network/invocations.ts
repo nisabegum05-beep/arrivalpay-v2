@@ -1,6 +1,5 @@
 import {
   Account,
-  BASE_FEE,
   Contract,
   rpc,
   scValToNative,
@@ -23,6 +22,12 @@ import { transactionHash } from "./transactions.ts";
 
 /** 1 XLM. A fee above this points to a wrong estimate, so nothing is offered for signing. */
 export const MAX_FEE_STROOPS = 10_000_000n;
+/**
+ * The most that is offered for a place in the ledger, on top of what the call itself uses. A full ledger
+ * takes the highest offers, and the lowest one waited until it expired. Only what the ledger needed is
+ * charged, so in a quiet ledger this costs the same as the lowest offer.
+ */
+const PLACE_IN_LEDGER_STROOPS = "10000";
 /** A simulation needs a source account but does not look it up, so no real one is asked for. */
 const NO_ACCOUNT = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
 const MAX_SIMULATIONS = 5;
@@ -96,7 +101,10 @@ export async function simulateRead(
 }
 
 function build(source: Account, operation: SorobanOperation): Transaction {
-  return new TransactionBuilder(source, { fee: BASE_FEE, networkPassphrase: network.passphrase })
+  return new TransactionBuilder(source, {
+    fee: PLACE_IN_LEDGER_STROOPS,
+    networkPassphrase: network.passphrase,
+  })
     .addOperation(operation)
     .setTimeout(VALID_FOR_SECONDS)
     .build();
