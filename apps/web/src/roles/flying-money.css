@@ -1,0 +1,10 @@
+/* Here and not in role.css, because the first page and a payment link show it, too. */
+.flying-money {
+  position: fixed;
+  z-index: 5;
+  top: -32px;
+  left: -45px;
+  width: 90px;
+  visibility: hidden;
+  pointer-events: none;
+}

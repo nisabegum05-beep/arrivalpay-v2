@@ -3,6 +3,7 @@ import type { RolePage } from "../app/route.ts";
 import { isCalm } from "../ui/calm.ts";
 import { PaperPlane } from "../ui/PaperPlane.tsx";
 import { flight } from "./flight.ts";
+import "./flying-money.css";
 
 const FLIGHT_MS = 900;
 

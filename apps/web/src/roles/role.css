@@ -100,15 +100,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.flying-money {
-  position: fixed;
-  z-index: 5;
-  top: -32px;
-  left: -45px;
-  width: 90px;
-  visibility: hidden;
-  pointer-events: none;
-}
 
 @media (max-width: 860px) {
   .role {
