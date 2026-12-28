@@ -7,6 +7,40 @@ export const transactionPage = (hash: string) =>
 /** Puts the contract that stays on the network. */
 export const CONTRACT = "30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645";
 
+export const CODE = "https://github.com/nisabegum05-beep/arrivalpay-v2";
+
+/**
+ * Lists that visa offices published, one of each example country. "The lasting contract" and "Official
+ * lists" in docs/FACTS.md have the evidence.
+ */
+export const REAL_LISTS: { office: string; text: string; links: [what: string, page: string][] }[] =
+  [
+    {
+      office: "Embassy of Ireland, Ankara",
+      text: "224 decisions from 13 to 20 June 2026. The fingerprint of this list is in the contract that stays online, confirmed twice.",
+      links: [
+        [
+          "First check",
+          transactionPage("905ba062bb8a412284d1787e66f4297f5e4e5d936305a6ba544c50bf583d698e"),
+        ],
+        [
+          "Second check",
+          transactionPage("1f635191b1815f12250b9091d6f201e7ffef8ec43f2caa8c4dc8849db8a56b27"),
+        ],
+      ],
+    },
+    {
+      office: "Czech consulate, Los Angeles",
+      text: "734 decisions on 27 December 2026. Our code reads this list from the official pages and checks it.",
+      links: [
+        [
+          "Official pages",
+          "https://mzv.gov.cz/losangeles/en/visa_information/approved_visa/index.html",
+        ],
+      ],
+    },
+  ];
+
 /** From the one run of the demo in docs/FACTS.md. proofs.test.ts compares them. */
 export const PROOFS: { title: string; steps: Step[] }[] = [
   {

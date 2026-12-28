@@ -29,10 +29,17 @@
 .hero h1 .rise {
   display: block;
 }
-.hero h1 .rise:nth-child(2) {
-  --turn: 1;
+/* The question that the large words answer. It comes together with the first of them. */
+.hero .question {
+  margin: 0 0 0.3em 0.08em;
+  font-size: 0.4em;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 .hero h1 .rise:nth-child(3) {
+  --turn: 1;
+}
+.hero h1 .rise:nth-child(4) {
   --turn: 2;
 }
 .hero .underlined {

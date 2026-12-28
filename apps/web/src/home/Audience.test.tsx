@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import facts from "../../../../docs/FACTS.md?raw";
 import { words } from "../testing/demo-state.ts";
 import { Audience } from "./Audience.tsx";
-import { HELD_BACK, PAID_FIRST, QUOTE } from "./audience.ts";
+import { AGENCIES, HELD_BACK, PAID_FIRST, QUOTE } from "./audience.ts";
 
 const html = renderToStaticMarkup(<Audience />);
 const [band = "", note = ""] = html.split("<dialog");
@@ -42,7 +42,7 @@ describe("who it is for", () => {
 });
 
 describe("what the note reports", () => {
-  it.each([...EXAMPLES, { ...QUOTE, text: `${QUOTE.text} ${QUOTE.from}` }])(
+  it.each([...EXAMPLES, AGENCIES, { ...QUOTE, text: `${QUOTE.text} ${QUOTE.from}` }])(
     "$source: is one of the facts, with the same numbers",
     ({ text, source, href }) => {
       const row = facts
@@ -52,6 +52,10 @@ describe("what the note reports", () => {
       expect(note).toContain(`href="${href}"`);
     },
   );
+
+  it("says of the quoted amount that it is what the student had paid", () => {
+    expect(QUOTE.from).toMatch(/^A student who paid €2,540 /);
+  });
 
   it("quotes word for word", () => {
     expect(facts).toContain(`"${QUOTE.text.replace(/\.$/, "")}"`);

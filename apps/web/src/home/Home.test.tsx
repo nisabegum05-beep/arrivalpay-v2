@@ -1,12 +1,19 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { words } from "../testing/demo-state.ts";
+import { AGENCIES } from "./audience.ts";
 import Home from "./Home.tsx";
+import { REAL_LISTS } from "./proofs.ts";
 import { GOAL, PROBLEM, SOLUTION } from "./words.ts";
 
 const page = words(renderToStaticMarkup(<Home />)).replaceAll("&#x27;", "'");
 
 describe("the first page", () => {
+  it("says in its first words which refund it is about", () => {
+    const [, headline = ""] = /<h1[^>]*>(.*?)<\/h1>/.exec(renderToStaticMarkup(<Home />)) ?? [];
+    expect(words(headline).trim()).toBe("Visa refused? Get your refund today");
+  });
+
   it("tells the problem, then the solution, then the goal", () => {
     // The opening above it says the solution in short.
     const story = page.slice(page.indexOf(PROBLEM[0]));
@@ -51,6 +58,27 @@ describe("the first page", () => {
     const part = (id: string) => html.split("<section").find((text) => text.includes(`id="${id}"`));
     expect(part("problem")).toContain('class="doodle crawling"');
     expect(part("who-gains")).toContain('class="doodle thumbs-up"');
+  });
+
+  it("says next to the agency why it takes part, with the report", () => {
+    const html = renderToStaticMarkup(<Home />);
+    const agency = html.slice(html.indexOf("The agency <em>"));
+    const item = agency.slice(0, agency.indexOf("</li>"));
+    expect(words(item)).toContain(AGENCIES.text);
+    expect(item).toContain(`href="${AGENCIES.href}"`);
+  });
+
+  it("shows the real lists of both example countries below the transactions of the demo", () => {
+    for (const { office, text } of REAL_LISTS) {
+      expect(page).toContain(office);
+      expect(page.replaceAll("\u00a0", " ")).toContain(text);
+    }
+    expect(page.indexOf("Something goes wrong")).toBeLessThan(page.indexOf(REAL_LISTS[0]!.office));
+  });
+
+  it("links the code", () => {
+    const html = renderToStaticMarkup(<Home />);
+    expect(html).toContain('href="https://github.com/nisabegum05-beep/arrivalpay-v2"');
   });
 
   it("offers the own wallet as a button at the start and at the end, and says that none is needed", () => {

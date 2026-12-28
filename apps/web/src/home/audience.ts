@@ -1,5 +1,6 @@
+export type Source = { text: string; source: string; href: string };
 /** `mark` is the part of the text that is marked with a pen. */
-type Report = { text: string; mark: string; source: string; href: string };
+type Report = Source & { mark: string };
 /** One for each example country. */
 export type Example = Report & { country: "Ireland" | "Czechia" };
 
@@ -38,10 +39,17 @@ export const HELD_BACK: Example[] = [
   },
 ];
 
+/** Why an agency has a reason to take part: missing refunds are its problem, too. */
+export const AGENCIES: Source = {
+  text: "In 2026, three agencies in Mongolia reported that more than 250 young people were struggling to get refunds from six schools abroad.",
+  source: "RTÉ, 1 May 2026",
+  href: "https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/",
+};
+
 export const QUOTE: Report & { from: string } = {
   text: "I have to work a full eight months just to reach this amount.",
   mark: "a full eight months",
-  from: "A student who had tried for 14 months to get €2,177 back",
+  from: "A student who paid €2,540 and still waited for €2,177 after 14 months",
   source: "RTÉ, 1 May 2026",
   href: "https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/",
 };

@@ -2,10 +2,21 @@ import type { ReactNode } from "react";
 import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { Mouse } from "../drawings/Mouse.tsx";
 import { SchoolHouse } from "../drawings/SchoolHouse.tsx";
+import { NewTabLink } from "../ui/NewTabLink.tsx";
+import { AGENCIES, type Source } from "./audience.ts";
 import { Underlined } from "./Underlined.tsx";
 import "./who-gains.css";
 
-const PEOPLE: { name: string; gain: string; text: string; drawing: ReactNode }[] = [
+type Side = {
+  name: string;
+  gain: string;
+  text: string;
+  /** Why it has a reason to take part. */
+  report?: Source;
+  drawing: ReactNode;
+};
+
+const PEOPLE: Side[] = [
   {
     name: "The family",
     gain: "gets its refund",
@@ -22,6 +33,7 @@ const PEOPLE: { name: string; gain: string; text: string; drawing: ReactNode }[]
     name: "The agency",
     gain: "keeps its student",
     text: "After a refusal, the refund can pay for the next application.",
+    report: AGENCIES,
     drawing: <MoneyJar mood="happy" level={0.9} />,
   },
 ];
@@ -33,13 +45,18 @@ export function WhoGains() {
         <Underlined text="What each side gets" word="gets" />
       </h2>
       <ul>
-        {PEOPLE.map(({ name, gain, text, drawing }) => (
+        {PEOPLE.map(({ name, gain, text, report, drawing }) => (
           <li key={name}>
             <div className="gain-drawing">{drawing}</div>
             <h3>
               {name} <em>{gain}</em>
             </h3>
             <p>{text}</p>
+            {report && (
+              <p className="soft">
+                {report.text} <NewTabLink href={report.href}>{report.source}</NewTabLink>
+              </p>
+            )}
           </li>
         ))}
       </ul>

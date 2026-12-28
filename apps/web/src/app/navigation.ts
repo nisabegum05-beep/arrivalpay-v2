@@ -14,7 +14,7 @@ type PageModule = {
 export type Shown = { page: Page; address: string; Screen: ComponentType };
 
 const TITLES: Record<Page, string> = {
-  home: "ArrivalPay · Get your refund today",
+  home: "ArrivalPay · Visa refused? Get your refund today",
   start: "Start a demo · ArrivalPay",
   family: "The family · ArrivalPay",
   school: "The school · ArrivalPay",

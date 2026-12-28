@@ -54,6 +54,25 @@
 .proofs li a:hover {
   text-decoration-color: currentcolor;
 }
+.real-lists {
+  margin-bottom: 40px;
+}
+.real-lists dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 44px;
+  padding-top: 16px;
+}
+.real-lists dt {
+  font-weight: 800;
+}
+.real-lists dd {
+  margin: 4px 0 0;
+}
+.real-lists a {
+  margin-right: 18px;
+  font-weight: 600;
+}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -77,6 +96,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
     margin-block: 34px 28px;
+  }
+  .real-lists dl {
+    grid-template-columns: minmax(0, 1fr);
   }
   .proof-lists > :nth-child(n) {
     --wait: 0ms;

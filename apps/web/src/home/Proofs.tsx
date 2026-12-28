@@ -1,7 +1,8 @@
 import { NewTabLink } from "../ui/NewTabLink.tsx";
 import { FallingStudent } from "./FallingStudent.tsx";
 import { Pouring } from "./Pouring.tsx";
-import { CONTRACT, PROOFS, transactionPage } from "./proofs.ts";
+import { CODE, CONTRACT, PROOFS, transactionPage } from "./proofs.ts";
+import { RealLists } from "./RealLists.tsx";
 import { Underlined } from "./Underlined.tsx";
 import "./proofs.css";
 
@@ -36,10 +37,15 @@ export function Proofs() {
           </div>
         ))}
       </div>
+      <RealLists />
       <p className="soft">
         <Pouring text="The rules are in a contract on Stellar." />{" "}
         <NewTabLink href={transactionPage(CONTRACT)}>
           <Pouring text="This one stays online." />
+        </NewTabLink>{" "}
+        <Pouring text="All of the code is" />{" "}
+        <NewTabLink href={CODE}>
+          <Pouring text="on GitHub." />
         </NewTabLink>
       </p>
     </section>

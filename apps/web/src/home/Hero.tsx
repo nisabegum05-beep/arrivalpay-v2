@@ -33,6 +33,7 @@ function Intro({ onStart, problem }: IntroProps) {
   return (
     <div className="intro">
       <h1 id="headline">
+        <span className="rise question">Visa refused?</span>
         <span className="rise">Get your</span>
         <span className="rise">refund</span>
         <span className="rise">
