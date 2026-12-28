@@ -43,34 +43,48 @@
 
 **Why I built this.** A friend of mine, a computer engineering student from Türkiye, wanted to study at a university in Germany. My friend took language exams, prepared document after document, and set aside the money the university asked for. Then came the wait for the visa. Watching that wait made me ask: if the answer is no, what happens to the money? That question became ArrivalPay.
 
-Many families face the same question. They pay a school before they know if the visa will be approved. If it is refused, many don't know what they will get back, or when. These are real cases from the news and official pages:
+Many families face the same question. They pay a school before they know if the visa will be approved. If it is refused, many don't know what they will get back, or when.
 
-| Where                        | What happened                                                                                                                    | Source                                                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Language course, South Korea | All 170 admitted students were refused the visa. The college had already spent about half of the fees                            | [Korea Herald](https://www.koreaherald.com/article/10792665)                                     |
-| Language schools, Ireland    | Three agencies in Mongolia said that more than 250 young people were struggling to get back up to €3,100 each                    | [RTÉ](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)             |
-| Language school, Ireland     | It lost its place on the official list of approved courses after it failed to refund students whose visas were refused           | [The Journal](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/)           |
-| Colleges, Czechia            | The Indian embassy in Prague received several complaints that fees were not refunded after a refused visa                        | [Embassy of India](https://www.eoiprague.gov.in/page/advisory-for-indian-students/)              |
-| University, UK               | A student said that the university kept an £8,000 deposit after the visa was refused                                             | [PIE News](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits) |
-| Private high school, UK      | The family pays a full term before it gets the visa papers. After a refusal, the school keeps a deposit and a fee, £2,500 in all | [Its fee page](https://northlondongrammar.com/school-fees/)                                      |
+**This is not about one country.** Ireland is only one example. It happens in other countries, too:
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/cases-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/cases-dark.svg">
+    <img src="docs/images/cases-light.svg" width="840" alt="A map of the world with real cases of refunds after a refused visa. South Korea: 170 students refused, about half of their fees already spent. Türkiye: The refund came more than 11 months after the refusal. France: Students without a visa could not get their fees back. United Kingdom: A student said that an £8,000 deposit was kept. Czechia: Several complaints about fees that were not refunded. Canada: The college promised a refund only after a news team asked. New Zealand: Four requests for help with a refund in one year. Ireland: More than 250 young people struggled to get refunds, agencies said. A student with a suitcase says: Ireland is only one example.">
+  </picture>
+</p>
+
+These are real cases from the news and official pages:
+
+| Where                        | What happened                                                                                                                    | Source                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Language course, Türkiye     | A student from India got 190,000 lira back more than 11 months after the refusal, once the ombudsman had stepped in              | [DHA](https://www.dha.com.tr/gundem/vizesi-reddedilen-hintli-ogrencinin-turkce-egitim-ucreti-kdk-karariyla-iade-edildi-2876701) |
+| Language course, South Korea | All 170 admitted students were refused the visa. The college had already spent about half of the fees                            | [Korea Herald](https://www.koreaherald.com/article/10792665)                                                                    |
+| Private school, France       | Foreign students who did not get a visa could not get their fees back, the mediator for education reports                        | [French Senate](https://www.senat.fr/rap/l25-350/l25-3501.pdf#page=16)                                                          |
+| University, UK               | A student said that the university kept an £8,000 deposit after the visa was refused                                             | [PIE News](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)                                |
+| Private high school, UK      | The family pays a full term before it gets the visa papers. After a refusal, the school keeps a deposit and a fee, £2,500 in all | [Its fee page](https://northlondongrammar.com/school-fees/)                                                                     |
+| Colleges, Czechia            | The Indian embassy in Prague received several complaints that fees were not refunded after a refused visa                        | [Embassy of India](https://www.eoiprague.gov.in/page/advisory-for-indian-students/)                                             |
+| College, Canada              | The refusal came 17 days after the last day for refunds. The college promised the money only after a news team had asked         | [CBC News](https://www.cbc.ca/lite/story/1.6703281)                                                                             |
+| Language schools, Ireland    | Three agencies in Mongolia said that more than 250 young people were struggling to get back up to €3,100 each                    | [RTÉ](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)                                            |
 
 <details>
 <summary>More cases</summary>
 
 - **South Korea:** The college with the 170 refused students told some of them to wait for the refund until late August ([The Korea Herald, June 2026](https://www.koreaherald.com/article/10792665)).
-- **Ireland:** The school that lost its place on the list has since gone into liquidation ([The Journal, December 2026](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/)).
-- **Ireland:** A student from Colombia paid €2,810 and told the school about the refusal in June 2025. On 22 April 2026 the refund had not arrived. The school said that it had been sent ([RTÉ, April 2026](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/)).
-- **Ireland:** A student organisation counted 30 cases at ten schools, about €60,000 in all ([same report](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/)).
-- **Ireland:** Five young people from Togo said that they were waiting for refunds. One of them was owed €1,950 ([RTÉ, May 2026](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)).
+- **South Korea:** About 400 foreign students of one university waited for refunds of 2.8 billion won in all ([The Korea Herald, October 2026](https://www.koreaherald.com/article/10895948)).
+- **France:** Some private schools return the deposit only if the student does not go to court against the refused visa ([French Senate, March 2026](https://www.senat.fr/questions/base/2026/qSEQ260307993.html)).
+- **Poland:** Its embassies have no legal means to get the fee back for a student whose visa was refused ([Government of Poland](https://www.gov.pl/web/southafrica/information-about-refunding-student-fees-in-case-of-receiving-a-visa-refusal-in-order-to-start-or-continue-studies)).
+- **New Zealand:** The complaints service for students counted four enquiries about a refund after a declined visa in one year ([Study Complaints, September 2026](https://www.studycomplaints.org.nz/resources/2026-report-summary)).
 - **United Kingdom:** One university asks for a deposit of at least £4,000 before it issues the visa papers, and its policy is not to refund it after a refusal ([The PIE News, May 2026](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
 - **United Kingdom:** Some students said that they had not been told the refund rule ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
 - **United Kingdom:** Several agents each reported 50 to 100 open disputes after failed visa interviews ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
-- **South Korea:** About 400 foreign students of one university waited for refunds of 2.8 billion won in all ([The Korea Herald, October 2026](https://www.koreaherald.com/article/10895948)).
-- **France:** Applicants wrote on a forum that they had waited 7 and 8 months for a refund from a private college ([Survive France](https://www.survivefrance.com/t/need-help-university-refund-issue-in-france/59506)).
+- **Ireland:** A language school lost its place on the official list of approved courses after it failed to refund students whose visas were refused. It has since gone into liquidation ([The Journal, December 2026](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/)).
+- **Ireland:** Five young people from Togo said that they were waiting for refunds. One of them was owed €1,950 ([RTÉ, May 2026](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)).
 
 </details>
 
-A rule alone did not bring the money back. In Ireland, schools must keep these fees in an escrow account, money set aside until the visa answer, and refund them within 20 working days. One school told [RTÉ](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/) that it has such an account. Its student had reported the refusal in June 2025 and was still waiting for the money on 22 April 2026, although the school said that it had been sent.
+A rule alone did not bring the money back. Ireland, for example, has one: schools must keep these fees in an escrow account, money set aside until the visa answer, and refund them within 20 working days. One school told [RTÉ](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/) that it has such an account. Its student had reported the refusal in June 2025 and was still waiting for the money on 22 April 2026, although the school said that it had been sent.
 
 Before paying, a family cannot be sure what it will get back. After a refusal, all it can do is wait. A signed promise answers the first, and ready money answers the second. ArrivalPay starts with a school that signs its refund promise before the visa answer.
 
