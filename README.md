@@ -1,4 +1,4 @@
-# ArrivalPay v2
+# ArrivalPay
 
 Families pay a school before they know if the visa will be approved. If it is refused, many don't know
 what they will get back, or when. One student reported a refusal to a school in Ireland in June 2025. By

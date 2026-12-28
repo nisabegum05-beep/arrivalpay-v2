@@ -1,4 +1,4 @@
-# ArrivalPay v2
+# ArrivalPay
 
 Families pay a school before they know if the visa will be approved. With ArrivalPay, the school signs its
 refund promise up front. If the visa is refused, the family is paid from money the education agency keeps

@@ -116,7 +116,7 @@ plays every person, each on a page of their own.
 | `start`, `examples`                                        | Picking an example, or connecting a wallet first                                                                               |
 | `family`, `school`, `agency`, `checkers`, `student`, `pay` | One page each. A function such as `familyState` turns what the chain says into one state with its words, and has tests for all |
 | `demo`                                                     | The demo of one visitor: `demo.ts` sends, `facts.ts` reads the chain, `storage.ts` keeps it in the tab                         |
-| `wallet`                                                   | The connection to Varial, formerly Freighter. A connected wallet signs for the family                                          |
+| `wallet`                                                   | The connection to the wallet Varial. A connected wallet signs for the family                                                   |
 | `roles`, `ui`, `drawings`, `styles`                        | What the pages share: the promise as a ticket, the numbers, the buttons, the characters and the motion                         |
 
 What happens after a button is pressed:
