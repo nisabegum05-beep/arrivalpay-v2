@@ -1,8 +1,40 @@
-.proofs > div {
+.band.proofs {
+  position: relative;
+  padding-right: calc(48px + var(--shaft) + 28px);
+
+  --shaft: clamp(7rem, 14vw, 12rem);
+}
+/* Beside the texts, from the edge of the part above to the edge of the part below. */
+.proofs > .shaft {
+  top: -14px;
+  right: 48px;
+  bottom: 0;
+  width: var(--shaft);
+  overflow: visible clip;
+
+  --fall-starts: cover 55vh;
+  --fall-ends: cover calc(100% - 65vh);
+}
+.proofs .falling-student {
+  margin-top: 6rem;
+}
+.proofs h2 {
+  --pause: 90ms;
+}
+.proofs .band-lead {
+  --pause: 38ms;
+}
+.proof-lists {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 44px;
   margin-block: 48px 40px;
+}
+.proof-lists > :nth-child(2) {
+  --wait: 160ms;
+}
+.proof-lists > :nth-child(3) {
+  --wait: 320ms;
 }
 .proofs h3 {
   padding-bottom: 12px;
@@ -23,10 +55,30 @@
   text-decoration-color: currentcolor;
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proofs .falling-student {
+      margin-top: 0;
+    }
+  }
+}
+
 @media (max-width: 860px) {
-  .proofs > div {
+  .band.proofs {
+    padding-right: calc(18px + var(--shaft) + 8px);
+
+    --shaft: 4.6rem;
+  }
+  .proofs > .shaft {
+    top: -10px;
+    right: 12px;
+  }
+  .proof-lists {
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
     margin-block: 34px 28px;
+  }
+  .proof-lists > :nth-child(n) {
+    --wait: 0ms;
   }
 }

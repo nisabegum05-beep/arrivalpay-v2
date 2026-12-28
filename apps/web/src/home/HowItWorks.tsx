@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { FallingStudent } from "./FallingStudent.tsx";
 import { Scene } from "./Scene.tsx";
 import { PARTS } from "./story.ts";
 import { Underlined } from "./Underlined.tsx";
@@ -28,6 +29,7 @@ export function HowItWorks() {
               </span>
               <h3>{title}</h3>
               <p>{text}</p>
+              {index < PARTS.length - 1 && <FallingStudent />}
             </li>
           ))}
         </ol>

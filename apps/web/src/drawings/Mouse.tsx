@@ -2,10 +2,12 @@ import { memo, type ReactNode } from "react";
 import { Crawling } from "./Crawling.tsx";
 import { Doodle } from "./Doodle.tsx";
 import { FastFace, JoyFace, ProudFace, SmugFace, WorriedFace } from "./faces.tsx";
+import { Falling } from "./Falling.tsx";
 import { Limbs, Line, type Moving } from "./ink.tsx";
 import { Bag, Cap, Head, OkHand, OpenHand } from "./parts.tsx";
 import { ThumbsUp } from "./ThumbsUp.tsx";
 import "./mouse.css";
+import "./falling.css";
 
 const CAP = <Cap at="translate(2 -142) rotate(-6)" />;
 
@@ -147,7 +149,8 @@ function Running() {
   );
 }
 
-export type Pose = "waiting" | "worried" | "crawling" | "running" | "ok" | "thumbs-up" | "cheering";
+export type Pose =
+  "waiting" | "worried" | "crawling" | "running" | "ok" | "thumbs-up" | "cheering" | "falling";
 type Drawing = {
   size: [width: number, height: number];
   drawing: ReactNode;
@@ -162,6 +165,7 @@ const POSES: Record<Pose, Drawing> = {
   ok: { size: [560, 540], drawing: <Ok /> },
   "thumbs-up": { size: [660, 600], drawing: <ThumbsUp /> },
   cheering: { size: [560, 620], drawing: <Cheering /> },
+  falling: { size: [560, 560], drawing: <Falling /> },
 };
 
 /** The student. */

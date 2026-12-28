@@ -1,0 +1,33 @@
+.shaft {
+  position: absolute;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Faster than the page is scrolled, so it falls on the screen, too, and not only on the page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shaft {
+      view-timeline: --shaft block;
+    }
+    .falling-student {
+      animation: fall linear both;
+      animation-timeline: --shaft;
+      animation-range: var(--fall-starts) var(--fall-ends);
+    }
+  }
+}
+@keyframes fall {
+  from {
+    translate: 0 -100%;
+  }
+  30% {
+    rotate: -9deg;
+  }
+  65% {
+    rotate: 11deg;
+  }
+  to {
+    translate: 0 100cqh;
+  }
+}

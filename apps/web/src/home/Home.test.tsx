@@ -63,6 +63,26 @@ describe("the first page", () => {
     expect(page.match(/No wallet needed\./g)).toHaveLength(2);
   });
 
+  it("lets the words and a student fall beside the transactions, and keeps the sentences", () => {
+    const html = renderToStaticMarkup(<Home />);
+    const proofs = html.slice(html.indexOf('aria-labelledby="proofs"'));
+    expect(proofs.slice(0, proofs.indexOf("</section>"))).toContain('class="doodle falling"');
+    expect(proofs.match(/class="pours"/g)!.length).toBeGreaterThan(30);
+    expect(page.replaceAll("\u00a0", " ")).toContain(
+      "Every step can be looked up These transactions are from one run of our demo on 27 December 2026. When you try it, you get your own.",
+    );
+  });
+
+  it("lets the student fall from one part of the solution to the next", () => {
+    const html = renderToStaticMarkup(<Home />);
+    const parts = html.slice(html.indexOf('class="parts"'), html.indexOf('class="scene"'));
+    const falls = parts
+      .split("<li")
+      .slice(1)
+      .map((part) => part.includes("doodle falling"));
+    expect(falls).toEqual([true, true, true, false]);
+  });
+
   it("lets the paper plane be thrown, with the keyboard, too", () => {
     const html = renderToStaticMarkup(<Home />);
     expect(html).toMatch(/<button[^>]*aria-label="Throw the paper plane"/);

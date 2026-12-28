@@ -1,0 +1,52 @@
+/* A word that falls is a box of its own, and the line under a link does not reach into it. */
+.pouring,
+.pours {
+  text-decoration: inherit;
+}
+
+/* With less motion and on paper the words just stand there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pours {
+    display: inline-block;
+    opacity: 0;
+
+    --turn: -15deg;
+  }
+  .pours:nth-child(even) {
+    --turn: 11deg;
+  }
+  .pours:nth-child(3n) {
+    --turn: 24deg;
+  }
+  .pouring[data-seen="true"] > .pours {
+    opacity: 1;
+    animation: pour 0.8s backwards;
+    animation-delay: calc(var(--wait, 0ms) + var(--index) * var(--pause, 65ms));
+  }
+}
+/* Down, up a little again, and down. */
+@keyframes pour {
+  from {
+    opacity: 0;
+    rotate: var(--turn);
+    translate: 0 -3.6em;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  58% {
+    rotate: 0deg;
+    translate: 0;
+    animation-timing-function: ease-out;
+  }
+  76% {
+    rotate: calc(var(--turn) * -0.2);
+    translate: 0 -0.26em;
+    animation-timing-function: ease-in;
+  }
+  to {
+    rotate: 0deg;
+    translate: 0;
+  }
+}

@@ -1,0 +1,57 @@
+@media (prefers-reduced-motion: no-preference) {
+  .falling .body {
+    transform-origin: 280px 320px;
+    animation: sway 0.8s ease-in-out infinite alternate;
+  }
+  .falling .left-arm {
+    transform-origin: 236px 406px;
+    animation: sway 0.26s ease-in-out infinite alternate;
+  }
+  .falling .right-arm {
+    transform-origin: 326px 406px;
+    animation: sway 0.26s ease-in-out infinite alternate-reverse;
+  }
+  .falling .left-leg {
+    transform-origin: 262px 470px;
+    animation: kick 0.32s ease-in-out infinite alternate-reverse;
+  }
+  .falling .right-leg {
+    transform-origin: 300px 470px;
+    animation: kick 0.32s ease-in-out infinite alternate;
+  }
+  .falling .tail {
+    transform-origin: 250px 492px;
+    animation: sway 0.4s ease-in-out infinite alternate;
+  }
+  .falling .cap {
+    animation: hover 0.8s ease-in-out infinite alternate;
+  }
+  .falling .tassel {
+    transform-origin: 2px -5px;
+    animation: sway 0.3s ease-in-out infinite alternate;
+  }
+  .falling .rush {
+    animation: rush-up 0.45s linear infinite;
+  }
+}
+@keyframes hover {
+  from {
+    transform: translateY(10px) rotate(5deg);
+  }
+  to {
+    transform: translateY(-14px) rotate(-7deg);
+  }
+}
+@keyframes rush-up {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+}
