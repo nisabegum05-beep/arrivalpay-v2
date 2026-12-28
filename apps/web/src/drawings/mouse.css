@@ -1,0 +1,195 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* Running */
+  .running .body {
+    animation: run 0.4s infinite;
+  }
+  .running .front-leg {
+    transform-origin: 326px 384px;
+    animation: front-leg 0.4s step-end infinite;
+  }
+  .running .back-leg {
+    transform-origin: 308px 384px;
+    animation: back-leg 0.4s step-end infinite;
+  }
+  .running .back-arm {
+    transform-origin: 310px 322px;
+    animation: sway 0.4s ease-in-out infinite alternate;
+  }
+  .running .tail {
+    transform-origin: 272px 366px;
+    animation: sway 0.4s ease-in-out -0.2s infinite alternate;
+  }
+  .running .tassel {
+    transform-origin: 2px -5px;
+    animation: sway 0.3s ease-in-out infinite alternate;
+  }
+  .running .rush {
+    animation: rush 0.4s linear infinite;
+  }
+
+  /* Waiting */
+  .waiting .eyes,
+  .running .eyes {
+    transform-origin: 3px -16px;
+    animation: blink 3.4s infinite;
+  }
+  .waiting .tapping-foot {
+    transform-origin: 276px 471px;
+    animation: tap 2.6s step-end infinite;
+  }
+  .waiting .tail,
+  .ok .tail {
+    transform-origin: 240px 430px;
+    animation: sway 1.6s ease-in-out infinite alternate;
+  }
+  .waiting .tassel,
+  .ok .tassel {
+    transform-origin: 100px 0;
+    animation: sway 1.6s ease-in-out -0.4s infinite alternate;
+  }
+  .waiting .head,
+  .ok .head {
+    transform-origin: 0 110px;
+    animation: nod 2.6s ease-in-out infinite alternate;
+  }
+
+  /* "Easy" */
+  .ok .ok-hand {
+    transform-origin: 18px 60px;
+    animation: ok-hand 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+  .ok .brows {
+    animation: brows 2.8s infinite;
+  }
+
+  /* Cheering */
+  .cheering .body {
+    animation: jump 0.9s cubic-bezier(0.3, 0, 0.7, 1) infinite;
+  }
+  .cheering .cap {
+    animation: toss 0.9s cubic-bezier(0.3, 0, 0.7, 1) infinite;
+  }
+  .cheering .left-kick {
+    transform-origin: 262px 436px;
+    animation: kick 0.45s ease-in-out infinite alternate;
+  }
+  .cheering .right-kick {
+    transform-origin: 300px 436px;
+    animation: kick 0.45s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes run {
+  50% {
+    transform: translateY(-20px) rotate(-1.5deg);
+  }
+}
+/* A leg that passes under the body is bent, so it looks shorter. */
+@keyframes front-leg {
+  25% {
+    transform: rotate(40deg) scale(0.8);
+  }
+  50% {
+    transform: rotate(116deg) scale(0.94);
+  }
+  75% {
+    transform: rotate(58deg) scale(0.72);
+  }
+}
+@keyframes back-leg {
+  25% {
+    transform: rotate(-50deg) scale(0.72);
+  }
+  50% {
+    transform: rotate(-116deg) scale(0.94);
+  }
+  75% {
+    transform: rotate(-42deg) scale(0.8);
+  }
+}
+@keyframes rush {
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+}
+@keyframes tap {
+  6%,
+  18%,
+  30% {
+    transform: rotate(-24deg);
+  }
+  12%,
+  24%,
+  36% {
+    transform: rotate(0);
+  }
+}
+@keyframes nod {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(2deg) translateY(-3px);
+  }
+}
+@keyframes ok-hand {
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-9deg) scale(1.08);
+  }
+  86% {
+    transform: rotate(5deg) scale(1.08);
+  }
+  94% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes brows {
+  72%,
+  84%,
+  100% {
+    transform: translateY(0);
+  }
+  78%,
+  90% {
+    transform: translateY(-11px);
+  }
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(18px);
+  }
+  45%,
+  55% {
+    transform: translateY(-26px);
+  }
+}
+@keyframes toss {
+  0%,
+  100% {
+    transform: translateY(44px) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-22px) rotate(-12deg);
+  }
+}
+@keyframes kick {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}

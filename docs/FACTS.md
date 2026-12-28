@@ -274,10 +274,10 @@ stopped with a sentence and exit code 1. No command of this repository repeats t
 
 ## Not tried
 
-| What                                                                                                                                   | Checked     |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| No wallet has been connected. The website signs with throwaway keys that it makes in the visitor's tab (`apps/web/src/demo/people.ts`) | 27 Dec 2026 |
-| There has been no independent security audit                                                                                           | 27 Dec 2026 |
+| What                                                                                                | Checked     |
+| --------------------------------------------------------------------------------------------------- | ----------- |
+| The wallet extension Varial itself. The website was tried with a stand-in that answers its messages | 28 Dec 2026 |
+| There has been no independent security audit                                                        | 27 Dec 2026 |
 
 ## Estimates
 

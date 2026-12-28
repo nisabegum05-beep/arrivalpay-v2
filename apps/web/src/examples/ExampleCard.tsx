@@ -24,7 +24,7 @@ export function ExampleCard({ id, onPick, isLit = false, isPicked = false }: Pro
     >
       <span className="stamp-place">
         {/* A new key lets the stamp come down once more. */}
-        <Stamp key={String(isPicked)} result={result} />
+        <Stamp key={String(isPicked)} word={result} />
       </span>
       <strong>{outcome}</strong>
       <span className="soft">

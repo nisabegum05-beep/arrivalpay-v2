@@ -1,4 +1,5 @@
 import { type CallResult, SorobanError, StellarError } from "@arrivalpay/stellar";
+import { SetupError } from "@arrivalpay/test-world";
 
 /** What the screen shows while a transaction is on its way. */
 export type ActionState =
@@ -14,6 +15,9 @@ export type ActionState =
 const UNEXPECTED =
   "This page met an unexpected problem. Reload it: it looks for your last transaction before anything else.";
 
+/** An error of this website. Its message is a sentence for people and holds nothing private. */
+export class SentenceError extends Error {}
+
 /** Runs a call of the refund client and tells the screen where it stands. */
 export async function runAction(
   call: () => Promise<CallResult<unknown>>,
@@ -26,7 +30,7 @@ export async function runAction(
   return state;
 }
 
-export function afterResult({ state, hash, message = "" }: CallResult<unknown>): ActionState {
+function afterResult({ state, hash, message = "" }: CallResult<unknown>): ActionState {
   if (state === "confirmed") return { phase: "settled", hash };
   return { phase: state === "pending" ? "unknown" : "failed", hash, message };
 }
@@ -39,13 +43,13 @@ function afterError(error: unknown, openHash: string | undefined): ActionState {
 }
 
 /** Our own errors are sentences for people. Any other text could repeat an application number. */
+const OURS = [SorobanError, StellarError, SetupError, SentenceError];
 export function sentenceOf(error: unknown): string {
-  const isOurs = error instanceof SorobanError || error instanceof StellarError;
-  return isOurs ? error.message : UNEXPECTED;
+  return OURS.some((kind) => error instanceof kind) ? (error as Error).message : UNEXPECTED;
 }
 
-export function isBusy({ phase }: ActionState): boolean {
-  return phase === "preparing" || phase === "signing" || phase === "sent";
+export function isBusy(state: ActionState | undefined): boolean {
+  return state !== undefined && progressText(state) !== undefined;
 }
 
 /** The words on the pressed button until the result is there. */

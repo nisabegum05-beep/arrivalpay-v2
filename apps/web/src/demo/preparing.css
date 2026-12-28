@@ -29,9 +29,17 @@
   left: calc(var(--done) * (100% - var(--runner)));
   width: var(--runner);
 }
+.wallet-asks {
+  justify-self: start;
+  padding: 10px 18px;
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--peach);
+  font-weight: 700;
+}
 .preparing ol {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(var(--steps), 1fr);
   gap: 18px;
 }
 .preparing li {

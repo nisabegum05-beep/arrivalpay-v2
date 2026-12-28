@@ -42,6 +42,8 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 - `overrides` in `package.json` holds axios at 1.22.0. Stellar SDK 17.4.0 asks for exactly 1.20.0, which
   has two known problems. Our code never loads axios, because the SDK uses `fetch`, but it is installed
   with the SDK. Remove the override when the SDK brings 1.22.0 or newer.
+- `overrides` also holds semver at 7.8.6 for `@stellar/varial-sdk` 7.0.0, the connection to the browser
+  wallet. That package asks for exactly 7.8.4, which has a known problem. Remove it in the same way.
 
 ## Folders
 
@@ -99,6 +101,11 @@ Every row has its evidence and its day. Never write an estimate as a measurement
 - On the screens of the family and the student there are no technical words. Proof is one click away.
 - Motion ends in the same picture when the device asks for less motion. A button keeps its place and focus
   while it works.
+- Only the clock of the chain decides whether a time limit has passed. The clock of the device may count
+  seconds on the screen, but it offers no payment.
+- A connected wallet signs for the family. `apps/web/src/wallet/varial.ts` checks the network and the
+  account before every signature.
+- The first page loads no Stellar code. Pages that need the network are loaded when they are opened.
 - `~/.arrivalpay-keys/` holds the keys of the lasting contracts. Nothing reads or prints it.
 - Every error of the contract has a sentence in `packages/stellar/src/errors/contract-error.ts`.
 

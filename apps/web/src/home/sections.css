@@ -1,0 +1,42 @@
+/* What the parts of the first page below the opening have in common. */
+.band {
+  max-width: 1340px;
+  margin-inline: auto;
+  padding: clamp(76px, 10vw, 150px) 48px;
+}
+.what-if,
+.goal,
+.ending {
+  margin: 0 14px 14px;
+  padding: clamp(60px, 8vw, 116px) max(48px, 50vw - 636px);
+  border: var(--line);
+  border-radius: 28px;
+}
+.band h2,
+.what-if h2,
+.goal h2,
+.ending h2 {
+  font-size: clamp(2.4rem, 5vw, 4.9rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.97;
+}
+.band-lead {
+  max-width: 42rem;
+  margin-top: 22px;
+  font-size: clamp(1.12rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.36;
+}
+
+@media (max-width: 860px) {
+  .band {
+    padding: 74px 18px;
+  }
+  .what-if,
+  .goal,
+  .ending {
+    margin: 0 10px 10px;
+    padding: 54px 18px;
+  }
+}

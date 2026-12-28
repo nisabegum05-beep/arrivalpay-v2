@@ -3,18 +3,18 @@ import { shownPage, subscribe } from "./navigation.ts";
 import { TopBar } from "./TopBar.tsx";
 
 export function App() {
-  const { page, Screen } = useSyncExternalStore(subscribe, shownPage);
+  const { page, address, Screen } = useSyncExternalStore(subscribe, shownPage);
   const main = useRef<HTMLElement>(null);
-  const lastPage = useRef(page);
+  const lastAddress = useRef(address);
   // A screen reader starts to read at the new page, not at the button that was pressed before.
   useEffect(() => {
-    if (lastPage.current !== page) main.current?.focus({ preventScroll: true });
-    lastPage.current = page;
-  }, [page]);
+    if (lastAddress.current !== address) main.current?.focus({ preventScroll: true });
+    lastAddress.current = address;
+  }, [address]);
   return (
     <>
       <TopBar page={page} />
-      <main ref={main} tabIndex={-1} key={page}>
+      <main ref={main} tabIndex={-1} key={address}>
         <Screen />
       </main>
     </>

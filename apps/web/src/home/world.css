@@ -1,0 +1,195 @@
+@property --x {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+@property --y {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+/* The map is as large as it must be to cover the panel. Everything on it is placed in shares of it. */
+.world {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+
+  --map-width: max(100cqw, 100cqh * 1280 / 700);
+  --map-height: calc(var(--map-width) * 700 / 1280);
+  /* On a narrow panel the map moves to the right, so that the student is never under the text. */
+  --map-left: max(100cqw - var(--map-width), 49cqw - 0.4625 * var(--map-width));
+  --map-top: calc(50cqh - var(--map-height) / 2);
+}
+.sea {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.sea img,
+.sea svg {
+  position: absolute;
+  top: var(--map-top);
+  left: var(--map-left);
+  width: var(--map-width);
+  height: var(--map-height);
+}
+.sea::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ice) 24%, transparent 54%);
+  content: "";
+  pointer-events: none;
+}
+.sign,
+.traveller {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: calc(var(--map-left) + var(--x) * var(--map-width))
+    calc(var(--map-top) + var(--y) * var(--map-height));
+}
+
+.way {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 9 9;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+.country {
+  fill: var(--peach-line);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.touch {
+  fill: transparent;
+  cursor: pointer;
+}
+.route[data-lit="true"] .country {
+  fill: var(--red-bright);
+}
+
+/* Each sign stands beside its country and points at it. */
+.sign .example-card {
+  position: absolute;
+  bottom: 30px;
+}
+.sign::before {
+  position: absolute;
+  z-index: 1;
+  bottom: 17px;
+  left: -12px;
+  width: 24px;
+  height: 15px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+.sign.refused .example-card {
+  right: -30px;
+}
+.sign.approved .example-card {
+  left: -30px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sea img,
+  .sea svg {
+    animation: come-closer 1.3s var(--enter) backwards;
+  }
+  .sign {
+    animation: pop 0.42s var(--bounce) 0.75s backwards;
+  }
+  .sign.approved {
+    animation-delay: 0.87s;
+  }
+  .ring {
+    animation: ring 2.2s var(--enter) infinite;
+  }
+  .route[data-lit="true"] .way {
+    animation: march 0.5s linear infinite;
+  }
+}
+@keyframes come-closer {
+  from {
+    opacity: 0;
+    scale: 1.07;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes ring {
+  from {
+    scale: 0.5;
+  }
+  70%,
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* On a phone the map lies between the text and the signs. */
+@media (max-width: 980px) {
+  .world {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-inline: -18px;
+    padding-inline: 18px;
+    container-type: inline-size;
+
+    --window: 330px;
+    --map-width: max(1080px, 125cqw);
+    --map-left: calc(50cqw - 0.532 * var(--map-width));
+    --map-top: calc(var(--window) / 2 - 0.575 * var(--map-height));
+  }
+  .sea {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    height: var(--window);
+    margin-inline: -18px;
+    border-bottom: var(--line);
+    background: var(--sea);
+  }
+  .sea::after {
+    background: linear-gradient(180deg, var(--ice), transparent 26%);
+  }
+  .sign {
+    position: static;
+    display: flex;
+    translate: none;
+  }
+  .sign::before {
+    content: none;
+  }
+  .sign .example-card {
+    position: static;
+    width: 100%;
+    padding: 11px 11px 13px;
+  }
+  .sign .number {
+    font-size: 0.74rem;
+  }
+}

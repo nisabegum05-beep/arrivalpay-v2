@@ -1,0 +1,28 @@
+.chooser {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 7vh 20px 60px;
+  text-align: center;
+}
+.chooser h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.chooser-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin-block: 26px 30px;
+}
+
+@media (max-width: 560px) {
+  .chooser-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .chooser-cards .example-card {
+    width: auto;
+  }
+}

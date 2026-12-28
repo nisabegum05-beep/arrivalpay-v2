@@ -1,6 +1,6 @@
 import { SorobanError } from "@arrivalpay/stellar";
 import { describe, expect, it } from "vitest";
-import { type ActionState, isBusy, progressText, runAction } from "./action.ts";
+import { type ActionState, isBusy, progressText, runAction, SentenceError } from "./action.ts";
 
 const HASH = "cd".repeat(32);
 async function phasesOf(call: () => Promise<never> | Promise<object>, open?: string) {
@@ -37,6 +37,11 @@ describe("an action that sends a transaction", () => {
     const error = new SorobanError("WALLET_REJECTED", "Not signed. Nothing was sent.");
     const seen = await phasesOf(() => Promise.reject(error));
     expect(seen.at(-1)).toEqual({ phase: "failed", message: "Not signed. Nothing was sent." });
+  });
+
+  it("shows a sentence of this website as it is", async () => {
+    const seen = await phasesOf(() => Promise.reject(new SentenceError("This link is too old.")));
+    expect(seen.at(-1)).toEqual({ phase: "failed", message: "This link is too old." });
   });
 
   it("stays unknown while an earlier transaction is still open", async () => {

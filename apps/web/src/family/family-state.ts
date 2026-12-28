@@ -1,6 +1,7 @@
 import type { VisaResult } from "@arrivalpay/core";
 import type { RefundPromise } from "@arrivalpay/stellar";
 import { shown } from "../ui/amount.ts";
+import { lengthOf } from "../ui/date.ts";
 
 /** Everything that decides what the family sees. All of it is read from the chain or the list. */
 export type FamilyFacts = {
@@ -12,6 +13,8 @@ export type FamilyFacts = {
   reserve: bigint;
   /** Seconds after the end of the promise in which a refusal can still be proven. */
   claimWindow: number;
+  /** Seconds in which the school can pay the agency back without a fee. */
+  lateGrace: number;
   now: number;
 };
 
@@ -30,6 +33,10 @@ export type FamilyState =
 
 const CHECKS_NEEDED = 2;
 
+/** Whether the school has paid the agency back. A promise can also close without any payment. */
+export const isRepaid = (promise: RefundPromise | null) =>
+  promise?.status === "Closed" && promise.agentPaidAt > 0;
+
 export function familyState(facts: FamilyFacts): FamilyState {
   const { promise, confirmations, decision } = facts;
   if (!promise) return "unsigned";
@@ -40,7 +47,7 @@ export function familyState(facts: FamilyFacts): FamilyState {
     case "OwedToFamily":
       return "recorded";
     case "Closed":
-      if (promise.agentPaidAt > 0) return "paid";
+      if (isRepaid(promise)) return "paid";
       return isDecided && decision === "Approved" ? "approved" : "ended";
     case "Signed":
       if (facts.now > promise.termEnd + facts.claimWindow) return "ended";
@@ -144,12 +151,12 @@ const sentences = (
 export type FamilyStep = { title: string; note: string; mark: "done" | "now" | "next" };
 
 export function familySteps(facts: FamilyFacts): FamilyStep[] {
-  const { promise, confirmations, decision } = facts;
+  const { promise, confirmations, decision, lateGrace } = facts;
   const amount = shown(promise?.amount ?? 0n);
   const isDecided = promise !== null && confirmations >= CHECKS_NEEDED;
   const isApproved = isDecided && decision === "Approved";
   const isRefused = isDecided && decision === "Refused";
-  const isRepaid = promise?.status === "Closed" && promise.agentPaidAt > 0;
+  const isPaidBack = isRepaid(promise);
   const steps = [
     { title: "The school signs", note: promise ? `It owes ${amount} if refused` : "Its promise" },
     { title: "Two checks", note: `${Math.min(confirmations, CHECKS_NEEDED)} of 2 done` },
@@ -159,16 +166,16 @@ export function familySteps(facts: FamilyFacts): FamilyStep[] {
     isApproved
       ? { title: "Promise closed", note: "No money moves" }
       : {
-          title: isRepaid ? `The school repaid ${amount}` : "The school repays",
-          note: isRepaid ? "The agency has it back" : "7 days without a fee",
+          title: isPaidBack ? `The school repaid ${amount}` : "The school repays",
+          note: isPaidBack ? "The agency has it back" : `${lengthOf(lateGrace)} without a fee`,
         },
   ];
-  const current = currentStep(familyState(facts), isRepaid);
+  const current = currentStep(familyState(facts), isPaidBack);
   const mark = (index: number) => (index < current ? "done" : index === current ? "now" : "next");
   return steps.map((step, index) => ({ ...step, mark: mark(index) }));
 }
 
-function currentStep(state: FamilyState, isRepaid: boolean): number {
+function currentStep(state: FamilyState, isPaidBack: boolean): number {
   switch (state) {
     case "unsigned":
       return 0;
@@ -182,7 +189,7 @@ function currentStep(state: FamilyState, isRepaid: boolean): number {
     case "approval-open":
       return 2;
     case "paid":
-      return isRepaid ? 4 : 3;
+      return isPaidBack ? 4 : 3;
     case "approved":
     case "ended":
       return 4;

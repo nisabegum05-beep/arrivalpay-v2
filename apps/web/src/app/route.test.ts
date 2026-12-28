@@ -5,12 +5,19 @@ it.each([
   ["/", "home"],
   ["/family", "family"],
   ["/family/", "family"],
-  ["/something-else", "home"],
-])("opens %s as the page %s", (path, page) => {
+  ["/school", "school"],
+  ["/agency", "agency"],
+  ["/checkers", "checkers"],
+  ["/student", "student"],
+  ["/start", "start"],
+  ["/pay", "pay"],
+  ["/somewhere", "home"],
+  ["/constructor", "home"],
+])("%s is the page %s", (path, page) => {
   expect(pageAt(path)).toBe(page);
 });
 
-it("moves on to a later page and back to an earlier one", () => {
-  expect(directionTo(0, 1)).toBe("forward");
-  expect(directionTo(2, 1)).toBe("back");
+it("goes back when the visitor uses the back button", () => {
+  expect(directionTo(3, 2)).toBe("back");
+  expect(directionTo(2, 3)).toBe("forward");
 });

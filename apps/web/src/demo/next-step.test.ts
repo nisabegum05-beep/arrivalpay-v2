@@ -1,42 +1,61 @@
+import { SHORT_TIMES, STANDARD_TIMES } from "@arrivalpay/stellar";
 import { describe, expect, it } from "vitest";
 import type { FamilyState } from "../family/family-state.ts";
-import { nextStep } from "./next-step.ts";
+import { nextStep, type StepFacts } from "./next-step.ts";
 
-const STEPS: [FamilyState, boolean, RegExp, string | undefined][] = [
-  ["unsigned", false, /play the school/, "sign"],
-  ["signed", false, /play the first checker/, "checker 1"],
-  ["one-check", false, /play the second checker/, "checker 2"],
-  ["not-listed", false, /next list/, undefined],
-  ["refund-ready", false, /Your turn/, undefined],
-  ["refund-waits", false, /Your turn/, undefined],
-  ["recorded", false, /agency adds money/, undefined],
-  ["paid", false, /play the school again/, "repay"],
-  ["paid", true, /whole way/, undefined],
-  ["approval-open", false, /Your turn/, undefined],
-  ["approved", false, /whole way/, undefined],
-  ["ended", false, /over/, undefined],
-];
+const facts: StepFacts = {
+  state: "unsigned",
+  isRepaid: false,
+  isMoneyThere: true,
+  isJourneyOver: false,
+  amount: "25",
+  lateGrace: STANDARD_TIMES.lateGrace,
+};
+const step = (change: Partial<StepFacts>) => nextStep({ ...facts, ...change });
 
 describe("the next step of the demo", () => {
-  it.each(STEPS)("in the state %s, repaid: %s", (state, isRepaid, title, action) => {
-    const step = nextStep(state, isRepaid, "25");
-    expect(step.title).toMatch(title);
-    expect(step.button?.action).toBe(action);
+  it.each<[FamilyState, Partial<StepFacts>, string | undefined]>([
+    ["unsigned", {}, "school"],
+    ["signed", {}, "checkers"],
+    ["one-check", {}, "checkers"],
+    ["not-listed", {}, undefined],
+    ["refund-ready", {}, "family"],
+    ["refund-waits", {}, "family"],
+    ["recorded", { isMoneyThere: false }, "agency"],
+    ["recorded", { isMoneyThere: true }, "family"],
+    ["paid", {}, "school"],
+    ["approval-open", {}, "family"],
+    ["approved", {}, "student"],
+  ])("in the state %s with %o it is the turn of %s", (state, change, who) => {
+    expect(step({ state, ...change }).who).toBe(who);
+    expect(step({ state, ...change }).isOver).toBeFalsy();
   });
 
-  it("offers another example only when this one is over", () => {
-    const over = STEPS.filter(([state, isRepaid]) => nextStep(state, isRepaid, "25").isOver);
-    expect(over.map(([state, isRepaid]) => [state, isRepaid])).toEqual([
-      ["paid", true],
-      ["approved", false],
-      ["ended", false],
-    ]);
+  it("ends when the school has paid the agency", () => {
+    expect(step({ state: "paid", isRepaid: true })).toMatchObject({ isOver: true, who: "student" });
+  });
+
+  it("offers nothing more after the first days", () => {
+    const refused = step({ state: "paid", isRepaid: true, isJourneyOver: true });
+    const approved = step({ state: "approved", isJourneyOver: true });
+    for (const { isOver, who } of [refused, approved])
+      expect([isOver, who]).toEqual([true, undefined]);
+  });
+
+  it("leads back to the debt of the school when the refund was used first", () => {
+    expect(step({ state: "paid", isJourneyOver: true })).toMatchObject({ who: "school" });
+  });
+
+  it("lets the school be late where the days of the rules are seconds", () => {
+    const { who, text, todo } = step({ state: "paid", lateGrace: SHORT_TIMES.lateGrace });
+    expect(who).toBe("school");
+    expect(text).toMatch(/7 days without a fee are 15 seconds here/);
+    expect(todo).toMatch(/wait/i);
   });
 
   it("says that the school owes, and never that it has paid before it did", () => {
-    const { text, button } = nextStep("paid", false, "25");
-    expect(text).toMatch(/owes the agency 25/);
-    expect(text).toMatch(/7 days without a fee/);
-    expect(button?.label).toBe("Pay the agency 25");
+    const { text, title } = step({ state: "paid" });
+    expect(`${title} ${text}`).toMatch(/owes the agency/);
+    expect(`${title} ${text}`).not.toMatch(/school (has )?paid/i);
   });
 });

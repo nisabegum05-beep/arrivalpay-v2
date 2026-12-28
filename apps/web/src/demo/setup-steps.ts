@@ -1,9 +1,18 @@
 import { shown } from "../ui/amount.ts";
+import type { Example } from "./examples.ts";
 import type { SetupStepId } from "./state.ts";
-import { READY_MONEY, SCHOOL_LIMIT } from "./terms.ts";
+import { SCHOOL_LIMIT } from "./terms.ts";
+
+export type SetupStepText = { id: SetupStepId; title: string; text: string };
+
+const WALLET: SetupStepText = {
+  id: "wallet",
+  title: "Your wallet joins",
+  text: "It asks you to sign once, so that it can hold the test dollar.",
+};
 
 /** Told while the visitor waits, so that the waiting already explains who does what. */
-export const SETUP_STEPS: { id: SetupStepId; title: string; text: string }[] = [
+export const setupSteps = ({ readyMoney }: Example, hasWallet: boolean): SetupStepText[] => [
   {
     id: "accounts",
     title: "Everyone gets an account",
@@ -19,9 +28,10 @@ export const SETUP_STEPS: { id: SetupStepId; title: string; text: string }[] = [
     title: "The rules go online",
     text: "Nobody can change them later. We cannot either.",
   },
+  ...(hasWallet ? [WALLET] : []),
   {
     id: "deposit",
-    title: `The agency puts in ${shown(READY_MONEY)}`,
+    title: `The agency puts in ${shown(readyMoney)}`,
     text: "Refunds are paid from this ready money.",
   },
   {

@@ -10,6 +10,7 @@
     "@arrivalpay/stellar": "0.1.0",
     "@arrivalpay/test-world": "0.1.0",
     "@fontsource-variable/figtree": "5.3.1",
+    "@stellar/varial-sdk": "7.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

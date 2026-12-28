@@ -1,28 +1,31 @@
-import { parseRefundFile } from "@arrivalpay/core";
-import {
-  type CallResult,
-  invocationStatus,
-  RefundClient,
-  type Signer,
-  STANDARD_TIMES,
-} from "@arrivalpay/stellar";
-import { createWorlds, SetupError, tokenOf } from "@arrivalpay/test-world";
-import deployment from "../../../../config/deployments.testnet.json" with { type: "json" };
-import { type ActionState, runAction, sentenceOf } from "./action.ts";
+import type { PaymentRequest } from "@arrivalpay/core";
+import { invocationStatus, payRequest, RefundClient } from "@arrivalpay/stellar";
+import { tokenOf } from "@arrivalpay/test-world";
+import type { FamilyAction } from "../family/family-state.ts";
+import { type ActionState, runAction, SentenceError, sentenceOf } from "./action.ts";
 import { pause, resultOf } from "./earlier.ts";
 import type { Example } from "./examples.ts";
-import { type Facts, haveChanged, readFacts } from "./facts.ts";
-import { type Checker, type Person, secretsOf, signersOf } from "./people.ts";
-import { newFileText } from "./new-file.ts";
-import { type DemoState, hasHappened, type SetupStepId } from "./state.ts";
-import { openTransactions, type SavedDemo, saveDemo } from "./storage.ts";
-import { PROMISED, READY_MONEY, SCHOOL_LIMIT } from "./terms.ts";
+import { type Facts, haveChanged, isPrepared, readFacts } from "./facts.ts";
+import { Kept } from "./kept.ts";
+import { networkTime } from "./network-time.ts";
+import { newDemo } from "./new-demo.ts";
+import { type PaymentId, PAYMENTS } from "./payments.ts";
+import type { Checker, Person } from "./people.ts";
+import { type Call, type Do, openAccount, prepare } from "./prepare.ts";
+import { type ActionId, type DemoState, hasHappened } from "./state.ts";
+import { openTransactions, type SavedDemo } from "./storage.ts";
+import { PROMISED, TO_TAKE_OUT } from "./terms.ts";
 import { trackedSigner } from "./tracked-signer.ts";
 
 const LOOK_AGAIN_MS = 1_500;
 const MAX_LOOKS = 8;
 
-type Call = (client: RefundClient) => Promise<CallResult<unknown>>;
+type Origin = {
+  /** The address of the visitor's wallet, when it takes the place of the family. */
+  wallet?: string;
+  /** What the tab kept of this demo before a reload. */
+  saved?: SavedDemo;
+};
 
 /**
  * One visitor's demo on Testnet: its accounts, its contract and what the chain says about them.
@@ -33,51 +36,56 @@ export class Demo {
   readonly #tell: () => void;
   readonly #open = openTransactions();
   readonly #clients = new Map<Person, RefundClient>();
-  readonly #running = new Map<Person, string>();
-  #saved: SavedDemo | undefined;
-  #signers: Record<Person, Signer> | undefined;
+  readonly #running = new Map<Person, ActionId>();
+  #kept: Kept | undefined;
   #isStopped = false;
 
-  /** `saved` is what the tab kept of this demo before a reload. */
-  constructor(example: Example, tell: () => void, saved?: SavedDemo) {
+  constructor(example: Example, tell: () => void, { wallet, saved }: Origin) {
     this.#tell = tell;
-    this.state = { example, setup: { phase: "running" }, actions: {}, log: saved?.log ?? [] };
-    if (saved) this.#use(saved);
+    const setup = { phase: "running" } as const;
+    this.state = { example, wallet, setup, actions: {}, log: saved?.log ?? [] };
+    if (saved) this.#kept = new Kept(saved);
   }
 
   /** Another demo takes its place. What is still on its way is no longer shown or saved. */
   stop(): void {
     this.#isStopped = true;
+    this.#kept?.end();
   }
 
   /** Makes everything that is missing. After a reload it first looks up what was sent before. */
   async setUp(): Promise<void> {
     this.#update({ setup: { phase: "running" } });
     try {
-      if (this.#saved) await this.#resolveEarlier();
+      if (this.#kept) await this.#resolveEarlier();
       else await this.#createWorld();
       if (this.#isStopped) return;
+      const { example } = this.state;
+      const isNew = !this.#kept!.saved.isReady;
+      if (isNew) await prepare(this.#kept!, example, this.#mustDo);
       await this.#refresh();
-      await this.#prepareAgency();
+      if (isNew && !isPrepared(this.state.facts!, example))
+        await this.#refreshUntil((facts) => isPrepared(facts, example));
+      this.#kept!.save({ isReady: true });
       this.#update({ setup: { phase: "ready" } });
     } catch (error) {
-      const message = error instanceof SetupError ? error.message : sentenceOf(error);
-      this.#update({ setup: { phase: "failed", message } });
+      this.#update({ setup: { phase: "failed", message: sentenceOf(error) } });
     }
   }
 
   /** The school promises what the file of the family says. */
   sign(): Promise<ActionState> {
-    return this.#act("sign", "school", (client) => client.signPromise(this.#fileForSchool()));
+    const { example } = this.state;
+    return this.#act("sign", "school", (c) => c.signPromise(this.#kept!.fileToSign(example)));
   }
 
   confirm(checker: Checker): Promise<ActionState> {
     return this.#act(checker, checker, (client) => client.confirmList(this.#list().data));
   }
 
-  /** The family proves the decision. A refusal pays it from the ready money. */
-  claim(): Promise<ActionState> {
-    return this.#act("claim", "family", (client) => client.settle(this.#file(), this.#list()));
+  /** The family proves the decision. What that leads to is up to the contract. */
+  settle(as: FamilyAction): Promise<ActionState> {
+    return this.#act(as, "family", (client) => client.settle(this.#file(), this.#list()));
   }
 
   /** The family says that the refund came by bank, and closes the promise. */
@@ -85,54 +93,78 @@ export class Demo {
     return this.#act("release", "family", (client) => client.release(this.#file(), PROMISED));
   }
 
+  /** The school pays whom it owes. Who that is, and a late fee, comes from the contract. */
   repay(): Promise<ActionState> {
     return this.#act("repay", "school", (client) => client.pay(this.#file()));
   }
 
+  /** The agency adds everything that it still has to the ready money. */
+  addMoney(): Promise<ActionState> {
+    const { agent } = this.state.facts!.balances;
+    return this.#act("add", "agent", (client) => client.deposit(agent));
+  }
+
+  announceWithdrawal(): Promise<ActionState> {
+    return this.#act("announce", "agent", (client) => client.announceWithdraw(TO_TAKE_OUT));
+  }
+
+  linkTo(id: PaymentId): string {
+    return this.#kept!.linkTo(id);
+  }
+
+  /** What a payment link of this demo asks for. Throws a `SentenceError`. */
+  open(link: string): { id: PaymentId; request: PaymentRequest } {
+    return this.#kept!.open(link);
+  }
+
+  /** Pays a link of this demo. One that was paid before is not paid again. */
+  pay(id: PaymentId): Promise<ActionState> {
+    const { asset } = this.#kept!.saved;
+    return this.#act(id, PAYMENTS[id].payer, async ({ session }) =>
+      payRequest(session, this.open(this.linkTo(id)).request, asset),
+    );
+  }
+
   /** Asks for the result of a transaction that was not known. Sends nothing. */
   async lookAgain(who: Person): Promise<void> {
-    const open = this.#open.of(this.#signers![who].address);
+    const open = this.#open.of(this.#kept!.signers[who].address);
     if (open) await this.#act(open.id, who, () => invocationStatus(open.hash, open.expiresAt));
   }
 
+  /** Only moves the clock on, for a screen that counts down. Without an answer it stays where it was. */
+  async readClock(): Promise<void> {
+    const now = await networkTime().catch(() => 0);
+    const { facts } = this.state;
+    if (facts && now > facts.now) this.#update({ facts: { ...facts, now } });
+  }
+
   async #createWorld(): Promise<void> {
-    const { example } = this.state;
     this.#update({ log: [] });
-    const plan = { visitor: { times: STANDARD_TIMES, familyStartsWith: example.familyStartsWith } };
-    const { asset, worlds } = await createWorlds(deployment.wasmHash, plan, (step, { hash }) =>
-      this.#log(step, hash),
-    );
-    const { contract } = worlds.visitor;
-    const secrets = secretsOf(worlds.visitor);
-    this.#use({ version: 1, example: example.id, contract, asset, secrets, log: this.state.log });
+    const { example, wallet } = this.state;
+    const [made] = await Promise.all([
+      newDemo(example, (step, hash) => this.#log(step, hash)),
+      wallet && openAccount(wallet),
+    ]);
+    if (!this.#isStopped) this.#kept = new Kept({ ...made, wallet, log: this.state.log });
   }
 
-  async #prepareAgency(): Promise<void> {
-    const { reserve, school } = this.state.facts!;
-    const isMissing = (step: SetupStepId, value: bigint) =>
-      value === 0n && !hasHappened(this.state, step);
-    if (isMissing("deposit", reserve))
-      await this.#prepare("deposit", (agency) => agency.deposit(READY_MONEY));
-    if (isMissing("limit", school.limit))
-      await this.#prepare("limit", (agency) =>
-        agency.setLimit(this.#signers!.school.address, SCHOOL_LIMIT),
-      );
-  }
-
-  async #prepare(step: SetupStepId, call: Call): Promise<void> {
-    const state = await this.#act(step, "agent", call);
-    if (state.phase === "failed" || state.phase === "unknown") throw new SetupError(state.message);
-  }
+  /** The setup cannot go on without this step. */
+  readonly #mustDo: Do = async (step, who, call) => {
+    if (hasHappened(this.state, step)) return;
+    const state = await this.#act(step, who, call);
+    if (state.phase === "failed" || state.phase === "unknown")
+      throw new SentenceError(state.message);
+  };
 
   /** One action of one person at a time. The buttons ask the same, but two clicks can be faster. */
-  async #act(id: string, who: Person, call: Call): Promise<ActionState> {
+  async #act(id: ActionId, who: Person, call: Call): Promise<ActionState> {
     if (this.#running.has(who)) return this.state.actions[id] ?? { phase: "idle" };
     this.#running.set(who, id);
     const client = this.#client(who);
     const { address } = client.session;
     const before = this.state.facts;
     const state = await runAction(
-      () => call(client),
+      () => (this.#kept!.signers[who].check?.() ?? Promise.resolve()).then(() => call(client)),
       // Settled for the screen only when the new balances were read, too.
       (now) => this.#show(id, now.phase === "settled" ? { phase: "sent", hash: now.hash } : now),
       () => this.#open.of(address)?.hash,
@@ -141,7 +173,8 @@ export class Demo {
     if (isKnown || !client.session.unresolved) this.#open.forget(address);
     if (state.phase === "settled") {
       this.#log(id, state.hash);
-      await this.#refreshUntilChanged(before);
+      if (this.state.setup.phase === "ready")
+        await this.#refreshUntil((facts) => haveChanged(before, facts));
     }
     this.#show(id, state);
     this.#running.delete(who);
@@ -149,30 +182,24 @@ export class Demo {
   }
 
   async #refresh(): Promise<void> {
-    const { contract, asset, file } = this.#saved!;
-    const { family, school, agent } = this.#signers!;
-    const facts = await readFacts({
-      contract,
-      token: tokenOf(asset),
-      times: STANDARD_TIMES,
-      addresses: { family: family.address, school: school.address, agent: agent.address },
-      example: this.state.example,
-      file: file === undefined ? undefined : this.#file(),
-    });
+    const { signers, file, saved } = this.#kept!;
+    const { contract, asset } = saved;
+    const { example } = this.state;
+    const facts = await readFacts({ contract, token: tokenOf(asset), signers, example, file });
     this.#update({ facts });
   }
 
   /** The server that reads can be a moment behind the one that confirmed. */
-  async #refreshUntilChanged(before: Facts | undefined): Promise<void> {
+  async #refreshUntil(isNew: (facts: Facts) => boolean): Promise<void> {
     for (let look = 1; look <= MAX_LOOKS; look++) {
       await this.#refresh().catch(() => undefined);
-      if (haveChanged(before, this.state.facts)) return;
+      if (this.state.facts && isNew(this.state.facts)) return;
       await pause(LOOK_AGAIN_MS);
     }
   }
 
   async #resolveEarlier(): Promise<void> {
-    for (const { address } of Object.values(this.#signers!)) {
+    for (const { address } of Object.values(this.#kept!.signers)) {
       const open = this.#open.of(address);
       if (!open) continue;
       this.#update({ earlier: open.hash });
@@ -186,55 +213,32 @@ export class Demo {
   #client(who: Person): RefundClient {
     const known = this.#clients.get(who);
     if (known) return known;
+    const { signers, saved } = this.#kept!;
     const currentAction = () => this.#running.get(who)!;
-    const signer = trackedSigner(
-      this.#signers![who],
-      (state) => this.#show(currentAction(), state),
-      this.#open,
-      currentAction,
-    );
-    const client = new RefundClient(this.#saved!.contract, signer, this.#open.of(signer.address));
+    const show = (state: ActionState) => this.#show(currentAction(), state);
+    const signer = trackedSigner(signers[who], show, this.#open, currentAction);
+    const client = new RefundClient(saved.contract, signer, this.#open.of(signer.address));
     this.#clients.set(who, client);
     return client;
   }
 
-  /** Written once and kept: the same file is used for a second try. */
-  #fileForSchool() {
-    const { contract, file } = this.#saved!;
-    const { school, family } = this.#signers!;
-    if (file === undefined)
-      this.#save({
-        file: newFileText(this.state.example, contract, school.address, family.address),
-      });
-    return this.#file();
-  }
-
   #file() {
-    return parseRefundFile(this.#saved!.file!);
+    return this.#kept!.file!;
   }
 
   #list() {
     return this.state.facts!.list!;
   }
 
-  #log(id: string, hash: string): void {
+  /** A payment that was made before is found again with the same hash. */
+  #log(id: ActionId, hash: string): void {
+    if (this.state.log.some((entry) => entry.hash === hash)) return;
     const log = [...this.state.log, { id, hash }];
     this.#update({ log });
-    if (this.#saved) this.#save({ log });
+    this.#kept?.save({ log });
   }
 
-  #use(saved: SavedDemo): void {
-    this.#signers = signersOf(saved.secrets);
-    this.#save(saved);
-  }
-
-  #save(change: Partial<SavedDemo>): void {
-    if (this.#isStopped) return;
-    this.#saved = { ...this.#saved!, ...change };
-    saveDemo(this.#saved);
-  }
-
-  #show(id: string, state: ActionState): void {
+  #show(id: ActionId, state: ActionState): void {
     this.#update({ actions: { ...this.state.actions, [id]: state } });
   }
 

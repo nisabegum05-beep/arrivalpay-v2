@@ -1,15 +1,6 @@
+import type { MoneyView } from "../roles/Money.tsx";
 import { shown } from "../ui/amount.ts";
 import type { FamilyState } from "./family-state.ts";
-
-/** "0 → 25": what the family has, and what it has with the refund. */
-export type MoneyView = {
-  before: string;
-  /** Missing when no refund is open or the money was already used. */
-  after?: string;
-  note?: string;
-  /** False while `after` is only a promise. */
-  hasArrived: boolean;
-};
 
 const NOTES: Partial<Record<FamilyState, string>> = {
   signed: "if the visa is refused",
@@ -20,6 +11,7 @@ const NOTES: Partial<Record<FamilyState, string>> = {
   recorded: "what the school owes you",
 };
 
+/** "0 → 25": what the family has, and what it has with the refund. */
 export function moneyView(state: FamilyState, balance: bigint, amount: bigint): MoneyView {
   const note = NOTES[state];
   if (note)

@@ -81,6 +81,11 @@ using it. Everything here runs on Stellar Testnet with test money.
 - **A Testnet reset deletes everything.** `npm run setup:testnet` makes a new lasting contract.
 - **Only ordinary accounts with one key can sign.** Accounts that need several signatures are not
   supported.
-- **No wallet has been connected yet.** The commands sign with keys in memory, and the website with throwaway
-  keys that it makes in the visitor's tab. They disappear when the tab is closed.
+- **The wallet was only tried with a stand-in.** On the website the visitor can connect Varial, formerly
+  Freighter, and sign for the family. This was tried on Testnet with a stand-in that answers like the
+  browser extension. Nobody has used the extension itself here yet.
+- **Without a wallet, throwaway keys sign.** The commands keep them in memory, and the website in the
+  visitor's tab. They disappear when the tab is closed, and the demo with them.
+- **A payment link of the website works only in the tab of its demo.** The accounts that can pay it are
+  only there.
 - **There has been no independent security audit.**

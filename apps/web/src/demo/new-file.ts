@@ -1,18 +1,25 @@
 import { createRefundFile, refundFileText } from "@arrivalpay/core";
 import type { Example } from "./examples.ts";
-import { PROMISED, TERM_DAYS } from "./terms.ts";
+import { PROMISED } from "./terms.ts";
 
-const DAY = 86_400;
+/** When a promise ends that is signed now, in unix seconds. */
+export const newTermEnd = ({ term }: Example) => Math.floor(Date.now() / 1000) + term;
 
 /** The refund file of the family: what the school promises, with the number and its secret salt. */
 export function newFileText(
-  { office, number }: Example,
+  example: Example,
   contract: string,
   school: string,
   family: string,
 ): string {
-  const termEnd = Math.floor(Date.now() / 1000) + TERM_DAYS * DAY;
+  const { office, number } = example;
+  const parties = { contract, school, family };
   return refundFileText(
-    createRefundFile(office, { contract, school, family, amount: PROMISED, number, termEnd }),
+    createRefundFile(office, {
+      ...parties,
+      amount: PROMISED,
+      number,
+      termEnd: newTermEnd(example),
+    }),
   );
 }

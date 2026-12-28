@@ -1,0 +1,60 @@
+.ending {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 24rem);
+  align-items: end;
+  gap: 48px;
+  background: var(--sea);
+}
+.ending h2 {
+  max-width: 13ch;
+}
+.ending-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+}
+.ending-cards .example-card {
+  width: 14rem;
+}
+.own-wallet {
+  margin-top: 26px;
+}
+.ending aside {
+  position: relative;
+  padding: 20px 24px 24px;
+}
+/* On the edge of the card. */
+.glad-student {
+  position: absolute;
+  right: 22px;
+  bottom: calc(100% - 1.4rem);
+  width: 9.4rem;
+}
+.ending aside p {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .ending {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .ending aside {
+    margin-top: 6.4rem;
+  }
+  .glad-student {
+    width: 7.6rem;
+    bottom: calc(100% - 1.15rem);
+  }
+  .ending-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .ending-cards .example-card {
+    width: auto;
+    padding: 11px 11px 13px;
+  }
+}

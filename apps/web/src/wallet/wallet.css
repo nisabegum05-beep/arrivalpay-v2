@@ -1,0 +1,34 @@
+.wallet {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 22px;
+  width: min(100%, 780px);
+  padding: 20px 26px;
+  text-align: left;
+  transition: background-color 0.32s;
+}
+.wallet[data-connected="true"] {
+  background: var(--peach);
+}
+.wallet h2 {
+  font-size: 1.35rem;
+}
+.wallet p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+.wallet .button {
+  min-height: 50px;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 720px) {
+  .wallet {
+    grid-template-columns: 70px minmax(0, 1fr);
+    padding: 18px 16px 20px;
+  }
+  .wallet .button {
+    grid-column: 1 / -1;
+  }
+}

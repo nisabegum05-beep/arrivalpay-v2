@@ -19,6 +19,7 @@ const facts: FamilyFacts = {
   decision: "Refused",
   reserve: 1_000_000_000n,
   claimWindow: STANDARD_TIMES.claimWindow,
+  lateGrace: STANDARD_TIMES.lateGrace,
   now: SIGNED_AT + 60,
 };
 const paidAt = SIGNED_AT + 40;
@@ -162,6 +163,12 @@ describe("the four steps", () => {
     ],
   ])("when %s", (_when, change, expected) => {
     expect(marks(change).join(" ")).toBe(expected);
+  });
+
+  it("says how long the school has without a fee, from the rules of this contract", () => {
+    const note = (lateGrace: number) => familySteps({ ...facts, lateGrace }).at(-1)!.note;
+    expect(note(STANDARD_TIMES.lateGrace)).toBe("7 days without a fee");
+    expect(note(15)).toBe("15 seconds without a fee");
   });
 
   it("does not promise money after an approval", () => {

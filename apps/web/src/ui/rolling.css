@@ -5,7 +5,10 @@
 .digit {
   display: inline-block;
   height: 1em;
+  /* Tight like the text around it, but with a margin: a narrower box would cut off the digit. */
+  margin-right: -0.05em;
   overflow: hidden;
+  letter-spacing: 0;
   line-height: 1;
   vertical-align: top;
 }

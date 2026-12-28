@@ -1,0 +1,106 @@
+.goal {
+  overflow: clip;
+  background: var(--teal-deep);
+  color: #fff;
+}
+.board-place {
+  margin-top: 26px;
+}
+.runner {
+  width: 12.5rem;
+  margin: 0 4% -1.55rem auto;
+}
+.board {
+  padding: 12px 30px;
+  border: var(--line);
+  border-radius: 20px;
+  background: var(--ink);
+}
+.board li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  font-size: clamp(1.05rem, 1.9vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.board li + li {
+  border-top: 1.5px solid rgb(255 255 255 / 0.2);
+}
+.board strong {
+  flex: none;
+  min-width: 8.4em;
+  padding: 3px 14px;
+  border: 2px solid var(--teal-light);
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--ink);
+  font-size: 0.8em;
+  font-weight: 800;
+  text-align: center;
+}
+.board [data-status="Next"] {
+  color: var(--peach-line);
+}
+.board [data-status="Next"] strong {
+  border-color: currentcolor;
+  background: none;
+  color: inherit;
+}
+.goal-note {
+  max-width: 44rem;
+  margin-top: 24px;
+}
+
+/* The lines of the board fall into place one after the other, and the student runs over it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .board-place {
+      view-timeline: --board block;
+    }
+    .board li {
+      transform-origin: 50% 0;
+      animation: flap linear both;
+      animation-timeline: --board;
+      animation-range: cover calc(12% + var(--index) * 3.4%) cover calc(20% + var(--index) * 3.4%);
+    }
+    .runner {
+      animation: run-over linear both;
+      animation-timeline: --board;
+      animation-range: cover 8% cover 62%;
+    }
+  }
+}
+@keyframes flap {
+  from {
+    opacity: 0;
+    rotate: x -88deg;
+  }
+}
+@keyframes run-over {
+  from {
+    translate: -72vw;
+  }
+}
+
+@media (max-width: 860px) {
+  .runner {
+    width: 8.6rem;
+    margin-bottom: -1.06rem;
+  }
+  .board {
+    padding: 6px 16px;
+    border-radius: 16px;
+  }
+  .board li {
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .board strong {
+    min-width: 7.4em;
+    padding-inline: 8px;
+  }
+}

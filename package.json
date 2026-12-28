@@ -41,6 +41,9 @@
     "@stellar/stellar-sdk": "17.4.0"
   },
   "overrides": {
-    "axios": "1.22.0"
+    "axios": "1.22.0",
+    "@stellar/varial-sdk": {
+      "semver": "7.8.6"
+    }
   }
 }

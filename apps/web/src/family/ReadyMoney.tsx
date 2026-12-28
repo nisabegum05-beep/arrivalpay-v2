@@ -1,10 +1,12 @@
 import type { PromiseStatus } from "@arrivalpay/stellar";
-import type { CSSProperties, RefObject } from "react";
+import type { RefObject } from "react";
 import { READY_MONEY } from "../demo/terms.ts";
+import { Level } from "../roles/Level.tsx";
+import { shareOf } from "../roles/share.ts";
 import { shown } from "../ui/amount.ts";
 import { Rolling } from "../ui/Rolling.tsx";
 import { readyMoneyText } from "./ready-money.ts";
-import "./ready-money.css";
+import "../roles/side-card.css";
 
 type Props = {
   reserve: bigint;
@@ -16,18 +18,17 @@ type Props = {
 
 export function ReadyMoney({ reserve, openTotal, status, place }: Props) {
   const isOpen = status === "Signed" || status === "OwedToFamily";
-  const share = (units: bigint) => Number((units * 100n) / READY_MONEY);
-  const parts = { "--ready": share(reserve), "--open": isOpen ? share(openTotal) : 0 };
   return (
-    <section className="ready-money card">
+    <section className="side-card card">
       <h2>Ready money</h2>
       <p className="soft">The agency keeps it for refunds.</p>
       <strong ref={place}>
         <Rolling value={shown(reserve)} />
       </strong>
-      <div className="level" style={parts as CSSProperties} aria-hidden="true">
-        <i />
-      </div>
+      <Level
+        filled={shareOf(reserve, READY_MONEY)}
+        striped={isOpen ? shareOf(openTotal, READY_MONEY) : 0}
+      />
       <p>{readyMoneyText(status, reserve, openTotal)}</p>
     </section>
   );

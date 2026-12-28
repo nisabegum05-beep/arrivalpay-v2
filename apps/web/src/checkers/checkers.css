@@ -1,0 +1,132 @@
+.decisions {
+  position: relative;
+  padding: 18px 22px 16px;
+  border: var(--line);
+  border-radius: 6px 6px 16px 16px;
+  background: #fff;
+}
+.decisions[data-is-out="false"] {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  border-color: var(--quiet-line);
+  border-style: dashed;
+  background: transparent;
+  text-align: center;
+}
+/* The holes of a sheet that was in a folder. */
+.decisions[data-is-out="true"]::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 74px;
+  height: 12px;
+  background: radial-gradient(circle at 6px 6px, var(--ink) 0 5px, transparent 5.5px) 0 0 / 62px
+    12px;
+  content: "";
+  translate: -50% 0;
+}
+.decisions header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding-block: 8px 10px;
+  border-bottom: 2.5px solid var(--ink);
+}
+.decisions table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.decisions td {
+  padding: 8px 10px;
+  border-bottom: 1.5px dashed var(--quiet-line);
+  font-variant-numeric: tabular-nums;
+}
+.decisions td:last-child {
+  color: var(--soft-ink);
+  font-size: 0.88rem;
+  text-align: right;
+}
+.decisions tr[data-own="true"] {
+  background: var(--peach);
+  font-weight: 750;
+}
+.decisions td[data-result="Refused"] {
+  color: var(--red-dark);
+}
+.decisions td[data-result="Approved"] {
+  color: var(--teal-deep);
+}
+.decisions footer {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  font-size: 0.84rem;
+}
+
+.checks {
+  display: flex;
+  gap: 22px;
+}
+.checks li {
+  display: grid;
+  justify-items: center;
+  line-height: 1.25;
+  text-align: center;
+}
+.checks svg {
+  width: 62px;
+  margin-bottom: 6px;
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+.checks text {
+  fill: var(--ink);
+  font-size: 21px;
+  font-weight: 850;
+  stroke: none;
+}
+.checks path {
+  fill: none;
+  stroke-width: 5;
+}
+.checks [data-done="false"] circle {
+  stroke-dasharray: 5 6;
+}
+.checks [data-done="true"] circle {
+  fill: var(--teal-light);
+}
+.checks span {
+  font-size: 0.84rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decisions[data-is-out="true"] {
+    animation: rise 0.9s var(--enter) backwards;
+  }
+  .checks path {
+    stroke-dasharray: 40;
+    animation: check 0.42s var(--enter) backwards;
+  }
+}
+
+@media (max-width: 560px) {
+  .decisions {
+    padding: 18px 12px 12px;
+  }
+  .decisions td {
+    padding: 7px 5px;
+    font-size: 0.9rem;
+  }
+  .decisions td:last-child {
+    font-size: 0.76rem;
+    line-height: 1.2;
+  }
+  .checks {
+    gap: 14px;
+  }
+}

@@ -8,13 +8,16 @@
 .stamp.refused {
   color: var(--red);
 }
-.stamp.approved {
+.stamp.approved,
+.stamp.paid {
   color: var(--teal-deep);
   rotate: 5deg;
 }
 .stamp rect,
-.stamp ellipse {
+.stamp ellipse,
+.stamp path {
   stroke: currentcolor;
+  stroke-linejoin: round;
 }
 .stamp text {
   fill: currentcolor;
@@ -28,12 +31,7 @@
   translate: 0 -2.5px;
 }
 
-/* Comes down on the paper. */
-@media (prefers-reduced-motion: no-preference) {
-  .stamp.falls {
-    animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
-  }
-}
+/* Comes down on the paper. Used where a decision or a payment has just happened. */
 @keyframes stamp {
   from {
     opacity: 0;

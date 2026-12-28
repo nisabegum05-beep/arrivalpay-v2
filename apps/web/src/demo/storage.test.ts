@@ -1,27 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { memory } from "../testing/memory.ts";
 import { loadDemo, openTransactions, saveDemo, type SavedDemo } from "./storage.ts";
 import { trackedSigner } from "./tracked-signer.ts";
 
-function memory(): Storage {
-  const items = new Map<string, string>();
-  return {
-    get length() {
-      return items.size;
-    },
-    clear: () => items.clear(),
-    getItem: (key) => items.get(key) ?? null,
-    key: (index) => [...items.keys()][index] ?? null,
-    removeItem: (key) => void items.delete(key),
-    setItem: (key, value) => void items.set(key, value),
-  };
-}
 const demo: SavedDemo = {
-  version: 1,
+  version: 2,
   example: "refused",
   contract: "C",
   asset: { code: "TESTUSD", issuer: "G" },
   secrets: { family: "made-up" },
+  sellers: { tram: "G2" },
   file: "{}",
+  links: { ticket: "https://a.example/pay#pay=x" },
   log: [{ id: "claim", hash: "ab" }],
 };
 const prepared = {
@@ -41,7 +31,7 @@ describe("the saved demo", () => {
     expect(loadDemo(store)).toEqual(demo);
   });
 
-  it.each(["", "{", "null", '{"version":0}', '{"version":1}'])(
+  it.each(["", "{", "null", '{"version":1}', '{"version":2}'])(
     "ignores a damaged entry %j",
     (text) => {
       const store = memory();

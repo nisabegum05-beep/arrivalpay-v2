@@ -1,0 +1,88 @@
+.schools {
+  width: 100%;
+  margin-top: 26px;
+  border-collapse: collapse;
+}
+.schools th,
+.schools td {
+  padding: 8px 10px;
+  border-bottom: 1.5px dashed var(--quiet-line);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.schools th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.schools thead th {
+  border-bottom: 2.5px solid var(--ink);
+  color: var(--soft-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.schools tbody {
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+.schools td[data-owes="true"] {
+  background: var(--peach);
+  color: var(--red-dark);
+}
+
+.take-out {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 26px;
+}
+.take-out p {
+  max-width: 40rem;
+}
+.take-out ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  width: 100%;
+  padding-top: 22px;
+}
+/* Three weeks in which nothing can leave, then one in which it can. */
+.take-out ol::before {
+  position: absolute;
+  top: 7px;
+  right: 40px;
+  left: 0;
+  border-top: 3px dashed var(--ink);
+  content: "";
+}
+.take-out li {
+  position: relative;
+  display: grid;
+  font-size: 0.92rem;
+}
+.take-out li::before {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+}
+.take-out li:first-child::before {
+  background: var(--red-bright);
+}
+.take-out li:nth-child(2)::before {
+  background: var(--teal);
+}
+
+@media (max-width: 560px) {
+  .schools th,
+  .schools td {
+    padding-inline: 5px;
+  }
+  .take-out li {
+    font-size: 0.82rem;
+  }
+}

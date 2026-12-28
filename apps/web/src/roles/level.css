@@ -1,0 +1,30 @@
+.level {
+  height: 20px;
+  overflow: clip;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ice);
+}
+.level i {
+  position: relative;
+  display: block;
+  width: calc(var(--filled) * 1%);
+  height: 100%;
+  border-right: 2.5px solid var(--ink);
+  background: var(--teal);
+}
+/* The part that open promises can need. */
+.level i::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--striped) / max(var(--filled), 1) * 100%);
+  max-width: 100%;
+  background: repeating-linear-gradient(-55deg, var(--peach) 0 6px, var(--red-bright) 6px 9px);
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .level i,
+  .level i::after {
+    transition: width 0.9s var(--enter);
+  }
+}

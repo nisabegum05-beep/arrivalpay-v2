@@ -3,6 +3,10 @@ import czechia from "../../../../config/sources/test-cz.json" with { type: "json
 import ireland from "../../../../config/sources/test-ie.json" with { type: "json" };
 
 export type ExampleId = "refused" | "approved";
+/** The two examples, and two that show what happens when something goes wrong. */
+export type DemoId = ExampleId | "too-low" | "late";
+/** What a visitor picks. Without the address of a wallet the family gets a test account, too. */
+export type Start = { example: DemoId; wallet?: string };
 /**
  * What the two example cards say. This file does not load the Stellar code, so that the first page
  * opens quickly.

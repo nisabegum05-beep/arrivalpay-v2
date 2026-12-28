@@ -1,0 +1,103 @@
+.payment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 44px;
+  max-width: 1080px;
+  margin: 20px auto 60px;
+  padding: 34px 38px 38px;
+}
+.payment > .sentence {
+  grid-column: 1 / -1;
+}
+.payer {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+}
+.payer-name {
+  padding: 4px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--peach);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.sentence h1 {
+  font-size: clamp(1.9rem, 3.3vw, 2.8rem);
+}
+.payment .sentence p {
+  margin-top: 8px;
+}
+.payer .actions {
+  width: 100%;
+}
+
+/* Torn off at the bottom. */
+.slip {
+  position: relative;
+  align-self: start;
+  filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink))
+    drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink))
+    drop-shadow(0 -3px 0 var(--ink));
+}
+.slip-paper {
+  --tooth: 14px;
+  padding: 26px 26px 38px;
+  background: #fff;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50%
+      100% / calc(2 * var(--tooth)) var(--tooth) repeat-x;
+}
+.slip-amount {
+  padding-bottom: 14px;
+  border-bottom: 3px dashed var(--ink);
+  font-size: 4.6rem;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+.slip dl {
+  display: grid;
+  gap: 2px;
+  padding-top: 14px;
+}
+.slip dt {
+  color: var(--soft-ink);
+  font-size: 0.82rem;
+}
+.slip dd {
+  margin: 0 0 10px;
+}
+.slip dd > strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.slip dd > .soft {
+  font-size: 0.86rem;
+}
+.slip-stamp {
+  position: absolute;
+  top: 22px;
+  right: 34px;
+  width: 172px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip-stamp .stamp {
+    animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6) 0.9s backwards;
+  }
+}
+@media (max-width: 860px) {
+  .payment {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 8px 16px 40px;
+    padding: 20px 16px 26px;
+  }
+  .slip-amount {
+    font-size: 3.8rem;
+  }
+}

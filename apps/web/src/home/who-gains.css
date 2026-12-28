@@ -1,0 +1,41 @@
+.who-gains ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  margin-top: 60px;
+}
+/* The drawing stands on the line. */
+.gain-drawing {
+  display: grid;
+  align-items: end;
+  width: 11.5rem;
+  height: 12.4rem;
+  margin-bottom: -3px;
+}
+.who-gains h3 {
+  padding-top: 20px;
+  border-top: var(--line);
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+}
+.who-gains em {
+  display: block;
+  color: var(--teal-deep);
+  font-style: normal;
+}
+.who-gains li p {
+  max-width: 22rem;
+  margin-top: 12px;
+  font-size: 1.08rem;
+}
+
+@media (max-width: 860px) {
+  .who-gains ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 34px;
+  }
+  .gain-drawing {
+    width: 8.6rem;
+    height: auto;
+  }
+}
