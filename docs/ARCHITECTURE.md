@@ -103,6 +103,34 @@ the chain has given an answer.
 A payment request adds one check before the signature: `payRequest` searches the payments of the
 recipient for the hash of the request. If the search cannot be finished, nothing is paid.
 
+## The website
+
+`apps/web` runs only in the browser and has no server of its own. After the start, `packages/test-world`
+makes a small world on Testnet for this visitor: accounts, a test dollar and a contract. The visitor then
+plays every person, each on a page of their own.
+
+| Folder in `apps/web/src`                                   | What is in it                                                                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `app`                                                      | The addresses, the change from page to page and the bar at the top                                                             |
+| `home`                                                     | The first page. It loads no Stellar code, so it opens fast                                                                     |
+| `start`, `examples`                                        | Picking an example, or connecting a wallet first                                                                               |
+| `family`, `school`, `agency`, `checkers`, `student`, `pay` | One page each. A function such as `familyState` turns what the chain says into one state with its words, and has tests for all |
+| `demo`                                                     | The demo of one visitor: `demo.ts` sends, `facts.ts` reads the chain, `storage.ts` keeps it in the tab                         |
+| `wallet`                                                   | The connection to Varial, formerly Freighter. A connected wallet signs for the family                                          |
+| `roles`, `ui`, `drawings`, `styles`                        | What the pages share: the promise as a ticket, the numbers, the buttons, the characters and the motion                         |
+
+What happens after a button is pressed:
+
+1. A wallet is asked first whether it is there, on Testnet and on the same account.
+2. `RefundClient` or `payRequest` sends the transaction as described above. Its hash is kept in the tab
+   before it is sent.
+3. When it is confirmed, `facts.ts` reads the promise, the list, the ready money and the balances from the
+   chain again. Only then does the page show the new state, and the money flies.
+4. If the page is loaded again in between, the kept transaction is looked up before anything new is offered.
+
+Whether a time limit has passed is decided by the close time of the newest ledger (`network-time.ts`). The
+clock of the device can be ahead of it, and a payment would then be signed for the wrong sum.
+
 ## Two kinds of decision lists
 
 | `listType`   | What the office publishes                         | What it can do here                         |

@@ -94,7 +94,7 @@ lists all of them with their inputs, results and error sentences.
 
 **Keep the open transaction.** If a page is closed while a result is unknown, the screen must know that
 transaction when it opens again. The function that signs gets its hash and end time before anything is
-sent, so save them there:
+sent, so save them there. `apps/web/src/demo/storage.ts` does it for the website.
 
 ```ts
 import {

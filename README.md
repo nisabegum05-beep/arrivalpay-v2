@@ -18,6 +18,7 @@ their keys in memory and uses made-up people, lists and test money.
 
 ```sh
 npm ci
+npm run web                     # the website on this computer: http://localhost:5173
 npm run demo                    # refunds and first payments on Stellar Testnet, about two minutes
 npm run check:onchain           # one row of a real list, checked against the contract (example: Ireland)
 npm run list:check -- --source cz-losangeles   # a real list on three web pages (example: Czechia)
