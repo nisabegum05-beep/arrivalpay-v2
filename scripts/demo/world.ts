@@ -1,6 +1,7 @@
 import { displayAmount, formatAmount, type IssuedAsset } from "@arrivalpay/core";
 import {
-  type InvocationResult,
+  type CallResult,
+  type KnownOffer,
   readBalance,
   RefundClient,
   SigningSession,
@@ -39,7 +40,7 @@ export type Visitors = {
   student: SigningSession;
   balance: (address: string) => Promise<string>;
   /** Lets this demo itself sell TESTUSD for XLM, because no market knows its made-up asset. */
-  offer: (terms: { amount: string; price: string }) => Promise<InvocationResult>;
+  offer: (terms: { amount: string; price: string }) => Promise<CallResult<KnownOffer>>;
 };
 export type Demo<Name extends string> = { worlds: Record<Name, World>; visitors: Visitors };
 

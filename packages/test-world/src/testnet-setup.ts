@@ -1,9 +1,12 @@
 import type { IssuedAsset } from "@arrivalpay/core";
 import {
+  type CallResult,
   type InvocationResult,
+  type KnownOffer,
   loadOwnAccount,
   network,
   newestLedger,
+  offerMadeBy,
   prepareClassic,
   type Signer,
   SigningSession,
@@ -115,23 +118,28 @@ export function deployAssetContract(payer: Keypair, asset: IssuedAsset): Promise
   return session.run("create asset contract", operation);
 }
 
-/** Offers the asset for XLM, so that there is something to swap with. `price` is XLM for one unit. */
+/**
+ * Offers the asset for XLM, so that there is something to swap with. `price` is XLM for one unit.
+ * The result names the offer, so that a buyer can find it.
+ */
 export async function offerAsset(
   issuer: Keypair,
   asset: IssuedAsset,
   { amount, price }: { amount: string; price: string },
-): Promise<InvocationResult> {
+): Promise<CallResult<KnownOffer>> {
   const operation = Operation.manageSellOffer({
     selling: new Asset(asset.code, asset.issuer),
     buying: Asset.native(),
     amount,
     price,
   });
-  return new SigningSession(keypairSigner(issuer)).send(async () => {
+  const result = await new SigningSession(keypairSigner(issuer)).send(async () => {
     const ledger = await newestLedger();
     const account = await loadOwnAccount(issuer.publicKey(), asset);
     return prepareClassic("offer", account, operation, { fee: Number(FEE_PER_OPERATION), ledger });
   });
+  // Without its name a buyer can still search for the offer.
+  return { ...result, value: await offerMadeBy(result.hash).catch(() => undefined) };
 }
 
 /** Signs with a key that a script holds in memory. A web page passes its wallet instead. */

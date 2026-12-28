@@ -2,6 +2,7 @@ import { Asset, type Horizon, TransactionBuilder } from "@stellar/stellar-sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeHorizon, holder } from "../../test/fixtures/fake-horizon.ts";
 import { fakeRpc, testSigner } from "../../test/fixtures/fake-rpc.ts";
+import { ledgerOffer } from "../../test/fixtures/ledger-entries.ts";
 import { accountFixture, TEST_ASSET } from "../../test/fixtures/stellar-account.ts";
 import { horizon } from "../network/horizon.ts";
 import { sorobanServer } from "../network/rpc.ts";
@@ -97,6 +98,49 @@ describe("a quote", () => {
     await expect(settled(quote("0"))).rejects.toThrow(/more than zero/);
     vi.spyOn(horizon, "fetchBaseFee").mockResolvedValue(100_001);
     await expect(settled(quote())).rejects.toThrow(/unusual fee/);
+  });
+});
+
+describe("a quote when nobody can search the offers of the network", () => {
+  const known = { seller: TEST_ASSET.issuer, id: "7" };
+  const told = (xlm = "20") => settled(quoteSwap(signer.address, xlm, TEST_ASSET, known));
+  const ledger = (...entries: unknown[]) =>
+    vi.spyOn(sorobanServer, "getLedgerEntries").mockResolvedValue({ entries } as never);
+  beforeEach(() => {
+    fakeHorizon({ accounts: accounts() });
+    const call = () => Promise.reject(Object.assign(new Error(), { response: { status: 500 } }));
+    vi.spyOn(horizon, "strictSendPaths").mockReturnValue({ call } as never);
+  });
+
+  it("comes from the offer that the seller named, and the swap keeps to it", async () => {
+    ledger(ledgerOffer());
+    const shown = await told();
+    expect(shown).toMatchObject({ expected: "5.0000000", atLeast: "4.9000000" });
+    expect((await settled(swapXlm(session, shown))).state).toBe("confirmed");
+    const tx = TransactionBuilder.fromXDR(signer.signed[0]!.xdr, network.passphrase);
+    expect(tx.operations[0]).toMatchObject({ destMin: "4.9000000", path: [] });
+  });
+
+  it("rounds down to what the offer gives", async () => {
+    ledger(ledgerOffer({ price: [3, 1] }));
+    expect((await told("1")).expected).toBe("0.3333333");
+  });
+
+  const other = new Asset("OTHER", TEST_ASSET.issuer);
+  it.each<[string, Parameters<typeof ledgerOffer>[0] | undefined]>([
+    ["is gone", undefined],
+    ["has too little left", { amount: 49_999_999n }],
+    ["sells another asset", { selling: other }],
+    ["does not take XLM", { buying: other }],
+  ])("is not given when that offer %s", async (_, offer) => {
+    ledger(...(offer ? [ledgerOffer(offer)] : []));
+    await expect(told()).rejects.toThrow(/Nobody offers TESTUSD/);
+  });
+
+  it("says that the network cannot be reached when no offer can be read", async () => {
+    await expect(settled(quote())).rejects.toThrow(/Could not reach Stellar Testnet/);
+    vi.spyOn(sorobanServer, "getLedgerEntries").mockRejectedValue(new TypeError("fetch failed"));
+    await expect(told()).rejects.toThrow(/Could not reach Stellar Testnet/);
   });
 });
 

@@ -67,6 +67,39 @@ export function ledgerTrustline(
   );
 }
 
+/** An offer in the ledger: at first 100 of the test asset, for 4 XLM each. */
+export function ledgerOffer({
+  seller = TEST_ASSET.issuer,
+  id = 7n,
+  amount = 1_000_000_000n,
+  price = [4, 1],
+  selling = new Asset(TEST_ASSET.code, TEST_ASSET.issuer),
+  buying = Asset.native(),
+}: {
+  seller?: string;
+  id?: bigint;
+  amount?: bigint;
+  price?: [n: number, d: number];
+  selling?: Asset;
+  buying?: Asset;
+} = {}) {
+  const [n, d] = price;
+  return entry(
+    xdr.LedgerEntryData.offer(
+      new xdr.OfferEntry({
+        sellerId: owner(seller),
+        offerId: id,
+        selling: selling.toXdrObject(),
+        buying: buying.toXdrObject(),
+        amount,
+        price: new xdr.Price({ n, d }),
+        flags: 0,
+        ext: xdr.OfferEntryExt.v0(),
+      }),
+    ),
+  );
+}
+
 export function ledgerData(address: string, dataName: string, text: string) {
   return entry(
     xdr.LedgerEntryData.data(

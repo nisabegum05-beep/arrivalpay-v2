@@ -15,14 +15,14 @@ export async function swapExample(story: Story, visitors: Visitors): Promise<voi
   Loading or withdrawing local money is not built yet.
   This demo sells the TESTUSD itself, for ${EXAMPLE_PRICE} XLM each. The rate is an example, not a market price.`,
   );
-  await story.sent(
+  const made = await story.sent(
     "seller of TESTUSD",
     "The demo offers 100 TESTUSD",
     offer({ amount: "100", price: EXAMPLE_PRICE }),
   );
   story.money(await money(), { student: "5.00" });
 
-  const quote = await quoteSwap(student.address, XLM, asset);
+  const quote = await quoteSwap(student.address, XLM, asset, made);
   const [expected, atLeast] = [quote.expected, quote.atLeast].map(displayAmount);
   story.print(`  ? ${XLM} XLM give about ${expected} ${asset.code} now
     At least ${atLeast} must arrive, or nothing happens.`);

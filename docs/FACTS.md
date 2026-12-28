@@ -100,7 +100,7 @@ The first seven need only Node 24 or newer and Git. The README names the tools f
 | `npm run demo`                                       | Four refund examples, first days and a swap                                                            | `RESULT: every example ended as it should.` | 27 Dec 2026 |
 | `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                             | See [Official lists](#official-lists)       | 27 Dec 2026 |
 | `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland) | `row: yes / changed row: no`                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 888 tests passed                            | 28 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 897 tests passed                            | 28 Dec 2026 |
 | `npm run web:build`                                  | Builds the website into `apps/web/dist`                                                                | `✓ built`                                   | 28 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                     | `No secret keys found.`                     | 28 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                              | 93 tests passed                             | 28 Dec 2026 |
@@ -473,7 +473,7 @@ One `SigningSession(signer, unresolved?)` for each account. `client.session` of 
 | `sendToStudent(session, student, amount, asset)` | A result. Every call is a new payment                                                                                                    |
 | `loadAccount(address, asset)`                    | `null` if there is no account, or `{ address, xlm, assetBalance, assetAccess, assetLimit, ledger }`                                      |
 | `prepareTrustline(address, asset)`               | For `session.send(() => prepareTrustline(address, asset))`. `prepared.reserve` is the XLM that the account must keep in addition         |
-| `quoteSwap(address, xlm, asset)`                 | `{ send, asset, expected, atLeast, fee }`. Show `atLeast` before the signature                                                           |
+| `quoteSwap(address, xlm, asset, offer?)`         | `{ send, asset, expected, atLeast, fee }`. Show `atLeast` before the signature. A seller can name its `offer`                            |
 | `swapXlm(session, quote)`                        | A result. If less than `atLeast` would arrive, nothing happens                                                                           |
 
 `assetAccess` is `"missing"` (open a trustline first), `"authorized"`, `"restricted"` (frozen by the issuer) or

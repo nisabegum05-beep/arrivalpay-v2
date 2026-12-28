@@ -31,8 +31,8 @@ never back. Inside
 without breaking the other; what both need is in `accounts`, `network` and `errors`. ESLint enforces
 this, and `scripts/boundaries.test.ts` tests the rules themselves.
 
-An account is read from Horizon. When Horizon has no answer, `accounts/account-record.ts` reads the same
-account from the ledger over RPC, so that a refund does not depend on one server.
+An account is read from Horizon or, over RPC, from the ledger itself (`accounts/account-record.ts`). An offer
+that its seller has named is too (`first-days/market.ts`). So a refund does not depend on one server.
 
 The packages run in a browser. `core` and `stellar` never see a secret key: whoever signs, such as a
 wallet, is passed in as a function. Only `test-world` makes keys. They are throwaway keys for Testnet, and

@@ -4,6 +4,7 @@ export * from "./accounts/trustline.ts";
 export * from "./errors/contract-error.ts";
 export * from "./errors/stellar-error.ts";
 export { findPayment, type PaymentSearch } from "./first-days/find-payment.ts";
+export { type KnownOffer, offerMadeBy } from "./first-days/market.ts";
 export * from "./first-days/pay.ts";
 export * from "./first-days/swap.ts";
 export * from "./network/classic.ts";

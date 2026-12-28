@@ -51,7 +51,7 @@ describe("the account that will receive a refund", () => {
     await expect(check(FAMILY)).rejects.toThrow(/does not exist/);
   });
 
-  it("is still accepted while only Horizon has an outage", async () => {
+  it("is still accepted when only the ledger answers", async () => {
     loadAccount.mockRejectedValue({ response: { status: 500 } });
     const entries = [ledgerAccount(FAMILY), ledgerTrustline(FAMILY)];
     vi.spyOn(sorobanServer, "getLedgerEntries").mockResolvedValue({ entries } as never);
