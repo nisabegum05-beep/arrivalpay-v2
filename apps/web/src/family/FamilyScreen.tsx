@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { Demo } from "../demo/demo.ts";
-import { familyFacts } from "../demo/facts.ts";
+import { familyFacts, owedToAgency } from "../demo/facts.ts";
+import { proofOf } from "../demo/state.ts";
 import type { Pose } from "../drawings/Mouse.tsx";
 import { Student } from "../drawings/Student.tsx";
 import { FlyingMoney } from "../roles/FlyingMoney.tsx";
@@ -9,6 +10,7 @@ import { RoleScreen, type ScreenProps } from "../roles/RoleScreen.tsx";
 import { Ticket } from "../roles/Ticket.tsx";
 import { useNews } from "../roles/use-news.ts";
 import { shown } from "../ui/amount.ts";
+import { TransactionLink } from "../ui/TransactionLink.tsx";
 import { FamilyActions } from "./FamilyActions.tsx";
 import { type FamilyState, type FamilyView, familyView } from "./family-state.ts";
 import { moneyView } from "./money-view.ts";
@@ -31,11 +33,13 @@ const poseOf = ({ state, main }: FamilyView): Pose =>
 export function FamilyScreen({ demo, guide }: ScreenProps<FamilyControls>) {
   const { state } = demo;
   const { example, facts, wallet } = state;
-  const { promise, asked, reserve, balances, school } = facts!;
+  const { promise, asked, reserve, balances, school, withdrawal } = facts!;
+  const [status, owed] = [promise?.status, owedToAgency(facts!)];
   const view = familyView(familyFacts(facts!, example));
   const money = moneyView(view.state, balances.family, promise?.amount ?? 0n);
   const [refund, readyMoney] = [useRef<HTMLElement>(null), useRef<HTMLElement>(null)];
   const isLanding = useNews(money.hasArrived);
+  const proof = view.state === "paid" && proofOf(state, "claim");
   return (
     <RoleScreen
       state={state}
@@ -45,9 +49,8 @@ export function FamilyScreen({ demo, guide }: ScreenProps<FamilyControls>) {
       guide={guide}
       beside={
         <ReadyMoney
-          reserve={reserve}
-          openTotal={school.openTotal}
-          status={promise?.status}
+          facts={{ status, reserve, openTotal: school.openTotal, owed }}
+          withdrawal={withdrawal}
           place={readyMoney}
         />
       }
@@ -61,6 +64,7 @@ export function FamilyScreen({ demo, guide }: ScreenProps<FamilyControls>) {
       />
       <div className="bottom-row">
         <Money view={money} place={refund} isLanding={isLanding} />
+        {proof && <TransactionLink hash={proof}>Proof of this refund</TransactionLink>}
         <FamilyActions view={view} amount={shown(promise?.amount ?? 0n)} demo={demo} />
       </div>
       <FlyingMoney from={readyMoney} to={refund} isOnItsWay={isLanding} />

@@ -1,3 +1,4 @@
+import { RefundClient } from "@arrivalpay/stellar";
 import { Keypair } from "@stellar/stellar-sdk";
 import { beforeEach, expect, it, vi } from "vitest";
 import { demoState, HASH } from "../testing/demo-state.ts";
@@ -8,12 +9,17 @@ import { EXAMPLES } from "./examples.ts";
 import { readFacts } from "./facts.ts";
 import { newDemo } from "./new-demo.ts";
 import { prepare } from "./prepare.ts";
+import { repaidOf } from "./state.ts";
 import { loadDemo } from "./storage.ts";
 
 /** Everything that talks to the network. What is tested here is the order in which it is asked. */
 vi.mock("./new-demo.ts", () => ({ newDemo: vi.fn() }));
 vi.mock("./prepare.ts", () => ({ prepare: vi.fn(), openAccount: vi.fn() }));
-vi.mock("./facts.ts", () => ({ readFacts: vi.fn(), isPrepared: () => true }));
+vi.mock("./facts.ts", () => ({
+  readFacts: vi.fn(),
+  isPrepared: () => true,
+  haveChanged: () => true,
+}));
 
 const wallet = Keypair.random().publicKey();
 const people = ["family", "agent", "school", "checker 1", "checker 2", "checker 3", "student"];
@@ -52,4 +58,15 @@ it("prepares nothing again after a reload of a demo that was ready", async () =>
   await afterReload.setUp();
   expect(prepare).toHaveBeenCalledOnce();
   expect(afterReload.state.setup.phase).toBe("ready");
+});
+
+it("still knows after a reload what the school has paid in all", async () => {
+  const paid = { hash: "ef".repeat(32), state: "confirmed", value: 252_500_000n } as const;
+  vi.spyOn(RefundClient.prototype, "pay").mockResolvedValue(paid);
+  const first = demo();
+  await first.setUp();
+  expect(repaidOf(first.state)).toBeUndefined();
+  await first.repay();
+  expect(repaidOf(first.state)).toBe(252_500_000n);
+  expect(repaidOf(demo().state)).toBe(252_500_000n);
 });

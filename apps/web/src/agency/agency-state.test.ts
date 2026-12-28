@@ -11,7 +11,8 @@ const facts: AgencyFacts = {
   reserve: 100n * UNIT,
   openTotal: 25n * UNIT,
   own: 0n,
-  lateGrace: STANDARD_TIMES.lateGrace,
+  times: STANDARD_TIMES,
+  now: NOW,
 };
 const view = (change: Partial<AgencyFacts>) => agencyView({ ...facts, ...change });
 const owed: Partial<AgencyFacts> = {
@@ -49,8 +50,15 @@ describe("what the agency reads", () => {
   });
 
   it("names the seconds where the time limits are short", () => {
-    const { text } = view({ ...owed, lateGrace: SHORT_TIMES.lateGrace });
+    const { text } = view({ ...owed, times: SHORT_TIMES });
     expect(text).toMatch(/without a fee for 15 seconds/);
+  });
+
+  it("is owed the late fee, too, once the time without a fee is over", () => {
+    const { title, text } = view({ ...owed, now: NOW + 8 * DAY });
+    expect(title).toBe("The school owes you 25.25.");
+    expect(text).toMatch(/1 % is added/);
+    expect(text).not.toMatch(/without a fee until/);
   });
 
   it("shows a late fee in what is ready again", () => {

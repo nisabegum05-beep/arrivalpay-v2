@@ -1,7 +1,7 @@
-import type { PromiseStatus } from "@arrivalpay/stellar";
 import type { ComponentProps } from "react";
 import type { Demo } from "../demo/demo.ts";
 import { hasShortTimes } from "../demo/examples.ts";
+import { owedToAgency } from "../demo/facts.ts";
 import { READY_MONEY } from "../demo/terms.ts";
 import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { BigNumber } from "../roles/BigNumber.tsx";
@@ -25,7 +25,7 @@ const MOODS: Record<AgencyView["state"], ComponentProps<typeof MoneyJar>["mood"]
 
 export function AgencyScreen({ demo, guide }: ScreenProps<AgencyControls>) {
   const { state } = demo;
-  const { promise, reserve, school, balances, times, withdrawal } = state.facts!;
+  const { promise, reserve, school, balances, times, now, withdrawal } = state.facts!;
   const { openTotal } = school;
   const view = agencyView({
     status: promise?.status,
@@ -33,10 +33,11 @@ export function AgencyScreen({ demo, guide }: ScreenProps<AgencyControls>) {
     reserve,
     openTotal,
     own: balances.agent,
-    lateGrace: times.lateGrace,
+    times,
+    now,
   });
-  const owed = isOwed(promise?.status) ? openTotal : 0n;
-  const promised = openTotal - owed;
+  const owed = owedToAgency(state.facts!);
+  const promised = owed > 0n ? 0n : openTotal;
   const filled = shareOf(reserve, READY_MONEY);
   return (
     <RoleScreen
@@ -63,8 +64,6 @@ export function AgencyScreen({ demo, guide }: ScreenProps<AgencyControls>) {
     </RoleScreen>
   );
 }
-
-const isOwed = (status: PromiseStatus | undefined) => status === "OwedToAgent";
 
 function AddMoney({ amount, demo }: { amount: string | undefined; demo: AgencyControls }) {
   if (!amount) return null;

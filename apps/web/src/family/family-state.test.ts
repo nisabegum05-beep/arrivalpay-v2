@@ -171,6 +171,16 @@ describe("the four steps", () => {
     expect(note(15)).toBe("15 seconds without a fee");
   });
 
+  it("says what the school really paid back, with a late fee", () => {
+    const promiseOver = { ...promise, status: "Closed" as const, agentPaidAt: paidAt };
+    const title = (repaid?: bigint) =>
+      familySteps({ ...facts, confirmations: 2, promise: promiseOver }, repaid).at(-1)!.title;
+    expect(title(250_000_000n)).toBe("The school repaid 25");
+    expect(title(252_500_000n)).toBe("The school repaid 25.25");
+    // A tab that did not see the payment does not guess.
+    expect(title()).toBe("The school has repaid it");
+  });
+
   it("does not promise money after an approval", () => {
     const steps = familySteps({ ...facts, confirmations: 2, decision: "Approved" });
     expect(steps.map(({ title }) => title).join(" ")).not.toMatch(/→|repay/i);

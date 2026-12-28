@@ -13,7 +13,7 @@ import { type PaymentId, PAYMENTS } from "./payments.ts";
 import type { Checker, Person } from "./people.ts";
 import { type Call, type Do, openAccount, prepare } from "./prepare.ts";
 import { type ActionId, type DemoState, hasHappened } from "./state.ts";
-import { openTransactions, type SavedDemo } from "./storage.ts";
+import { entryOf, type LogEntry, openTransactions, type SavedDemo } from "./storage.ts";
 import { PROMISED, TO_TAKE_OUT } from "./terms.ts";
 import { trackedSigner } from "./tracked-signer.ts";
 
@@ -142,7 +142,7 @@ export class Demo {
     this.#update({ log: [] });
     const { example, wallet } = this.state;
     const [made] = await Promise.all([
-      newDemo(example, (step, hash) => this.#log(step, hash)),
+      newDemo(example, (id, hash) => this.#log({ id, hash })),
       wallet && openAccount(wallet),
     ]);
     if (!this.#isStopped) this.#kept = new Kept({ ...made, wallet, log: this.state.log });
@@ -172,7 +172,7 @@ export class Demo {
     const isKnown = state.phase === "settled" || (state.phase === "failed" && state.hash);
     if (isKnown || !client.session.unresolved) this.#open.forget(address);
     if (state.phase === "settled") {
-      this.#log(id, state.hash);
+      this.#log(entryOf(id, state));
       if (this.state.setup.phase === "ready")
         await this.#refreshUntil((facts) => haveChanged(before, facts));
     }
@@ -203,8 +203,8 @@ export class Demo {
       const open = this.#open.of(address);
       if (!open) continue;
       this.#update({ earlier: open.hash });
-      const { state } = await resultOf(open);
-      if (state === "confirmed") this.#log(open.id, open.hash);
+      const result = await resultOf(open);
+      if (result.state === "confirmed") this.#log(entryOf(open.id, result));
       this.#open.forget(address);
     }
     this.#update({ earlier: undefined });
@@ -231,9 +231,9 @@ export class Demo {
   }
 
   /** A payment that was made before is found again with the same hash. */
-  #log(id: ActionId, hash: string): void {
-    if (this.state.log.some((entry) => entry.hash === hash)) return;
-    const log = [...this.state.log, { id, hash }];
+  #log(entry: LogEntry): void {
+    if (this.state.log.some(({ hash }) => hash === entry.hash)) return;
+    const log = [...this.state.log, entry];
     this.#update({ log });
     this.#kept?.save({ log });
   }

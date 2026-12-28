@@ -76,9 +76,37 @@ describe("the screen of the family", () => {
     expect(html).not.toContain("<button");
   });
 
+  it("links the transaction that paid the refund, also after the page was loaded again", () => {
+    const refund = "12".repeat(32);
+    const log = [...demoState().log, { id: "claim" as const, hash: refund }];
+    const html = screen(STATES[7]![1], { log });
+    expect(html).toMatch(
+      new RegExp(`<a href="[^"]*/testnet/tx/${refund}"[^>]*>Proof of this refund`),
+    );
+  });
+
+  it("offers no proof before there is a refund", () => {
+    for (const [name, change, more] of STATES.filter(([name]) => name !== "paid"))
+      expect(screen(change, more), name).not.toContain("Proof of this refund");
+  });
+
   it("shows how much ready money there is, and what is promised from it", () => {
     const html = words(screen({ reserve: 60n * UNIT }));
     expect(html).toMatch(/The agency keeps it for refunds\. 60 .*Open promises: 25/);
+  });
+
+  it("shows what the agency has announced to take out", () => {
+    const [announcedAt, day] = [signed.signedAt, 86_400];
+    const [earliest, latest] = [announcedAt + 21 * day, announcedAt + 28 * day];
+    const withdrawal = {
+      amount: 50n * UNIT,
+      announcedAt,
+      earliest,
+      latest,
+      state: "waiting",
+    } as const;
+    expect(words(screen({ withdrawal }))).toContain("The agency has announced to take out 50,");
+    expect(words(screen({}))).not.toMatch(/announced/);
   });
 
   it("stamps the promise with a word, not only with a colour", () => {

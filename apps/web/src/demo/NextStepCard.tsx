@@ -9,7 +9,7 @@ import { studentView } from "../student/student-state.ts";
 import { shown } from "../ui/amount.ts";
 import { Button } from "../ui/Button.tsx";
 import type { Demo } from "./demo.ts";
-import { familyFacts, studentFacts } from "./facts.ts";
+import { familyFacts, owedToAgency, studentFacts } from "./facts.ts";
 import { type NextStep, nextStep, stepPose } from "./next-step.ts";
 import { OtherExamples } from "./OtherExamples.tsx";
 import type { DemoState } from "./state.ts";
@@ -66,7 +66,7 @@ function nextStepOf(state: DemoState): NextStep {
     isRepaid: isRepaid(promise),
     isMoneyThere: promise !== null && reserve >= promise.amount,
     isJourneyOver: studentView(studentFacts(state)).isOver,
-    amount: shown(PROMISED),
+    amount: shown(owedToAgency(state.facts!) || PROMISED),
     lateGrace: times.lateGrace,
   });
 }

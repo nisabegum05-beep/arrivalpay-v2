@@ -31,7 +31,7 @@ export function paymentView({ problem, action, search, amount }: PaymentFacts): 
     return {
       state: "paid",
       title: `Paid. ${amount} has arrived.`,
-      text: "The full amount is there. Nobody can pay this link a second time.",
+      text: "The full amount is there. This link is not offered again.",
       canPay: false,
       hash: action.hash,
     };
@@ -58,7 +58,7 @@ function beforePayment(search: PaymentSearch | undefined, amount: string): Payme
       return {
         state: "paid",
         title: "This is already paid.",
-        text: "Nothing more is needed. The link cannot be paid twice.",
+        text: "Nothing more is needed. No second payment is offered.",
         canPay: false,
         hash: search.hash,
       };

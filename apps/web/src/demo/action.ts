@@ -7,7 +7,8 @@ export type ActionState =
   | { phase: "preparing" }
   | { phase: "signing"; fee: string }
   | { phase: "sent"; hash: string }
-  | { phase: "settled"; hash: string }
+  /** `value` is what the contract returned. */
+  | { phase: "settled"; hash: string; value?: unknown }
   | { phase: "failed"; message: string; hash?: string }
   /** It can still run, so nothing new is offered until its result is known. */
   | { phase: "unknown"; message: string; hash: string };
@@ -30,8 +31,8 @@ export async function runAction(
   return state;
 }
 
-function afterResult({ state, hash, message = "" }: CallResult<unknown>): ActionState {
-  if (state === "confirmed") return { phase: "settled", hash };
+function afterResult({ state, hash, message = "", value }: CallResult<unknown>): ActionState {
+  if (state === "confirmed") return { phase: "settled", hash, value };
   return { phase: state === "pending" ? "unknown" : "failed", hash, message };
 }
 

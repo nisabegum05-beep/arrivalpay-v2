@@ -1,8 +1,10 @@
+import { SHORT_TIMES } from "@arrivalpay/stellar";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import type { Facts } from "../demo/facts.ts";
 import {
   demoState,
+  HASH,
   never,
   numbersOf,
   paid,
@@ -43,6 +45,22 @@ it("offers to pay the agency after a refund, and never says that it was paid", (
   expect(words(html)).toContain("Pay the agency 25");
   expect(numbersOf(html)).toEqual({ "you owe now": "25", "you have": "100" });
   expect(words(html)).not.toMatch(/Paid\. You owe nothing/);
+});
+
+it("shows the late fee in what is owed, in the words and in the number", () => {
+  const html = screen(
+    { confirmations: 2, promise: paid, times: SHORT_TIMES, now: paid.agentPaidAt + 16 },
+    { example: "late" },
+  );
+  expect(numbersOf(html)).toEqual({ "you owe now": "25.25", "you have": "100" });
+  expect(words(html)).toContain("Pay the agency 25.25");
+});
+
+it("shows after the payment what was paid in all", () => {
+  const log = [{ id: "repay" as const, hash: HASH, paid: "252500000" }];
+  expect(words(screen({ confirmations: 2, promise: repaid }, { log }))).toContain(
+    "The school repaid 25.25",
+  );
 });
 
 it("owes nothing while no refund was needed", () => {

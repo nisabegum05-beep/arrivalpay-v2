@@ -30,6 +30,15 @@ it("counts a debt of the school as owed, and no longer as promised", () => {
   expect(words(html)).toMatch(/Demo school 50 25 25/);
 });
 
+it("counts the late fee as owed, and not as promised", () => {
+  const late = { promise: paid, reserve: 75n * UNIT, now: paid.agentPaidAt + 8 * DAY };
+  expect(numbersOf(screen(late))).toEqual({
+    "ready for refunds": "75",
+    "promised to families": "0",
+  });
+  expect(words(screen(late))).toMatch(/Demo school 50 25 25\.25/);
+});
+
 it("offers to add money only when the ready money is too low", () => {
   const balances = { family: 0n, school: 100n * UNIT, agent: 90n * UNIT, student: 0n };
   expect(words(screen({ balances, reserve: 10n * UNIT }))).toContain("Add 90");

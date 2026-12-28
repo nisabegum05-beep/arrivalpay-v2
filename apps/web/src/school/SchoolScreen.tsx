@@ -1,3 +1,4 @@
+import { isLate } from "@arrivalpay/stellar";
 import { useRef } from "react";
 import type { Demo } from "../demo/demo.ts";
 import { hasShortTimes } from "../demo/examples.ts";
@@ -22,7 +23,7 @@ export function SchoolScreen({ demo, guide }: ScreenProps<SchoolControls>) {
   const { example, facts } = state;
   const { promise, asked, school, balances, times, now } = facts!;
   const { result } = familyView(familyFacts(facts!, example));
-  const isFree = promise?.status === "OwedToAgent" && now <= promise.agentPaidAt + times.lateGrace;
+  const isFree = promise?.status === "OwedToAgent" && !isLate(promise, times, now);
   const isCounting = hasShortTimes(example) && isFree;
   const view = schoolView({
     promise,
@@ -32,7 +33,6 @@ export function SchoolScreen({ demo, guide }: ScreenProps<SchoolControls>) {
     now,
     clock: useClock(isCounting, demo),
   });
-  const owes = promise?.status === "OwedToFamily" || promise?.status === "OwedToAgent";
   const debt = useRef<HTMLElement>(null);
   return (
     <RoleScreen
@@ -47,7 +47,7 @@ export function SchoolScreen({ demo, guide }: ScreenProps<SchoolControls>) {
       <Ticket example={example} promise={promise} asked={asked} result={result} showsAccount />
       <div className="bottom-row">
         <div className="numbers-row">
-          <BigNumber value={owes ? shown(promise.amount) : "0"} note="you owe now" place={debt} />
+          <BigNumber value={view.owes} note="you owe now" place={debt} />
           <BigNumber value={shown(balances.school)} note="you have" />
         </div>
         <SchoolAction view={view} demo={demo} />

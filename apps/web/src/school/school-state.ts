@@ -1,6 +1,6 @@
-import type { ContractTimes, RefundPromise } from "@arrivalpay/stellar";
+import { type ContractTimes, isLate, type RefundPromise, repayment } from "@arrivalpay/stellar";
 import { shown } from "../ui/amount.ts";
-import { dayOf } from "../ui/date.ts";
+import { dayOf, lengthOf } from "../ui/date.ts";
 
 export type SchoolFacts = {
   promise: RefundPromise | null;
@@ -19,16 +19,21 @@ export type SchoolView = {
   state: SchoolState;
   title: string;
   text: string;
+  /** What the school has to pay at this moment, with a late fee. */
+  owes: string;
   /** The words on the main button. */
   button?: string;
 };
 
 const DAY = 86_400;
 
+const NOTHING = { owes: "0" };
+
 export function schoolView(facts: SchoolFacts): SchoolView {
   const { promise, asked, isApproved } = facts;
   if (!promise)
     return {
+      ...NOTHING,
       state: "asked",
       title: "A family asks for your promise.",
       text: `If the visa is refused, you owe the family ${shown(asked)}. You pay nothing now.`,
@@ -38,6 +43,7 @@ export function schoolView(facts: SchoolFacts): SchoolView {
   switch (promise.status) {
     case "Signed":
       return {
+        ...NOTHING,
         state: "signed",
         title: `You promised ${amount}.`,
         text: "You owe it only if the visa is refused. There is nothing to pay now.",
@@ -47,27 +53,29 @@ export function schoolView(facts: SchoolFacts): SchoolView {
         state: "owes-family",
         title: `You owe the family ${amount}.`,
         text: "The visa was refused, and the ready money of the agency was too low. You can pay the family yourself, or the agency adds money first.",
+        owes: amount,
         button: `Pay the family ${amount}`,
       };
     case "OwedToAgent":
-      return owesAgency(amount, promise.agentPaidAt, facts);
+      return owesAgency(promise, facts);
     case "Closed":
-      return over(promise.agentPaidAt > 0, isApproved);
+      return { ...NOTHING, ...over(promise.agentPaidAt > 0, isApproved) };
   }
 }
 
-function owesAgency(amount: string, paidAt: number, facts: SchoolFacts): SchoolView {
-  const { times, now, clock } = facts;
-  const lastMoment = paidAt + times.lateGrace;
+function owesAgency(promise: RefundPromise, { times, now, clock }: SchoolFacts): SchoolView {
+  const lastMoment = promise.agentPaidAt + times.lateGrace;
   const fee = `${times.lateFeeBps / 100} %`;
-  if (now > lastMoment)
+  const owes = shown(repayment(promise, times, now));
+  const debt = { state: "owes-agency", title: `You owe the agency ${owes}.`, owes } as const;
+  const button = `Pay the agency ${owes}`;
+  if (isLate(promise, times, now))
     return {
+      ...debt,
       state: "late",
-      title: `You owe the agency ${amount} and a fee.`,
-      text: `The time without a fee is over. Now ${fee} is added.`,
-      button: "Pay the agency",
+      text: `The time without a fee is over, so ${fee} is added to the ${shown(promise.amount)}.`,
+      button,
     };
-  const debt = { state: "owes-agency", title: `You owe the agency ${amount}.` } as const;
   // No button: the signature covers the exact sum, and a payment that runs after the end needs another.
   if (times.lateGrace < DAY)
     return {
@@ -77,13 +85,14 @@ function owesAgency(amount: string, paidAt: number, facts: SchoolFacts): SchoolV
   return {
     ...debt,
     text: `The family already has its refund. You can pay without a fee until ${dayOf(lastMoment)}. After that, ${fee} is added.`,
-    button: `Pay the agency ${amount}`,
+    button,
   };
 }
 
-const endsIn = (seconds: number) => (seconds > 0 ? `ends in ${seconds} seconds` : "is ending now");
+const endsIn = (seconds: number) =>
+  seconds > 0 ? `ends in ${lengthOf(seconds)}` : "is ending now";
 
-function over(isRepaid: boolean, isApproved: boolean): SchoolView {
+function over(isRepaid: boolean, isApproved: boolean): Omit<SchoolView, "owes"> {
   if (isRepaid)
     return {
       state: "over",

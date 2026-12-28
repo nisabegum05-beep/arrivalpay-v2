@@ -5,7 +5,20 @@ import type { PaymentId } from "./payments.ts";
 import type { ActionId } from "./state.ts";
 
 /** One confirmed transaction of this demo, for the list of proofs. */
-export type LogEntry = { id: ActionId; hash: string };
+export type LogEntry = {
+  id: ActionId;
+  hash: string;
+  /** Units that a debt was paid with. Only the contract knows them, because of the late fee. */
+  paid?: string;
+};
+
+/** Of all calls, only `pay` returns an amount. */
+export function entryOf(
+  id: ActionId,
+  { hash, value }: { hash: string; value?: unknown },
+): LogEntry {
+  return typeof value === "bigint" ? { id, hash, paid: String(value) } : { id, hash };
+}
 
 /**
  * What a visitor's tab remembers. The keys are throwaway keys for Testnet, made in this tab. They are

@@ -9,6 +9,7 @@ import {
   readReserve,
   readSchool,
   type RefundPromise,
+  repayment,
 } from "@arrivalpay/stellar";
 import { madeUpList, periodAfter } from "@arrivalpay/test-world";
 import { type FamilyFacts, familyState } from "../family/family-state.ts";
@@ -102,6 +103,11 @@ export function familyFacts(facts: Facts, example: Example): FamilyFacts {
     lateGrace: facts.times.lateGrace,
     now: facts.now,
   };
+}
+
+/** What the school has to pay the agency at this moment. */
+export function owedToAgency({ promise, times, now }: Facts): bigint {
+  return promise?.status === "OwedToAgent" ? repayment(promise, times, now) : 0n;
 }
 
 export function studentFacts(state: DemoState): StudentFacts {

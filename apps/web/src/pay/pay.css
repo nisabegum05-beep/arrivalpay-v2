@@ -79,6 +79,10 @@
 .slip dd > .soft {
   font-size: 0.86rem;
 }
+/* The student comes into the corner beside it. The place is kept from the start, so that no line jumps. */
+.slip-purpose {
+  max-width: calc(100% - 158px);
+}
 .slip-stamp {
   position: absolute;
   top: 22px;
@@ -120,7 +124,10 @@
   }
   /* Below the last line instead of beside it. */
   .slip-paper:has(~ .slip-student) {
-    padding-bottom: 112px;
+    padding-bottom: 126px;
+  }
+  .slip-purpose {
+    max-width: none;
   }
   .slip-student {
     width: 124px;

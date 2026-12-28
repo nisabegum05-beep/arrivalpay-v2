@@ -1,6 +1,7 @@
 import { navigate } from "../app/navigation.ts";
 import type { Demo } from "../demo/demo.ts";
 import { studentFacts } from "../demo/facts.ts";
+import { proofOf } from "../demo/state.ts";
 import type { Pose } from "../drawings/Mouse.tsx";
 import { Student } from "../drawings/Student.tsx";
 import { BigNumber } from "../roles/BigNumber.tsx";
@@ -32,7 +33,7 @@ export function StudentScreen({ demo, guide }: ScreenProps<StudentControls>) {
             <PaymentTag
               key={id}
               id={id}
-              hash={state.log.find((entry) => entry.id === id)?.hash}
+              hash={proofOf(state, id)}
               onOpen={() => void navigate(demo.linkTo(id))}
             />
           ))}
@@ -54,7 +55,7 @@ function OnePayment() {
       <h2>One link, one payment</h2>
       <p>
         A link says who gets the money, what it is for, how much it is and until when it can be
-        paid. It works once.
+        paid. It is for one payment.
       </p>
     </section>
   );

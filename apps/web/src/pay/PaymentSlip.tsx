@@ -29,7 +29,7 @@ export function PaymentSlip({ preview, isPaid, payee }: Props) {
           <dt>Account</dt>
           <dd className="address">{to.address}</dd>
           <dt>For</dt>
-          <dd>
+          <dd className="slip-purpose">
             {purpose.label}: {purpose.description}
           </dd>
           <dt>Can be paid until</dt>

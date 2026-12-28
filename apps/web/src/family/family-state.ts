@@ -150,7 +150,8 @@ const sentences = (
 
 export type FamilyStep = { title: string; note: string; mark: "done" | "now" | "next" };
 
-export function familySteps(facts: FamilyFacts): FamilyStep[] {
+/** `repaid` is what the school paid the agency in all. The closed promise does not say it. */
+export function familySteps(facts: FamilyFacts, repaid?: bigint): FamilyStep[] {
   const { promise, confirmations, decision, lateGrace } = facts;
   const amount = shown(promise?.amount ?? 0n);
   const isDecided = promise !== null && confirmations >= CHECKS_NEEDED;
@@ -166,7 +167,7 @@ export function familySteps(facts: FamilyFacts): FamilyStep[] {
     isApproved
       ? { title: "Promise closed", note: "No money moves" }
       : {
-          title: isPaidBack ? `The school repaid ${amount}` : "The school repays",
+          title: isPaidBack ? repaidTitle(repaid) : "The school repays",
           note: isPaidBack ? "The agency has it back" : `${lengthOf(lateGrace)} without a fee`,
         },
   ];
@@ -174,6 +175,9 @@ export function familySteps(facts: FamilyFacts): FamilyStep[] {
   const mark = (index: number) => (index < current ? "done" : index === current ? "now" : "next");
   return steps.map((step, index) => ({ ...step, mark: mark(index) }));
 }
+
+const repaidTitle = (repaid: bigint | undefined) =>
+  repaid === undefined ? "The school has repaid it" : `The school repaid ${shown(repaid)}`;
 
 function currentStep(state: FamilyState, isPaidBack: boolean): number {
   switch (state) {

@@ -1,4 +1,10 @@
-import type { PendingWithdrawal, PromiseStatus } from "@arrivalpay/stellar";
+import {
+  type ContractTimes,
+  isLate,
+  type PendingWithdrawal,
+  type PromiseStatus,
+  repayment,
+} from "@arrivalpay/stellar";
 import { shown } from "../ui/amount.ts";
 import { dayOf, lengthOf } from "../ui/date.ts";
 
@@ -11,8 +17,9 @@ export type AgencyFacts = {
   openTotal: bigint;
   /** What the agency has outside the ready money. */
   own: bigint;
-  /** Seconds in which the school pays back without a fee. */
-  lateGrace: number;
+  times: ContractTimes;
+  /** The time of the newest ledger. */
+  now: number;
 };
 export type AgencyView = {
   state: "calm" | "too-low" | "owed" | "back";
@@ -25,14 +32,9 @@ export type AgencyView = {
 const DAY = 86_400;
 
 export function agencyView(facts: AgencyFacts): AgencyView {
-  const { status, agentPaidAt, reserve, openTotal, own, lateGrace } = facts;
+  const { status, agentPaidAt, reserve, openTotal, own } = facts;
   const [ready, promised] = [shown(reserve), shown(openTotal)];
-  if (status === "OwedToAgent")
-    return {
-      state: "owed",
-      title: `The school owes you ${promised}.`,
-      text: `Your money paid the family. The school can pay it back without a fee ${lateGrace < DAY ? `for ${lengthOf(lateGrace)}` : `until ${dayOf(agentPaidAt + lateGrace)}`}.`,
-    };
+  if (status === "OwedToAgent") return owedToYou(facts);
   if (status === "Closed" && agentPaidAt > 0)
     return {
       state: "back",
@@ -56,6 +58,20 @@ export function agencyView(facts: AgencyFacts): AgencyView {
     state: "calm",
     title: "Your ready money covers every promise.",
     text: "If a visa is refused, the family is paid from it. The school then owes you the amount.",
+  };
+}
+
+function owedToYou({ agentPaidAt, openTotal, times, now }: AgencyFacts): AgencyView {
+  const { lateGrace, lateFeeBps } = times;
+  const debt = { amount: openTotal, agentPaidAt };
+  const until =
+    lateGrace < DAY ? `for ${lengthOf(lateGrace)}` : `until ${dayOf(agentPaidAt + lateGrace)}`;
+  return {
+    state: "owed",
+    title: `The school owes you ${shown(repayment(debt, times, now))}.`,
+    text: isLate(debt, times, now)
+      ? `Your money paid the family. The time without a fee is over, so ${lateFeeBps / 100} % is added to the ${shown(openTotal)}.`
+      : `Your money paid the family. The school can pay it back without a fee ${until}.`,
   };
 }
 

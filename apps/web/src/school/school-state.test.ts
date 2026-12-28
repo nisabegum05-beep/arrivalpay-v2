@@ -38,8 +38,8 @@ const CASES: [string, Partial<SchoolFacts>, string, string | undefined][] = [
   [
     "it is late",
     { promise: owed, now: PAID_AT + 8 * DAY },
-    "You owe the agency 25 and a fee.",
-    "Pay the agency",
+    "You owe the agency 25.25.",
+    "Pay the agency 25.25",
   ],
   [
     "it has paid the agency",
@@ -86,13 +86,30 @@ describe("what the school reads", () => {
 
   it("counts seconds when the time limits are short", () => {
     expect(view({ ...short, now: PAID_AT, clock: PAID_AT + 5 }).text).toMatch(/ends in 10 seconds/);
-    expect(view({ ...short, now: PAID_AT + 16 }).title).toBe("You owe the agency 25 and a fee.");
+    expect(view({ ...short, now: PAID_AT, clock: PAID_AT + 14 }).text).toMatch(
+      /ends in 1 second\./,
+    );
+    expect(view({ ...short, now: PAID_AT + 16 }).title).toBe("You owe the agency 25.25.");
+  });
+
+  it("says what is added when it is late, and to what", () => {
+    expect(view({ ...short, now: PAID_AT + 16 }).text).toMatch(/1 % is added to the 25\./);
+  });
+
+  it("counts what the school owes at this moment", () => {
+    const owes = (change: Partial<SchoolFacts>) => view(change).owes;
+    expect(owes({ promise: null })).toBe("0");
+    expect(owes({})).toBe("0");
+    expect(owes({ promise: { ...signed, status: "OwedToFamily" } })).toBe("25");
+    expect(owes({ promise: owed })).toBe("25");
+    expect(owes({ promise: owed, now: PAID_AT + 8 * DAY })).toBe("25.25");
+    expect(owes({ promise: { ...owed, status: "Closed" } })).toBe("0");
   });
 
   // The signature covers the exact sum, so a payment that runs after this moment would fail.
   it("offers no payment while the seconds run, because the sum changes when they end", () => {
     expect(view({ ...short, now: PAID_AT + 5 }).button).toBeUndefined();
-    expect(view({ ...short, now: PAID_AT + 16 }).button).toBe("Pay the agency");
+    expect(view({ ...short, now: PAID_AT + 16 }).button).toBe("Pay the agency 25.25");
   });
 
   it("is late when the chain says so, whatever the clock of this device says", () => {

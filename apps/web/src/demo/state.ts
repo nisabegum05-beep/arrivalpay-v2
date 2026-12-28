@@ -42,3 +42,14 @@ export const paidLinks = (state: Pick<DemoState, "log">): PaymentId[] =>
 export function hasHappened({ log }: Pick<DemoState, "log">, id: ActionId): boolean {
   return log.some((entry) => entry.id === id);
 }
+
+/** What the school paid the agency in all. Undefined when this tab did not see the payment. */
+export function repaidOf({ log }: Pick<DemoState, "log">): bigint | undefined {
+  const paid = log.find((entry) => entry.id === "repay")?.paid;
+  return paid === undefined ? undefined : BigInt(paid);
+}
+
+/** The confirmed transaction of an action. The tab still knows it after a reload. */
+export function proofOf({ log }: Pick<DemoState, "log">, id: ActionId): string | undefined {
+  return log.find((entry) => entry.id === id)?.hash;
+}

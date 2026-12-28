@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { hasShortTimes } from "../demo/examples.ts";
 import { familyFacts } from "../demo/facts.ts";
-import type { DemoState } from "../demo/state.ts";
+import { type DemoState, repaidOf } from "../demo/state.ts";
 import { familySteps } from "../family/family-state.ts";
 import { Proof } from "./Proof.tsx";
 import { Sentence } from "./Sentence.tsx";
@@ -30,7 +30,7 @@ export function RoleScreen(props: Props) {
   const { example, facts, log } = state;
   return (
     <div className="role">
-      <Steps steps={familySteps(familyFacts(facts!, example))} />
+      <Steps steps={familySteps(familyFacts(facts!, example), repaidOf(state))} />
       <div className="columns">
         <section className="main-card card" aria-label={label}>
           {hasShortTimes(example) && (

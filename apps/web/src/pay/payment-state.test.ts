@@ -37,6 +37,14 @@ describe("what the payer reads", () => {
     expect(paid.hash).toBe(HASH);
   });
 
+  // Two devices can still pay the same link at the same moment: docs/LIMITS.md.
+  it("says only what this page does after a payment", () => {
+    const before = view({ search: { state: "paid", hash: HASH, paidBy: "G" } });
+    const now = view({ action: { phase: "settled", hash: HASH } });
+    expect(before.text).toBe("Nothing more is needed. No second payment is offered.");
+    expect(now.text).toBe("The full amount is there. This link is not offered again.");
+  });
+
   it("offers no new payment while the result of one is not known", () => {
     const action = { phase: "unknown", hash: HASH, message: "Not confirmed yet." } as const;
     expect(view({ action })).toMatchObject({ state: "unknown", canPay: false });

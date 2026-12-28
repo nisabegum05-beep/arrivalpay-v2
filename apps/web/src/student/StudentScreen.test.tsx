@@ -39,6 +39,12 @@ describe("the screen of the student", () => {
     expect(then).toContain("phone shop");
   });
 
+  it("says what one link is for", () => {
+    expect(words(screen({ promise: approved }, { example: "approved" }))).toContain(
+      "until when it can be paid. It is for one payment.",
+    );
+  });
+
   it("marks what is paid with a word and its proof", () => {
     const html = screen({ promise: approved }, { example: "approved", log: [asked] });
     expect(html).toMatch(/<title>Paid<\/title>/);
