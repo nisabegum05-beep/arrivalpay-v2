@@ -52,7 +52,7 @@ function restrictImports(...patterns) {
 }
 
 export default defineConfig(
-  { ignores: ["**/node_modules/", "target/", "apps/web/dist/"] },
+  { ignores: ["**/node_modules/", "target/", "apps/web/dist/", ".vercel/"] },
   js.configs.recommended,
   {
     files: ["**/*.ts", "**/*.tsx"],
