@@ -39,6 +39,13 @@ export const HELD_BACK: Example[] = [
   },
 ];
 
+/** Why a school has a reason to take part: it answers for refunds that do not come. */
+export const SCHOOLS: Source = {
+  text: "A language school lost its place on the official list of approved courses after it failed to refund students whose visas were refused.",
+  source: "The Journal, 14 December 2026",
+  href: "https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/",
+};
+
 /** Why an agency has a reason to take part: missing refunds are its problem, too. */
 export const AGENCIES: Source = {
   text: "In 2026, three agencies in Mongolia reported that more than 250 young people were struggling to get refunds from six schools abroad.",

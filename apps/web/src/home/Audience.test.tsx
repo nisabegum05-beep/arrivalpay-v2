@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import facts from "../../../../docs/FACTS.md?raw";
 import { words } from "../testing/demo-state.ts";
 import { Audience } from "./Audience.tsx";
-import { AGENCIES, HELD_BACK, PAID_FIRST, QUOTE } from "./audience.ts";
+import { AGENCIES, HELD_BACK, PAID_FIRST, QUOTE, SCHOOLS } from "./audience.ts";
 
 const html = renderToStaticMarkup(<Audience />);
 const [band = "", note = ""] = html.split("<dialog");
@@ -52,6 +52,16 @@ describe("what the note reports", () => {
       expect(note).toContain(`href="${href}"`);
     },
   );
+
+  it("says about the school on the first page what the facts say", () => {
+    const what =
+      "official list of approved courses after it failed to refund students whose visas were refused";
+    const row = facts
+      .split("\n")
+      .find((line) => line.includes(`[${SCHOOLS.source}](${SCHOOLS.href})`));
+    expect(row).toContain(what);
+    expect(SCHOOLS.text).toContain(what);
+  });
 
   it("says of the quoted amount that it is what the student had paid", () => {
     expect(QUOTE.from).toMatch(/^A student who paid €2,540 /);

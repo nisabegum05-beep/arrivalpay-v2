@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { words } from "../testing/demo-state.ts";
-import { AGENCIES } from "./audience.ts";
+import { AGENCIES, SCHOOLS } from "./audience.ts";
 import Home from "./Home.tsx";
 import { REAL_LISTS } from "./proofs.ts";
 import { GOAL, PROBLEM, SOLUTION } from "./words.ts";
@@ -60,12 +60,19 @@ describe("the first page", () => {
     expect(part("who-gains")).toContain('class="doodle thumbs-up"');
   });
 
-  it("says next to the agency why it takes part, with the report", () => {
-    const html = renderToStaticMarkup(<Home />);
-    const agency = html.slice(html.indexOf("The agency <em>"));
-    const item = agency.slice(0, agency.indexOf("</li>"));
-    expect(words(item)).toContain(AGENCIES.text);
-    expect(item).toContain(`href="${AGENCIES.href}"`);
+  it.each([
+    ["The agency", AGENCIES],
+    ["The school", SCHOOLS],
+  ])("says next to %s why it takes part, with the report", (name, report) => {
+    const item = cardOf(name);
+    expect(words(item)).toContain(report.text);
+    expect(item).toContain(`href="${report.href}"`);
+  });
+
+  it("says what the school gains after a refusal, and does not promise it a place on a list", () => {
+    const own = words(cardOf("The school")).replace(SCHOOLS.text, "");
+    expect(own).toContain("ready money can refund the family before the school pays");
+    expect(own).not.toMatch(/\blist\b/);
   });
 
   it("shows the real lists of both example countries below the transactions of the demo", () => {
@@ -137,3 +144,10 @@ describe("the first page", () => {
       expect(html).toMatch(new RegExp(`data-(example|start)="${id}"`));
   });
 });
+
+/** The card of one side in "What each side gets". */
+function cardOf(name: string) {
+  const html = renderToStaticMarkup(<Home />);
+  const card = html.slice(html.indexOf(`${name} <em>`));
+  return card.slice(0, card.indexOf("</li>"));
+}

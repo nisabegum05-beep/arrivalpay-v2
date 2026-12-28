@@ -3,7 +3,7 @@ import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { Mouse } from "../drawings/Mouse.tsx";
 import { SchoolHouse } from "../drawings/SchoolHouse.tsx";
 import { NewTabLink } from "../ui/NewTabLink.tsx";
-import { AGENCIES, type Source } from "./audience.ts";
+import { AGENCIES, SCHOOLS, type Source } from "./audience.ts";
 import { Underlined } from "./Underlined.tsx";
 import "./who-gains.css";
 
@@ -26,7 +26,8 @@ const PEOPLE: Side[] = [
   {
     name: "The school",
     gain: "ties up no money",
-    text: "Its signed promise gives families a reason to trust it.",
+    text: "Its signed promise gives families a reason to trust it. After a refusal, the agency's ready money can refund the family before the school pays.",
+    report: SCHOOLS,
     drawing: <SchoolHouse hasPen={false} />,
   },
   {
