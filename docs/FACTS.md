@@ -91,7 +91,7 @@ The first seven need only Node 24 or newer and Git. The README names the tools f
 | `npm run demo`                                       | Four refund examples, first days and a swap                                                            | `RESULT: every example ended as it should.` | 27 Dec 2026 |
 | `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                             | See [Official lists](#official-lists)       | 27 Dec 2026 |
 | `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland) | `row: yes / changed row: no`                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 855 tests passed                            | 28 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                           | 859 tests passed                            | 28 Dec 2026 |
 | `npm run web:build`                                  | Builds the website into `apps/web/dist`                                                                | `✓ built`                                   | 28 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                     | `No secret keys found.`                     | 28 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                              | 93 tests passed                             | 28 Dec 2026 |
@@ -166,12 +166,13 @@ three.
 From one run of `npm run demo`. The same run made every link under
 [Transactions of the demo](#transactions-of-the-demo).
 
-| What                                                         | Measured | Evidence                       | When               |
-| ------------------------------------------------------------ | -------- | ------------------------------ | ------------------ |
-| From the second confirmation to the family having the money  | 5.7 s    | Printed at the end of the demo | 27 Dec 2026, 21:02 |
-| From the start of the command to the family having the money | 46.8 s   | Printed at the end of the demo | 27 Dec 2026, 21:02 |
-| From the refund to its use at a new school                   | 15.2 s   | Printed at the end of the demo | 27 Dec 2026, 21:02 |
-| The whole demo                                               | 106.7 s  | Printed at the end of the demo | 27 Dec 2026, 21:02 |
+| What                                                                | Measured | Evidence                                                                     | When               |
+| ------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------- | ------------------ |
+| From the second confirmation to the family having the money         | 5.7 s    | Printed at the end of the demo                                               | 27 Dec 2026, 21:02 |
+| From the start of the command to the family having the money        | 46.8 s   | Printed at the end of the demo                                               | 27 Dec 2026, 21:02 |
+| From the refund to its use at a new school                          | 15.2 s   | Printed at the end of the demo                                               | 27 Dec 2026, 21:02 |
+| From the family's money to the ticket that the student pays with it | 5 s      | Times of the two transactions under "First days": one ledger after the other | 27 Dec 2026, 21:03 |
+| The whole demo                                                      | 106.7 s  | Printed at the end of the demo                                               | 27 Dec 2026, 21:02 |
 
 The other runs of that day, with nothing else running on the computer, took 3.5 to 5.9 seconds after the
 second confirmation, 44 to 54 seconds from the start, 8 to 16 seconds from the refund to the new school,
@@ -301,14 +302,15 @@ Pay, the search for a payment, and a swap with its minimum.
 
 Outside the demo:
 
-| What                                                                                                          | Evidence                                                                                                                   | When               |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| The family closes a promise that was paid elsewhere (`release`)                                               | [Transaction](https://stellar.expert/explorer/testnet/tx/1e4e0e749e0dbad19a0bdebb430b6a550fc38c2da10f35fc50d68b6691e19391) | 27 Dec 2026, 17:21 |
-| Money to a student without a request (`sendToStudent`)                                                        | [Transaction](https://stellar.expert/explorer/testnet/tx/77677afba3968c6cb663241e9328818a2dd11cf5c6b394af8ff1b12b06d53193) | 27 Dec 2026, 18:26 |
-| A new trustline through the session of the account (`prepareTrustline`)                                       | [Transaction](https://stellar.expert/explorer/testnet/tx/fd4116ea4f1d3526bd54f37940b3cf59529ad1b5a472b1a35bbf3a8b3d79fc72) | 27 Dec 2026, 19:27 |
-| Renewing a stored list with the command in [CONTRACT.md](CONTRACT.md)                                         | [Transaction](https://stellar.expert/explorer/testnet/tx/9636ee043025a5003052a8017ee89bc1502a5e425ae07143494dc7df18941733) | 27 Dec 2026, 17:02 |
-| A repayment that was signed just before the late fee began, and ran just after: it failed, and no money moved | [Transaction](https://stellar.expert/explorer/testnet/tx/c1e5bf3e98b0bfa360e0a6fc10c72a6aceec9a2d2f9f56e678fbd300f5dad794) | 28 Dec 2026, 06:59 |
-| A row of a real list, checked on chain and not sent                                                           | `npm run check:onchain`                                                                                                    | 27 Dec 2026        |
+| What                                                                                                                | Evidence                                                                                                                                                                                                                                         | When               |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| The family closes a promise that was paid elsewhere (`release`)                                                     | [Transaction](https://stellar.expert/explorer/testnet/tx/1e4e0e749e0dbad19a0bdebb430b6a550fc38c2da10f35fc50d68b6691e19391)                                                                                                                       | 27 Dec 2026, 17:21 |
+| Money to a student without a request (`sendToStudent`)                                                              | [Transaction](https://stellar.expert/explorer/testnet/tx/77677afba3968c6cb663241e9328818a2dd11cf5c6b394af8ff1b12b06d53193)                                                                                                                       | 27 Dec 2026, 18:26 |
+| A student pays two links of the demo merchants in Prague: 15 for a first night (`housing`) and 3 for lunch (`food`) | [First night](https://stellar.expert/explorer/testnet/tx/70419e9a40195338c9b053b193d182250711082d3de0e79e8177ebd5be6c9835), [lunch](https://stellar.expert/explorer/testnet/tx/1ac79a976d499b1256581fe3c23305007bb5dc77ace7fa495354e5d0ef519f19) | 28 Dec 2026, 15:09 |
+| A new trustline through the session of the account (`prepareTrustline`)                                             | [Transaction](https://stellar.expert/explorer/testnet/tx/fd4116ea4f1d3526bd54f37940b3cf59529ad1b5a472b1a35bbf3a8b3d79fc72)                                                                                                                       | 27 Dec 2026, 19:27 |
+| Renewing a stored list with the command in [CONTRACT.md](CONTRACT.md)                                               | [Transaction](https://stellar.expert/explorer/testnet/tx/9636ee043025a5003052a8017ee89bc1502a5e425ae07143494dc7df18941733)                                                                                                                       | 27 Dec 2026, 17:02 |
+| A repayment that was signed just before the late fee began, and ran just after: it failed, and no money moved       | [Transaction](https://stellar.expert/explorer/testnet/tx/c1e5bf3e98b0bfa360e0a6fc10c72a6aceec9a2d2f9f56e678fbd300f5dad794)                                                                                                                       | 28 Dec 2026, 06:59 |
+| A row of a real list, checked on chain and not sent                                                                 | `npm run check:onchain`                                                                                                                                                                                                                          | 27 Dec 2026        |
 
 ## Tested only with a stand-in network
 

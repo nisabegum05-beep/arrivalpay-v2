@@ -73,6 +73,9 @@ the contract. `docs/ORIGIN.md` lists the files that come from the earlier Arriva
 `docs/ARCHITECTURE.md` has the layers and the way of a refusal, `docs/EXTENDING.md` the recipes, and
 `docs/LIMITS.md` what the product does not do.
 
+`README.md` is the presentation of the product. `docs/images` has its pictures, made from the drawings and the
+screens of the website. `scripts/readme.test.ts` checks its links, commands and numbers.
+
 `docs/FACTS.md` is the single source of numbers, links and function lists for the README and the website.
 Every row has its evidence and its day. Never write an estimate as a measurement.
 
@@ -81,6 +84,8 @@ Every row has its evidence and its day. Never write an estimate as a measurement
 - Amounts are `bigint` in the smallest unit (1 = 10,000,000). No floating point for money.
 - Comments explain why, not what. Numbers and durations have a name.
 - Add a dependency only when it is used, with an exact version.
+- Publish the website from a clean copy of a commit, never from the working folder: `vercel build --prod`, then
+  `vercel deploy --prebuilt --prod`.
 - `hashing.rs` and `packages/core/src/format/hashing.ts` must give the same bytes. If a shared
   vector does not match, fix the code and never the vector.
 - Write the test first. Do not change an expected result to make a test pass.
@@ -134,6 +139,8 @@ Errors name the position of a row, never its number. Tests use made-up numbers o
 - The students move abroad for language school, high school or university. Longer lists of schools confuse.
 - Ireland and Czechia are only examples. No title, text or command presents the product as made for one
   country: first say what happens, then name the country as an example, and show both.
+- In the README, what is next stands only in "Where this goes next" and what is an example only in "About this
+  demo". Everything else in it works today and has its proof.
 - About new countries say only: "Any country whose visa office publishes its decisions can be added." Never
   say that it works everywhere.
 - The first days are where we are going, not a second product: after a refusal the next application, after

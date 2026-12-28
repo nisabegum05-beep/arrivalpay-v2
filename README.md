@@ -1,39 +1,245 @@
-# ArrivalPay
+<p align="center">
+  <a href="https://arrivalpay.vercel.app"><img src="apps/web/public/logo.svg" width="112" alt="ArrivalPay, open the app"></a>
+</p>
 
-Families pay a school before they know if the visa will be approved. If it is refused, many don't know
-what they will get back, or when. One student reported a refusal to a school in Ireland in June 2025. By
-April 2026, the €2,810 refund still hadn't arrived
-([RTÉ, 22 April 2026](https://www.rte.ie/news/2026/0422/1569450-english-language-schools)).
+<h1 align="center">ArrivalPay</h1>
 
-With ArrivalPay, the school signs its refund promise up front. If the visa is refused, the family is paid
-from money the education agency keeps ready, as long as it covers the refund. The school then owes the
-agency.
+<h3 align="center"><em>Visa refused. Family refunded.</em></h3>
 
-We start with refused visas. Our goal is to make money safer for students moving abroad for language
-school, high school or university, from the first payment to their first days in a new city.
-See [what works today and what is next](docs/FACTS.md#product-story). Ireland and Czechia are two examples.
+<p align="center">
+  One student paid <strong>€2,540</strong> to a language school. That is eight months of work, the student told <a href="https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/">RTÉ</a>.<br>
+  The visa was refused in January 2025. In May 2026, <strong>€2,177</strong> still hadn't come back.
+</p>
 
-The demo needs only Node 24+ and an internet connection. It makes its own test accounts, keeps
-their keys in memory and uses made-up people, lists and test money.
+<p align="center">
+  <strong>ArrivalPay is for this moment.</strong> When a student's visa is refused, their family gets the refund the school promised, paid from money the education agency keeps ready. The school then owes the agency.
+</p>
+
+<p align="center">
+  Built for language schools, private high schools and universities around the world, and the families who pay them.
+</p>
+
+<p align="center">
+  <a href="https://arrivalpay.vercel.app"><img src="docs/images/open-the-app.svg" height="48" alt="Open the app"></a>
+  <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7"><img src="docs/images/live-on-stellar-testnet.svg" height="48" alt="Live on Stellar testnet"></a>
+</p>
+
+**Try it now**
+
+- **With your own wallet:** [open the app](https://arrivalpay.vercel.app) and press `Use your own wallet`
+- **Without a wallet:** open the app and press `Start demo`
+- **In a terminal:** `npm ci && npm run demo`
+
+<p align="center">
+  <img src="docs/images/refund.gif" width="520" alt="The school has signed that it owes the family 25 if the visa is refused. The visa is refused, the family presses Get my refund, and 0 becomes 25.">
+</p>
+
+<p align="center">
+  <sub>A real refund on the family's screen. The wait of 7 seconds is shortened.</sub><br>
+  On chain: <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7">a refund of 25</a> · <a href="https://stellar.expert/explorer/testnet/contract/CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2">the contract that paid it</a>
+</p>
+
+## What families go through
+
+Families pay a school before they know if the visa will be approved. If it is refused, many don't know what they will get back, or when. These are real cases from the news and official pages:
+
+| Where                        | What happened                                                                                                                    | Source                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Language course, South Korea | All 170 admitted students were refused the visa. The college had already spent about half of the fees                            | [Korea Herald](https://www.koreaherald.com/article/10792665)                                     |
+| Language schools, Ireland    | Three agencies in Mongolia said that more than 250 young people were struggling to get back up to €3,100 each                    | [RTÉ](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)             |
+| Language school, Ireland     | It lost its place on the official list of approved courses after it failed to refund students whose visas were refused           | [The Journal](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/)           |
+| Colleges, Czechia            | The Indian embassy in Prague received several complaints that fees were not refunded after a refused visa                        | [Embassy of India](https://www.eoiprague.gov.in/page/advisory-for-indian-students/)              |
+| University, UK               | A student said that the university kept an £8,000 deposit after the visa was refused                                             | [PIE News](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits) |
+| Private high school, UK      | The family pays a full term before it gets the visa papers. After a refusal, the school keeps a deposit and a fee, £2,500 in all | [Its fee page](https://northlondongrammar.com/school-fees/)                                      |
+
+<details>
+<summary>More cases</summary>
+
+- **South Korea:** The college with the 170 refused students told some of them to wait for the refund until late August ([The Korea Herald, June 2026](https://www.koreaherald.com/article/10792665)).
+- **Ireland:** The school that lost its place on the list has since gone into liquidation ([The Journal, December 2026](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/)).
+- **Ireland:** A student from Colombia paid €2,810 and told the school about the refusal in June 2025. On 22 April 2026 the refund had not arrived. The school said that it had been sent ([RTÉ, April 2026](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/)).
+- **Ireland:** A student organisation counted 30 cases at ten schools, about €60,000 in all ([same report](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/)).
+- **Ireland:** Five young people from Togo said that they were waiting for refunds. One of them was owed €1,950 ([RTÉ, May 2026](https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/)).
+- **United Kingdom:** One university asks for a deposit of at least £4,000 before it issues the visa papers, and its policy is not to refund it after a refusal ([The PIE News, May 2026](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
+- **United Kingdom:** Some students said that they had not been told the refund rule ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
+- **United Kingdom:** Several agents each reported 50 to 100 open disputes after failed visa interviews ([same report](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)).
+- **South Korea:** About 400 foreign students of one university waited for refunds of 2.8 billion won in all ([The Korea Herald, October 2026](https://www.koreaherald.com/article/10895948)).
+- **Australia:** The student ombudsman found that a college knew its refund duties and chose not to follow them ([The Koala News, September 2026](https://thekoalanews.com/nso-puts-providers-on-notice-over-unfair-refund-practices/)).
+- **France:** Applicants wrote on a forum that they had waited 7 and 8 months for a refund from a private college ([Survive France](https://www.survivefrance.com/t/need-help-university-refund-issue-in-france/59506)).
+
+</details>
+
+A rule alone did not bring the money back. In Ireland, schools must keep these fees in an escrow account, money set aside until the visa answer, and refund them within 20 working days. One school told [RTÉ](https://www.rte.ie/news/education/2026/0422/1569450-english-language-schools/) that it has such an account. Its student had reported the refusal in June 2025 and was still waiting for the money on 22 April 2026, although the school said that it had been sent.
+
+Before paying, a family cannot be sure what it will get back. After a refusal, all it can do is wait. A signed promise answers the first, and ready money answers the second. ArrivalPay starts with a school that signs its refund promise before the visa answer.
+
+## The money flow
+
+One refused visa. Three payments. The family is paid before the school is asked to pay.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/money-flow-dark.svg">
+    <img src="docs/images/money-flow-light.svg" width="720" alt="The agency keeps money ready and pays the family 25 after a refusal, so the family goes from 0 to 25. The school, which signed the promise, repays the agency 25. The family pays an application fee of 5 to a new school and tries again.">
+  </picture>
+</p>
+
+- **Visa approved?** No refund moves, and the student's First days begin.
+- **Ready money running short?** The debt stays on record, and once the agency adds funds, the family can collect it.
+
+## How ArrivalPay changes that
+
+With ArrivalPay, the school promises the refund before the visa answer, and the family doesn't wait for the school to pay it.
+
+1. **The school signs.** Its promise says how much it owes if the visa is refused. It doesn't lock any money.
+2. **Two checkers confirm the list.** The visa office publishes its decisions as a list. No money moves until two of three checkers confirm the same one.
+3. **The family gets its refund.** Its row in the list proves the refusal. The full refund, which means the whole amount the school promised, comes from the agency's ready money, as long as the ready money covers it.
+4. **The school repays the agency.** It has seven days without a fee. After that, 1% is added.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/ready-money-dark.svg">
+    <img src="docs/images/ready-money-light.svg" width="640" alt="The agency keeps 100 ready. After the refusal, 25 goes to the family and 75 stays ready. The school repays 25, and 100 is ready again. The family had its money 5.7 seconds after the second check.">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>Measured on Stellar testnet on 27 December 2026, from <a href="https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a">the second check</a> to <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7">the refund</a>.</sub>
+</p>
+
+## Who gains what
+
+ArrivalPay is for education agencies, the schools they work with, and the families who pay those schools in advance.
+
+|                                                                    | Today                                                                                                                                                                                                                                | With ArrivalPay                                                                                                                 |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/images/family.svg" width="56" alt=""><br>**Family** | Pays before the visa answer. After a refusal, it waits for the school                                                                                                                                                                | Knows its refund before the visa answer. After a refusal, it is paid from ready money and can apply again                       |
+| <img src="docs/images/school.svg" width="56" alt=""><br>**School** | Asks families to pay while the visa is uncertain. If refunds come late, it can lose its place on the official list of approved courses, as [one school did](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/) | Gives families a signed promise and ties up no money. After a refusal, ready money can refund the family before the school pays |
+| <img src="docs/images/agency.svg" width="56" alt=""><br>**Agency** | Has refused students whose money is stuck at a school                                                                                                                                                                                | Refunds the student and keeps them for the next application. The school owes it the amount                                      |
+
+The agency stays in control of its ready money. It sets how much each school may promise, and with 21 days' notice it can take money back.
+
+## Try it yourself
+
+Follow a refund yourself: with your own wallet, without one, or in a terminal. Every step is a real transaction on Stellar testnet.
+
+- **With your own wallet:** press `Use your own wallet` in [the app](https://arrivalpay.vercel.app) and connect Varial, formerly Freighter. You sign for the family.
+- **Without a wallet:** press `Start demo` and play every role. Preparing takes about half a minute.
+- **In a terminal:** `npm ci && npm run demo` takes about two minutes and reports `RESULT: every example ended as it should.`
+
+One refund, from the promise to the next application:
+
+| What happened                      | Proof                                                                                                                      |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| The school signs its promise of 25 | [`5d837ead…`](https://stellar.expert/explorer/testnet/tx/5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f) |
+| A second checker confirms the list | [`c8ab53ef…`](https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a) |
+| The family gets 25                 | [`25c9c29f…`](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7) |
+| The school repays the agency 25    | [`244a6c7a…`](https://stellar.expert/explorer/testnet/tx/244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91) |
+| The family pays 5 to a new school  | [`a5710867…`](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738) |
+
+The contract, the program on Stellar that paid this refund: [`CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2`](https://stellar.expert/explorer/testnet/contract/CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2)
+
+## After the visa: First days
+
+**A new country, with Stellar.** After the decision, the same money pays for what comes next. A payment link says who gets how much, and what for.
+
+| In the new country                                                                                           | What was paid                                        | On chain                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/images/family-money.svg" width="44" align="absmiddle" alt="">&nbsp; **Money from the family** | The full amount arrives                              | [15](https://stellar.expert/explorer/testnet/tx/27ddca861a67b3bec080e0a8947727929e398ca668600ce0c3a5ef9520dfa723) |
+| <img src="docs/images/transport.svg" width="44" align="absmiddle" alt="">&nbsp; **Transport**                | A monthly ticket, 5 seconds later                    | [6](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625)  |
+| <img src="docs/images/sim.svg" width="44" align="absmiddle" alt="">&nbsp; **SIM&nbsp;card**                  | 30 days of data                                      | [4](https://stellar.expert/explorer/testnet/tx/e49c4460c1c1eec2816ed56521c47468f6920318f303571c7f47eee63d0df1ca)  |
+| <img src="docs/images/housing.svg" width="44" align="absmiddle" alt="">&nbsp; **Housing**                    | The first night                                      | [15](https://stellar.expert/explorer/testnet/tx/70419e9a40195338c9b053b193d182250711082d3de0e79e8177ebd5be6c9835) |
+| <img src="docs/images/food.svg" width="44" align="absmiddle" alt="">&nbsp; **Food**                          | Lunch                                                | [3](https://stellar.expert/explorer/testnet/tx/1ac79a976d499b1256581fe3c23305007bb5dc77ace7fa495354e5d0ef519f19)  |
+| <img src="docs/images/school.svg" width="44" align="absmiddle" alt="">&nbsp; **A&nbsp;new&nbsp;school**      | After a refusal, the application fee from the refund | [5](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738)  |
+
+<p align="center">
+  <img src="docs/images/first-days.png" width="480" alt="The student's page says: You have arrived. 15 from the family, 6 for a monthly ticket and 4 for a SIM card are stamped as paid, and the student has 5 left.">
+</p>
+
+<p align="center">
+  <sub>The student's page on the live site, after three payments.</sub>
+</p>
+
+## What's new, and why Stellar
+
+The school locks no money; it only signs its promise. The decision that the visa office publishes opens the payment, and the family gets its refund from the agency's ready money without waiting for the school.
+
+Why it runs on Stellar:
+
+- **Fast and cheap:** the refund came 5.7 seconds after the second check, for a network fee of 0.0023 XLM, Stellar's own currency. A first-days payment costs 0.00001 XLM.
+- **One record for everyone:** school, family and agency see the same promise and the same ready money, even from three countries.
+- **Money kept for the family:** once a refusal is proven, the agency can't withdraw what the family is owed ([rule](contracts/arrivalpay/src/reserve.rs), [test](contracts/arrivalpay/src/test/withdrawals.rs)).
+- **One kind of money:** it pays the refund, the next application and the first tram ticket.
+
+## Built and working
+
+Everything here works today, and every row has its proof.
+
+| Works today                                                                             | Where to see it                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A refused visa opens the family's refund                                                | [25 paid](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7)                                                                                                                                                                                                                                           |
+| When ready money runs short, the debt is recorded, then paid once the agency adds funds | [Recorded](https://stellar.expert/explorer/testnet/tx/79a43f6f7d9db6d9ed9af21284cbcc172a4d6cf39a88689e9d7750e38586e870), then [paid](https://stellar.expert/explorer/testnet/tx/ef9582397e148bb5e028dd120a47ccef732028d99f55cfdd8c45dd17fc2630a6)                                                                                                                |
+| A school that repays late adds 1%                                                       | [25.25 repaid](https://stellar.expert/explorer/testnet/tx/a142d481827aedd1b82f13ad6cb8a6d9a7073d25240091601ad7ca45c4296e27)                                                                                                                                                                                                                                      |
+| Real decision lists are read and checked                                                | Embassy of Ireland, Ankara: [first](https://stellar.expert/explorer/testnet/tx/905ba062bb8a412284d1787e66f4297f5e4e5d936305a6ba544c50bf583d698e) and [second check](https://stellar.expert/explorer/testnet/tx/1f635191b1815f12250b9091d6f201e7ffef8ec43f2caa8c4dc8849db8a56b27)<br>Czech consulate, Los Angeles: `npm run list:check -- --source cz-losangeles` |
+| Pressing `Pay` twice makes one payment                                                  | [The only payment](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625)                                                                                                                                                                                                                                  |
+| A browser wallet signs for the family                                                   | [Signed with Varial](https://stellar.expert/explorer/testnet/tx/7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b)                                                                                                                                                                                                                                |
+| 859 TypeScript and 93 contract tests pass                                               | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
+
+This repository was started on 27 December 2026, during Full Orbit. Some files come from an earlier project, ArrivalPAY. Everything else is new. Full list: [docs/ORIGIN.md](docs/ORIGIN.md)
+
+## Where this goes next
+
+**Planned:** ArrivalPay will grow country by country. Each step starts from something that works today.
+
+- **New countries** will need a settings file and a list reader. The same contract code has already [paid a refund](https://stellar.expert/explorer/testnet/tx/e5fc2a97df5f69af9408134a24ead02f5e5acafd05fcb8fdd7e2d5e1ca080a5f) using the decision list of a made-up third country.
+- **More schools** will join through agencies, which already set a limit for each school.
+- **Fees in instalments** will build on payment links, which already carry an amount and a purpose.
+- **Loading and withdrawing local money** will follow. XLM can already [be changed](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) into the test dollar.
+- Next, we want to **try it with agencies** on the live site, where every step already runs.
+
+Ireland and Czechia are our two examples. Any country whose visa office publishes its decisions can be added. First-days payments don't depend on the country. How to add a country: [docs/EXTENDING.md](docs/EXTENDING.md)
+
+## How to run
+
+You need Git and Node 24 or newer. No environment variables needed.
 
 ```sh
+git clone https://github.com/nisabegum05-beep/arrivalpay-v2.git
+cd arrivalpay-v2
 npm ci
-npm run web                     # the website on this computer: http://localhost:5173
-npm run demo                    # refunds and first payments on Stellar Testnet, about two minutes
-npm run check:onchain           # one row of a real list, checked against the contract (example: Ireland)
-npm run list:check -- --source cz-losangeles   # a real list on three web pages (example: Czechia)
+npm run demo    # the whole demo on Stellar testnet, in one command
+npm run web     # the website on your computer: http://localhost:5173
+npm run check   # format, lint, types and TypeScript tests
 ```
 
-For work on the code, also install Rust through rustup and Stellar CLI 30.0.1:
+The contract also needs Rust, through rustup, and Stellar CLI 30.0.1:
 
 ```sh
-npm run check                   # format, lint, types, TypeScript tests
-npm run scan:secrets
-npm run list:check              # check an official visa decision list
-cargo test --locked             # contract tests
-stellar contract build --locked # contract Wasm
-npm run setup:testnet           # after a Testnet reset: new lasting contract
+cargo test --locked               # contract tests
+stellar contract build --locked   # the contract as Wasm
 ```
 
-`config/deployments.testnet.json` holds the public addresses of the lasting contract. The keys that
-`setup:testnet` makes are saved outside the repository, in `~/.arrivalpay-keys/`.
+<details>
+<summary>Folders</summary>
+
+| Folder                 | What is inside                                     |
+| ---------------------- | -------------------------------------------------- |
+| `contracts/arrivalpay` | The contract, written in Rust with Soroban         |
+| `packages/core`        | Lists, proofs and payment links, without a network |
+| `packages/stellar`     | Everything that talks to Stellar                   |
+| `packages/test-world`  | Test accounts, test money and made-up lists        |
+| `apps/web`             | The website                                        |
+| `scripts`              | The commands                                       |
+| `docs`                 | Architecture, contract, facts and limits           |
+
+</details>
+
+More: [how it is built](docs/ARCHITECTURE.md), [the contract](docs/CONTRACT.md), [every number with its evidence](docs/FACTS.md)
+
+## About this demo
+
+ArrivalPay runs on Stellar testnet with test money. Our test accounts play the schools, the agency, the checkers and the sellers. The refunds in this demo use example visa lists. We also read the real public lists, but no payment depends on them. The people and the exchange rate are examples, and the late repayment uses short time limits. All limits: [docs/LIMITS.md](docs/LIMITS.md)
+
+## License
+
+[MIT](LICENSE). Font: Figtree, SIL Open Font License. Map: Natural Earth, public domain.
