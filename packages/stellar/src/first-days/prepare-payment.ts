@@ -33,8 +33,10 @@ export async function preparePayment(
   const { from, to, amount, asset } = payment;
   if (from === to) throw recipientError("You cannot pay yourself. Switch to another account.");
   const [sender, recipient, fee] = await Promise.all([
-    loadOwnAccount(from),
-    loadExisting(to, () => recipientError("The recipient account does not exist on Testnet yet.")),
+    loadOwnAccount(from, asset),
+    loadExisting(to, asset, () =>
+      recipientError("The recipient account does not exist on Testnet yet."),
+    ),
     horizon.fetchBaseFee().catch((error: unknown) => {
       throw safeError(error);
     }),

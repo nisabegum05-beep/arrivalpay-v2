@@ -5,6 +5,7 @@ import { horizon } from "../network/horizon.ts";
 import type { PreparedInvocation } from "../network/invocations.ts";
 import { network } from "../network/testnet.ts";
 import { transactionHash } from "../network/transactions.ts";
+import { accountRecord } from "./account-record.ts";
 import { assertAddress, readAccount } from "./account.ts";
 
 /** Ready to sign, for `SigningSession.send`. */
@@ -79,7 +80,7 @@ export async function prepareTrustline(
   assertAddress(address);
   try {
     const [account, ledgers, fee] = await Promise.all([
-      horizon.loadAccount(address),
+      accountRecord(address, asset),
       horizon.ledgers().order("desc").limit(1).call(),
       horizon.fetchBaseFee(),
     ]);

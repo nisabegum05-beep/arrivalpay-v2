@@ -73,7 +73,7 @@ async function readMarket(address: string, send: bigint, asset: IssuedAsset) {
   const ledger = await newestLedger();
   const wanted = new Asset(asset.code, asset.issuer);
   const [account, fee, paths] = await Promise.all([
-    loadOwnAccount(address),
+    loadOwnAccount(address, asset),
     horizon.fetchBaseFee().catch(failSafely),
     horizon.strictSendPaths(Asset.native(), formatAmount(send), [wanted]).call().catch(failSafely),
   ]);

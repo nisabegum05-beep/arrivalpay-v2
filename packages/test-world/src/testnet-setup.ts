@@ -129,7 +129,7 @@ export async function offerAsset(
   });
   return new SigningSession(keypairSigner(issuer)).send(async () => {
     const ledger = await newestLedger();
-    const account = await loadOwnAccount(issuer.publicKey());
+    const account = await loadOwnAccount(issuer.publicKey(), asset);
     return prepareClassic("offer", account, operation, { fee: Number(FEE_PER_OPERATION), ledger });
   });
 }

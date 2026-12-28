@@ -1,8 +1,10 @@
 import { Account, MuxedAccount } from "@stellar/stellar-sdk";
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
+import { ledgerAccount, ledgerTrustline } from "../../test/fixtures/ledger-entries.ts";
 import { AGENT, CONTRACT, FAMILY, SCHOOL, TOKEN } from "../../test/fixtures/refund.ts";
 import { accountFixture, assetFixture, TEST_ASSET } from "../../test/fixtures/stellar-account.ts";
 import { horizon } from "../network/horizon.ts";
+import { sorobanServer } from "../network/rpc.ts";
 import { checkFamilyAccount } from "./family-account.ts";
 
 const school = SCHOOL.publicKey();
@@ -49,8 +51,16 @@ describe("the account that will receive a refund", () => {
     await expect(check(FAMILY)).rejects.toThrow(/does not exist/);
   });
 
+  it("is still accepted while only Horizon has an outage", async () => {
+    loadAccount.mockRejectedValue({ response: { status: 500 } });
+    const entries = [ledgerAccount(FAMILY), ledgerTrustline(FAMILY)];
+    vi.spyOn(sorobanServer, "getLedgerEntries").mockResolvedValue({ entries } as never);
+    await expect(check(FAMILY)).resolves.toBeUndefined();
+  });
+
   it("is not called missing when the network fails", async () => {
     loadAccount.mockRejectedValue(new TypeError("fetch failed"));
+    vi.spyOn(sorobanServer, "getLedgerEntries").mockRejectedValue(new TypeError("fetch failed"));
     await expect(check(FAMILY)).rejects.toThrow(/Could not reach/);
   });
 

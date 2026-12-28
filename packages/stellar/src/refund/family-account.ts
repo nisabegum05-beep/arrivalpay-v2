@@ -1,9 +1,9 @@
 import { type IssuedAsset } from "@arrivalpay/core";
 import { type Horizon, StrKey } from "@stellar/stellar-sdk";
+import { accountRecord } from "../accounts/account-record.ts";
 import { findAssetBalance, receivingRoom } from "../accounts/account.ts";
 import { SorobanError } from "../errors/contract-error.ts";
 import { httpStatus, safeError } from "../errors/stellar-error.ts";
-import { horizon } from "../network/horizon.ts";
 
 export type FamilyRules = {
   contract: string;
@@ -23,7 +23,7 @@ const MEMO_REQUIRED = "MQ==";
  */
 export async function checkFamilyAccount(family: string, rules: FamilyRules): Promise<void> {
   checkAddress(family, rules);
-  const account = await loadFamily(family);
+  const account = await loadFamily(family, rules.asset);
   const held = findAssetBalance(account, rules.asset);
   if (account.data_attr?.["config.memo_required"] === MEMO_REQUIRED)
     throw wrong(
@@ -49,9 +49,9 @@ function checkAddress(family: string, { contract, school, agent, token, asset }:
   if (same) throw wrong(`is the account of the ${same[0]}.`);
 }
 
-async function loadFamily(family: string): Promise<Horizon.AccountResponse> {
+async function loadFamily(family: string, asset: IssuedAsset): Promise<Horizon.AccountResponse> {
   try {
-    return await horizon.loadAccount(family);
+    return await accountRecord(family, asset);
   } catch (error) {
     if (httpStatus(error) === 404) throw wrong("does not exist on Testnet yet.");
     throw safeError(error);

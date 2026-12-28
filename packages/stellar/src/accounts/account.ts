@@ -1,7 +1,7 @@
 import { StrKey, type Horizon } from "@stellar/stellar-sdk";
 import { type IssuedAsset, parseAmount } from "@arrivalpay/core";
 import { httpStatus, safeError, StellarError } from "../errors/stellar-error.ts";
-import { horizon } from "../network/horizon.ts";
+import { accountRecord } from "./account-record.ts";
 
 export type AccountSnapshot = {
   address: string;
@@ -82,7 +82,7 @@ export async function loadAccount(
 ): Promise<AccountSnapshot | null> {
   assertAddress(address);
   try {
-    const account = await horizon.loadAccount(address);
+    const account = await accountRecord(address, asset);
     if (account.account_id !== address)
       throw new StellarError(
         "INVALID_RESPONSE",
@@ -98,18 +98,23 @@ export async function loadAccount(
 /** Loads an account that must exist. `missing` says what to do if it does not. */
 export async function loadExisting(
   address: string,
+  asset: IssuedAsset,
   missing: () => Error,
 ): Promise<Horizon.AccountResponse> {
   try {
-    return await horizon.loadAccount(address);
+    return await accountRecord(address, asset);
   } catch (error) {
     throw httpStatus(error) === 404 ? missing() : safeError(error);
   }
 }
 
-export function loadOwnAccount(address: string): Promise<Horizon.AccountResponse> {
+export function loadOwnAccount(
+  address: string,
+  asset: IssuedAsset,
+): Promise<Horizon.AccountResponse> {
   return loadExisting(
     address,
+    asset,
     () => new StellarError("ACCOUNT_MISSING", "Your account does not exist yet."),
   );
 }

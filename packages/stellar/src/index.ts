@@ -1,3 +1,4 @@
+export * from "./accounts/account-record.ts";
 export * from "./accounts/account.ts";
 export * from "./accounts/trustline.ts";
 export * from "./errors/contract-error.ts";
