@@ -112,7 +112,7 @@ plays every person, each on a page of their own.
 | Folder in `apps/web/src`                                   | What is in it                                                                                                                  |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `app`                                                      | The addresses, the change from page to page and the bar at the top                                                             |
-| `home`                                                     | The first page. It loads no Stellar code, so it opens fast                                                                     |
+| `home`                                                     | The first page. It is shown without the Stellar code, which is loaded in the background a moment later                         |
 | `start`, `examples`                                        | Picking an example, or connecting a wallet first                                                                               |
 | `family`, `school`, `agency`, `checkers`, `student`, `pay` | One page each. A function such as `familyState` turns what the chain says into one state with its words, and has tests for all |
 | `demo`                                                     | The demo of one visitor: `demo.ts` sends, `facts.ts` reads the chain, `storage.ts` keeps it in the tab                         |

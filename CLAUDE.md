@@ -105,7 +105,8 @@ Every row has its evidence and its day. Never write an estimate as a measurement
   seconds on the screen, but it offers no payment.
 - A connected wallet signs for the family. `apps/web/src/wallet/varial.ts` checks the network and the
   account before every signature.
-- The first page loads no Stellar code. Pages that need the network are loaded when they are opened.
+- The first page imports no Stellar code, so that it opens fast. The pages that need the network are loaded
+  after it.
 - `~/.arrivalpay-keys/` holds the keys of the lasting contracts. Nothing reads or prints it.
 - Every error of the contract has a sentence in `packages/stellar/src/errors/contract-error.ts`.
 
