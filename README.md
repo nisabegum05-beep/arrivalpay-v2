@@ -1,12 +1,17 @@
 # ArrivalPay v2
 
-Students cross borders for language schools, high schools and universities. ArrivalPay makes the money
-side safer, starting with the hardest moment: a refused visa. After the decision it goes on with the
-first days: a new application, or the first payments in a new city.
+Families pay a school before they know if the visa will be approved. If it is refused, many don't know
+what they will get back, or when. One student reported a refusal to a school in Ireland in June 2025. By
+April 2026, the €2,810 refund still hadn't arrived
+([RTÉ, 22 April 2026](https://www.rte.ie/news/2026/0422/1569450-english-language-schools)).
 
-Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
-First-days payments don't depend on the country. See
-[what works today and what is next](docs/FACTS.md#product-story).
+With ArrivalPay, the school signs its refund promise up front. If the visa is refused, the family is paid
+from money the education agency keeps ready, as long as it covers the refund. The school then owes the
+agency.
+
+We start with refused visas. Our goal is to make money safer for students moving abroad for language
+school, high school or university, from the first payment to their first days in a new city.
+See [what works today and what is next](docs/FACTS.md#product-story). Ireland and Czechia are two examples.
 
 The demo needs only Node 24+ and an internet connection. It makes its own test accounts, keeps
 their keys in memory and uses made-up people, lists and test money.
