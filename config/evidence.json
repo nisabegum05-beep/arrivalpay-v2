@@ -1,0 +1,107 @@
+[
+  {
+    "what": "The school signs its promise of 25",
+    "transaction": "5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f"
+  },
+  {
+    "what": "A second checker confirms the list",
+    "transaction": "c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a"
+  },
+  {
+    "what": "The family gets its refund",
+    "transaction": "25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The school repays the agency",
+    "transaction": "244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The family pays a new school",
+    "transaction": "a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738",
+    "amount": "5",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "Money from the family for the first days",
+    "transaction": "27ddca861a67b3bec080e0a8947727929e398ca668600ce0c3a5ef9520dfa723",
+    "amount": "15",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The student pays for a ticket, once",
+    "transaction": "bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625",
+    "amount": "6",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The student pays for a SIM card",
+    "transaction": "e49c4460c1c1eec2816ed56521c47468f6920318f303571c7f47eee63d0df1ca",
+    "amount": "4",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The student pays for a first night",
+    "transaction": "70419e9a40195338c9b053b193d182250711082d3de0e79e8177ebd5be6c9835",
+    "amount": "15",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The student pays for lunch",
+    "transaction": "1ac79a976d499b1256581fe3c23305007bb5dc77ace7fa495354e5d0ef519f19",
+    "amount": "3",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "A refusal is recorded while the ready money is too low",
+    "transaction": "79a43f6f7d9db6d9ed9af21284cbcc172a4d6cf39a88689e9d7750e38586e870"
+  },
+  {
+    "what": "That debt is paid after the agency added money",
+    "transaction": "ef9582397e148bb5e028dd120a47ccef732028d99f55cfdd8c45dd17fc2630a6",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "A school that repays late adds 1%",
+    "transaction": "a142d481827aedd1b82f13ad6cb8a6d9a7073d25240091601ad7ca45c4296e27",
+    "amount": "25.25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "A checker confirms a real decision list",
+    "transaction": "905ba062bb8a412284d1787e66f4297f5e4e5d936305a6ba544c50bf583d698e"
+  },
+  {
+    "what": "A second checker confirms the same real list",
+    "transaction": "1f635191b1815f12250b9091d6f201e7ffef8ec43f2caa8c4dc8849db8a56b27"
+  },
+  {
+    "what": "A browser wallet signs, and the family gets its refund",
+    "transaction": "7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "A refund with the list of a made-up third country",
+    "transaction": "e5fc2a97df5f69af9408134a24ead02f5e5acafd05fcb8fdd7e2d5e1ca080a5f",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "XLM is changed into the test dollar",
+    "transaction": "e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21",
+    "amount": "5",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The same contract code refunds in Circle's test USDC",
+    "transaction": "a31aa3a2e1865a4742ced67c41d426e0c32560bfaf5b11f73f6bab57fe11b76e",
+    "amount": "25",
+    "asset": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  }
+]
