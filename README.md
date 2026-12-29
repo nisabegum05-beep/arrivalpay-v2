@@ -136,7 +136,7 @@ With ArrivalPay, the school promises the refund before the visa answer, and the 
 
 ## What's new, and why Stellar
 
-The school locks no money; it only signs its promise. The published visa decision opens the payment, and the family is paid from the agency's ready money, as long as it covers the refund. An escrow account works the other way round: the fee is set aside until the visa answer, and the school still has to send it back.
+The school locks no money; it only signs its promise. The published visa decision opens the payment, and the family is paid from the agency's ready money, as long as it covers the refund. An escrow account works the other way round: the family's fee itself is set aside until the visa answer, and after a refusal it still has to be sent back.
 
 ArrivalPay is built with this year's Stellar tools: soroban-sdk 30, Stellar CLI 30 and Varial, formerly Freighter, which signs for the family.
 
@@ -160,6 +160,21 @@ The agency stays in control of its ready money. It sets how much each school may
 **Why would an agency do this?** Agencies earn when a student enrols. In a [2026 survey of US institutions](https://monitor.icef.com/2026/07/survey-provides-a-snapshot-of-agency-commission-practices-of-us-institutions/), 67% paid no commission until all tuition and fees had arrived. After a refusal, a family that has its money back can apply again with the same agency.
 
 **What if the school never repays?** Then the loss is the agency's. That is why it sets a limit for each school. An unpaid debt keeps using up that limit, so the agency knows in advance the most it can lose with one school.
+
+### What an agency told us, and our answer
+
+We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ireland, on 29 December 2026.
+
+- **The wait is real.** Ireland's rule is 20 working days, but it can take longer. They see it most in Ireland, and at some schools in Malta.
+- **Bank details often stop a refund.** If the IBAN, name or address doesn't match, the money goes back to the school. With ArrivalPay, the refund goes straight to the account written in the promise.
+
+**Their concern:** the amounts are too large for an agency to take this risk. **Our answer** is that the agency decides how large its risk is:
+
+- It can start small. It can never lose more than the ready money it puts in.
+- It sets a limit for each school, so one school can't use up everything.
+- The same money works again: when a school repays, it is ready for the next family. A school that repays late pays a fee.
+
+"A very nice idea, congratulations," they wrote, and they offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
 
 ## Try it yourself
 
@@ -287,7 +302,7 @@ stellar contract build --locked   # the contract as Wasm
 
 </details>
 
-More: [how it is built](docs/ARCHITECTURE.md), [the contract](docs/CONTRACT.md), [every number with its evidence](docs/FACTS.md)
+More: [how it is built](docs/ARCHITECTURE.md), [the contract](docs/CONTRACT.md), [every number with its evidence](docs/FACTS.md), [what an agency told us](docs/INTERVIEWS.md)
 
 ## About this demo
 

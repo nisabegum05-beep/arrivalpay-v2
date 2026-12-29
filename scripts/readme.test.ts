@@ -15,6 +15,7 @@ describe("README", () => {
   it("links only to files that exist", () => {
     const files = found(/(?:\]\(|src="|srcset="|href=")(?!https?:)([^)"\s]+)/g);
     expect(files).toContain("docs/LIMITS.md");
+    expect(files).toContain("docs/INTERVIEWS.md");
     const isMissing = (file: string) => !existsSync(resolve(root, file.split("#")[0]!));
     expect(files.filter(isMissing)).toEqual([]);
   });

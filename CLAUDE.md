@@ -73,7 +73,8 @@ way. `apps/web` never imports `scripts` or a Node module. Inside `packages/stell
 `docs/CONTRACT.md` has the permissions, states and errors of the contract. Change it together with
 the contract. `docs/ORIGIN.md` lists the files that come from the earlier ArrivalPAY project.
 `docs/ARCHITECTURE.md` has the layers and the way of a refusal, `docs/EXTENDING.md` the recipes, and
-`docs/LIMITS.md` what the product does not do.
+`docs/LIMITS.md` what the product does not do. `docs/INTERVIEWS.md` has what agencies told us,
+only with their permission and without the name of a person.
 
 `README.md` is the presentation of the product. `docs/images` has its pictures, made from the drawings and the
 screens of the website. `scripts/readme.test.ts` checks its links, commands and numbers.
