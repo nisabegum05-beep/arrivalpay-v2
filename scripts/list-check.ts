@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 import {
-  isListed,
+  checkEveryRow,
   type ListRow,
   listPeriod,
   readPageList,
@@ -36,6 +36,13 @@ type Options = ReturnType<typeof readOptions>;
 
 // The rows stay out of the output of both functions: they hold application numbers.
 
+function checkRows(source: string, root: string, rows: readonly ListRow[]) {
+  const { proven, rejected } = checkEveryRow(source, root, rows);
+  if (proven !== rows.length || rejected !== rows.length) process.exitCode = 1;
+  const outOf = (count: number) => `${count} of ${rows.length}`;
+  return `${outOf(proven)} rows proven, ${outOf(rejected)} rejected with the answer changed`;
+}
+
 async function checkPeriodList(source: VisaSource, { files, start, end }: Options) {
   const [file, ...others] = files;
   if (!file || others.length > 0 || !start || !end) throw new Error(USAGE);
@@ -44,20 +51,18 @@ async function checkPeriodList(source: VisaSource, { files, start, end }: Option
 Rows       ${list.rows.length} (${list.approved} approved, ${list.refused} refused)
 File hash  ${list.data.fileSha256}
 Root       ${list.data.root}
-List id    ${list.id}`;
+List id    ${list.id}
+Check      ${checkRows(list.data.source, list.data.root, list.rows)}`;
 }
 
 async function checkPages(source: VisaSource, { files, start, end }: Options) {
   if (start || end) throw new Error(USAGE);
   const addresses = source.pages!.map(({ address }) => address);
   const list = readPageList(source, await loadListFiles(files.length > 0 ? files : addresses));
-  const row = list.rows[0]!;
-  const changed: ListRow = { ...row, result: row.result === "Refused" ? "Approved" : "Refused" };
-  const [isRow, isChanged] = [row, changed].map((each) => (isListed(list, each) ? "yes" : "no"));
   return `Rows       ${list.rows.length} (${list.approved} approved, ${list.refused} refused)
 Text hash  ${list.textSha256}
 Root       ${list.root}
-Check      row: ${isRow} / changed row: ${isChanged}`;
+Check      ${checkRows(list.source, list.root, list.rows)}`;
 }
 
 try {

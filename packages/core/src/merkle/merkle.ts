@@ -9,15 +9,13 @@ export function merkleRoot(source: string, rows: readonly ListRow[]): string {
 /** The hashes that lead from the row of `number` up to the root, lowest level first. */
 export function merkleProof(source: string, rows: readonly ListRow[], number: string): string[] {
   const sorted = sortedRows(rows);
-  let position = sorted.findIndex((row) => row.number === number);
+  const position = sorted.findIndex((row) => row.number === number);
   if (position < 0) throw new Error("The application number is not in this list.");
-  const proof: string[] = [];
-  for (const level of treeLevels(source, sorted)) {
-    const sibling = level[position ^ 1];
-    if (sibling !== undefined) proof.push(sibling);
-    position >>= 1;
-  }
-  return proof;
+  return proofAt(treeLevels(source, sorted), position);
+}
+
+function proofAt(levels: readonly string[][], position: number): string[] {
+  return levels.flatMap((level, height) => level[(position >> height) ^ 1] ?? []);
 }
 
 export function rootFromProof(leaf: string, proof: readonly string[]): string {
@@ -32,6 +30,26 @@ export function isRowInList(
   proof: readonly string[],
 ): boolean {
   return rootFromProof(rowLeaf(source, row), proof) === bytesToHex(hexToBytes32(root));
+}
+
+/** How many rows are proven, and how many are rejected when their result is changed. */
+export function checkEveryRow(
+  source: string,
+  root: string,
+  rows: readonly ListRow[],
+): { proven: number; rejected: number } {
+  const sorted = sortedRows(rows);
+  const levels = treeLevels(source, sorted);
+  const isProven = (row: ListRow, position: number) =>
+    isRowInList(source, root, row, proofAt(levels, position));
+  const changed = sorted.map(({ number, result }): ListRow => ({
+    number,
+    result: result === "Refused" ? "Approved" : "Refused",
+  }));
+  return {
+    proven: sorted.filter(isProven).length,
+    rejected: changed.filter((row, position) => !isProven(row, position)).length,
+  };
 }
 
 /** Errors give the position in the list and never the number, which is private. */

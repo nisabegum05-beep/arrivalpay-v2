@@ -12,7 +12,7 @@ const SOURCE = parseVisaSource({
   name: "Made-up consulate",
   country: "Testland",
   officialPage: null,
-  numberPattern: "LOSA[0-9]{12,13}",
+  numberPattern: "LOSA[0-9]{10,13}",
   reader: "czechia-html",
   officeInFile: null,
   listType: "cumulative",
@@ -40,6 +40,12 @@ describe("a list that grows on web pages", () => {
       { number: "LOSA000000001234", result: "Approved" },
       { number: "LOSA0000000012345", result: "Approved" },
     ]);
+  });
+
+  it("keeps a number that was published with a digit too few", () => {
+    const list = read(pages(["LOSA00000000017"]));
+    expect(list.rows).toContainEqual({ number: "LOSA00000000017", result: "Approved" });
+    expect(() => read(pages(APPROVED, DENIED, "LOSA00000000099"))).toThrow(/structure/);
   });
 
   it("has the hash of its sorted rows, whatever else changes on the pages", () => {
@@ -89,6 +95,7 @@ describe("pages that changed", () => {
     ["no rows", () => pages(APPROVED, []), /Page 2.*no application numbers/],
     ["an unknown line", () => pages(APPROVED, [...DENIED, "Pending"]), /Page 2: Line 3/],
     ["a number that is too long", () => pages(["LOSA00000000001234"]), /Page 1: Line 2/],
+    ["a number that is too short", () => pages(["LOSA000001234"]), /Page 1: Line 2/],
     ["a number of another office", () => pages(["ANKA000000000042"]), /Page 1: Number 1/],
     ["two numbers in a line", () => pages([`${DENIED[0]} ${APPROVED[0]}`]), /Page 1: Line 2/],
     [

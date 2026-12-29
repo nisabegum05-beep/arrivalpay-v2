@@ -30,6 +30,7 @@ it("prints the counts, the root and the list id, but no application number", () 
   expect(output).toMatch(/5 \(3 approved, 2 refused\)/);
   expect(output).toContain(vector.root);
   expect(output).toMatch(/List id +[0-9a-f]{64}/);
+  expect(output).toMatch(/Check +5 of 5 rows proven, 5 of 5 rejected with the answer changed/);
   for (const { number } of vector.rows) expect(output).not.toContain(number);
 });
 
@@ -56,12 +57,12 @@ describe("a list that grows on web pages", () => {
     return { status: run.status, output: run.stdout + run.stderr };
   }
 
-  it("is only checked for a row, and no application number is printed", () => {
+  it("is only checked, row by row, and no application number is printed", () => {
     const { status, output } = checkPages(approved, short, denied);
     expect(status).toBe(0);
     expect(output).toMatch(/Rows +3 \(2 approved, 1 refused\)/);
     expect(output).toMatch(/Use +real list, only checked/);
-    expect(output).toMatch(/row: yes \/ changed row: no/);
+    expect(output).toMatch(/Check +3 of 3 rows proven, 3 of 3 rejected with the answer changed/);
     expect(output).not.toMatch(/List id|LOSA|0{4}/);
   });
 

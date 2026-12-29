@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import vectors from "../../../../test-vectors/byte-format.json" with { type: "json" };
 import { rowLeaf, sourceId, type ListRow } from "../format/hashing.ts";
 import { hexToBytes32 } from "../format/hex.ts";
-import { isRowInList, merkleProof, merkleRoot, rootFromProof } from "./merkle.ts";
+import { checkEveryRow, isRowInList, merkleProof, merkleRoot, rootFromProof } from "./merkle.ts";
 
 const lists = vectors.lists.map((list) => ({ ...list, rows: list.rows as ListRow[] }));
 
@@ -24,6 +24,14 @@ describe.each(lists)("merkle tree of $id", ({ source, rows, root, proofs }) => {
       const result = row.result === "Refused" ? "Approved" : "Refused";
       expect(isRowInList(source, root, { ...row, result }, proof)).toBe(false);
     }
+  });
+
+  it("counts the rows that are proven, and those that are rejected with the other result", () => {
+    const all = { proven: rows.length, rejected: rows.length };
+    expect(checkEveryRow(source, root, rows)).toEqual(all);
+    expect(checkEveryRow(source, root, [...rows, ...rows].reverse())).toEqual(all);
+    const another = merkleRoot(sourceId("other"), rows);
+    expect(checkEveryRow(source, another, rows)).toEqual({ ...all, proven: 0 });
   });
 
   it("rejects a changed number, another office and a changed, short or long proof", () => {

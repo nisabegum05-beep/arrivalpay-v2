@@ -3,9 +3,12 @@ const BODY_START = '<div class="article_body">';
 const BODY_END = "</article>";
 const BLOCK_TAG = /<\/?(?:p|div|h\d|hr|br|ul|ol|li|table|tr|td)\b[^>]*>/gi;
 const MONTH = /^[A-Z]+ ?\d{4}$/;
-/** Some published numbers have 13 digits. They stay as they are: nobody can know the right one. */
-const NUMBER = /^[A-Z]{4}\d{12,13}$/;
-const NUMBER_ANYWHERE = /[A-Z]{4}(?:\s|&nbsp;)*\d{12,}/g;
+/**
+ * A number has 12 digits, but some are published with a few less or one more. They stay as they are: nobody can know
+ * the right one. A month has four digits, so it is never taken for a number.
+ */
+const NUMBER = /^[A-Z]{4}\d{10,13}$/;
+const NUMBER_ANYWHERE = /[A-Z]{4}(?:\s|&nbsp;)*\d{10,}/g;
 /** Spaces and characters without a width, which come from copying the numbers into the page. */
 const BLANKS = /[\s\u200B-\u200D]+/g;
 
