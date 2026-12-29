@@ -18,6 +18,7 @@ the modules. Everything runs on Stellar Testnet.
 | `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                           |
 | `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust |
 | `npm run check:onchain`                                                                  | Check a row of a real list on chain, without showing it (example: Ireland)                  |
+| `npm run verify:evidence`                                                                | Ask Stellar about every transaction that the README links to. Sends nothing                 |
 | `npm run web`                                                                            | Start the website on this computer: http://localhost:5173                                   |
 | `npm run web:build`                                                                      | Build the website into `apps/web/dist`                                                      |
 | `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`   |
@@ -57,6 +58,7 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 | `scripts`                   | Thin commands. They call the packages, no business rules                          |
 | `config/sources`            | One settings file for each visa office                                            |
 | `config/made-up-lists.json` | The made-up application numbers of the demo and the website                       |
+| `config/evidence.json`      | Every transaction of the README and the amount it moved, for `verify:evidence`    |
 | `config/first-days.json`    | Example cities and demo merchants for the first payments                          |
 | `test-vectors`              | Expected hashes that the Rust and TypeScript tests share                          |
 

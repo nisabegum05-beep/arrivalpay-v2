@@ -1,102 +1,88 @@
-# Limits
+# What to rely on, and what to know
 
-What ArrivalPay does not do, and what a student, a family, a school or an agent should know before
-using it. Everything here runs on Stellar Testnet with test money.
+Each point first says what holds, and then where it ends. Everything runs on Stellar Testnet with test money. The agency is called the agent in the code, and its ready money the reserve.
 
-## The refund
+## What protects the family
 
-- **Payment on the same day depends on the money that is ready.** The reserve is one sum for all
-  families of a contract. If it is too low, the refusal is recorded and the family waits.
-- **When several families wait, the one whose call comes first is paid first.** The debts to the others
-  stay recorded in full.
-- **The agent can take money out of the reserve**, but must announce it 21 days before with the standard
-  times. Money for refusals that are already proven stays. `readPendingWithdrawal` shows an
-  announcement.
-- **An agent can keep an announcement ready.** By announcing again each time one runs out, it can take
-  money out without further waiting in 7 of every 28 days with the standard times, even in the week
-  when a refusal is published but not yet proven.
-- **The contract cannot make a school pay the agent.** It records the debt and keeps the room under the
-  school's limit taken. Collecting the money is a matter between the two.
-- **Two of the three checkers decide what counts as the list.** If two of them confirm a wrong list,
-  money goes to the wrong place, and the contract cannot take it back. Anyone can compare a confirmed
-  list with the published file.
-- **A decision from the list period in which the school signed cannot be used.** A list only counts if
-  it starts after the signature. So a school should sign before the application is decided.
-- **A school that pays by bank transfer can end up paying twice.** The contract does not see the bank.
-  The family has to close the promise with `release`; until then a refusal can still be proven.
-- **The refund goes to the account in the promise.** It cannot be changed later. A family that loses
-  the key of that account loses access to the refund. The account must also keep its trustline open;
-  without it the payment fails and can be repeated later.
-- **The refund file is needed to prove a decision.** The contract keeps no copy of it.
-- **A code is not tied to one school.** If another school with a limit from the same agent signs the
-  same code for an account of its own, the proof that pays the first family also pays that account, up
-  to the limit of that school.
-- **One application can stand behind several promises.** The contract does not check who an application
-  belongs to. A school can sign several promises for the same application, and one refusal pays all of
-  them, up to the limit of that school.
-- **The check of a refund file trusts the contract named in the file.** It does not check that this is
-  the ArrivalPay contract, so a family has to know the right address.
+- **A proven refusal is never forgotten.** If the ready money covers it, the family is paid at once and in full. If
+  not, the full debt stays on record, and the family can collect it once the agency adds funds. The ready money is one
+  sum for all families of a contract, and when several wait, the one whose call comes first is paid first.
+- **Money for a proven refusal cannot be withdrawn.** For anything else the agency must announce a withdrawal 21 days
+  before, with the standard times, and everyone can see it (`readPendingWithdrawal`). An agency that announces again
+  and again can take that other money out in 7 of every 28 days, also in the week when a refusal is published but not
+  yet proven.
+- **One checker alone cannot move money.** Two of three must confirm the same list, and anyone can compare it with the
+  published file. If two of them confirm a wrong list together, money goes to the wrong place, and the contract cannot
+  take it back.
+- **The refund goes only to the account in the promise.** Nobody can redirect it, and so nobody can change it later: a
+  family that loses the key of that account loses access to the refund. The account must keep its trustline open. If
+  it does not, the payment fails, nothing is lost, and it can be repeated.
+- **Anyone can prove a refusal, not only the family.** It takes the refund file, because the contract keeps no copy.
+- **A missing application is never read as a refusal.** If it is not in a list, it has no decision.
+- **A promise counts from the day it is signed.** A list only counts if it starts after the signature, so a school
+  should sign before the application is decided.
 
-## Money and currency
+## What protects the agency
 
-- **Everyone uses the same test dollar.** The family, the student, the schools and the sellers pay and
-  receive TESTUSD, so the currency does not change when the country changes. A contract has one
-  currency, which is chosen when it is deployed.
-- **Local money is not connected.** There is no way to load money from a bank account or a card, for
-  example in Turkish lira, and none to withdraw it. The only exchange is from XLM into the test dollar.
-- **The school fee itself is paid outside ArrivalPay.** Only the promise to refund it is here.
-  Paying a fee in instalments is not built.
+- **The agency knows in advance the most it can lose with one school.** It sets a limit for each, and an unpaid debt
+  keeps using it up. Collecting the money is a matter between the two: the contract cannot make a school pay.
+- **A school can only use up its own limit.** Within it, the contract does not check who an application belongs to. A
+  school can sign several promises for one application, and one refusal pays all of them. Another school with a limit
+  can also sign the same code for an account of its own, and the proof that pays the first family then pays that
+  account too.
+- **A school that pays by bank transfer should have the family close the promise** with `release`. The contract does
+  not see the bank, and until then a refusal can still be proven.
 
-## Privacy
+## What to know before using it
 
-- **The application number is public once a decision is proven**, because it is part of the
-  transaction. Before that, the contract only holds a hash with a random salt.
-- **A short number can be found from its hash by trying all of them.** This concerns the root of a list
-  with a single row, and the neighbouring row in a proof. The official lists are public anyway.
+**Lists**
 
-## Decision lists
-
-- **The refund needs a visa office that publishes its decisions**, and a reader for its files. Ireland
-  and Czechia are two examples. Another country has to be added first.
-- **One list may cover at most 14 days** with the standard times. An office that publishes only once a
-  month would need a contract with other times.
-- **An application that is not in a list has no decision.** It is not a refusal.
-- **Real lists move no money here.** The lists of real visa offices are only checked; test money moves
-  with made-up lists. The list of the Czech consulate in Los Angeles could not move money in any case:
-  it holds all decisions so far without their days, so nobody can tell whether a decision came before
+- **Real lists are read and checked, and test money moves with made-up ones.** Ireland and Czechia are two examples.
+  The refund needs a visa office that publishes its decisions, and a reader for its files.
+- **A list needs days.** With the standard times it may cover at most 14, so an office that publishes once a month
+  needs a contract with other times. The list of the Czech consulate in Los Angeles holds all decisions so far without
+  their days. It can be checked, but it could not move money, because nobody can tell whether a decision came before
   or after a promise.
-- **If an office changes the form of its files, reading stops** until the reader is adapted.
+- **A changed file stops the reader instead of being guessed at.** It works again once the reader is adapted.
 
-## Payments of the first days
+**Privacy**
 
-- **One request can be paid twice from two devices at the same moment.** Each looks for an earlier
-  payment before it signs, but neither sees the other before its payment is on the chain. The same is
-  true for two browser tabs, and while a wallet waits for the signature.
-- **An open payment must be remembered.** If a page is closed while a result is still unknown and
-  `unresolved` was not saved, the next page does not know about that payment. It can still arrive for up
-  to three minutes, and the request could then be paid twice.
-- **A payment made by hand without the memo is not found.** The search looks for the hash of the
-  request in the memo. The seller would see the money but not which request it belongs to.
-- **The name in a request is written by whoever made it.** Nobody has checked it, and the link is not
-  signed. The full address is what counts.
-- **`sendToStudent` is a new payment every time.** Only a request has the protection against paying
+- **Before a decision is proven, the contract holds only a hash with a random salt.** With the proof the application
+  number becomes public, because it is part of the transaction.
+- **A short number can be found from its hash by trying all of them.** This concerns the root of a list with a single
+  row, and the neighbouring row in a proof. The official lists are public anyway.
+
+**First days**
+
+- **Pressing Pay twice makes one payment.** The search looks for the hash of the request in the memo. Two devices or
+  two tabs that pay at the same moment do not see each other, so the request can then be paid twice. The same is true
+  while a wallet waits for the signature.
+- **A payment whose result is unknown is never sent again on a guess.** The page must remember it (`unresolved`). If
+  the page is closed without that, the payment can still arrive for up to three minutes, and the request could be paid
   twice.
-- **The rate of a swap comes from the offers on the network.** On Testnet there is no real market; the
-  demo makes its own offer at a made-up rate.
+- **The full address is what counts.** The name in a request is written by whoever made it. Nobody has checked it, and
+  the link is not signed. A payment made by hand without the memo is not found.
+- **`sendToStudent` is a new payment every time.** Only a request has the protection against paying twice.
 
-## Running it
+**Running it**
 
-- **Stored data has to be renewed.** Stellar archives it after at most 180 days. Renewing the code, the
-  contract and every open promise at least every 150 days is up to whoever deployed the contract. There
-  is no service that does it. An archived record is not lost, but it has to be restored first.
-- **A Testnet reset deletes everything.** `npm run setup:testnet` makes a new lasting contract.
-- **Only ordinary accounts with one key can sign.** Accounts that need several signatures are not
-  supported.
-- **Varial is the only wallet that can be connected.** It is an extension for the browser of a computer.
-  With it, a visitor signed for the family on Testnet: room for the test dollar, a refund of 25, and 15 to
-  the student. On a phone the website runs with test accounts.
-- **Without a wallet, throwaway keys sign.** The commands keep them in memory, and the website in the
-  visitor's tab. They disappear when the tab is closed, and the demo with them.
-- **A payment link of the website works only in the tab of its demo.** The accounts that can pay it are
-  only there.
-- **There has been no independent security audit.**
+- **Accounts with one key can sign, and Varial can be connected** in the browser of a computer. A visitor signed with it
+  on Testnet: room for the test dollar, a refund of 25, and 15 to the student. On a phone the website runs with test
+  accounts. Accounts that need several signatures are not supported.
+- **Without a wallet, throwaway keys sign.** The commands keep them in memory, and the website in the visitor's tab.
+  They disappear with it, and so do the demo and its payment links.
+- **The check of a refund file compares it with the contract named in it.** A family has to know the right address,
+  because the check does not say whether that contract is ArrivalPay.
+- **Stored data must be renewed at least every 150 days** by whoever deployed the contract, because Stellar archives it
+  after at most 180. There is no service that does it. An archived record is not lost and can be restored.
+- **After a Testnet reset, `npm run setup:testnet` makes a new lasting contract.** The reset deletes everything.
+
+## What comes next
+
+- **Real money.** The currency is chosen when a contract is set up, and each contract has one. It was tried with our own
+  test dollar and with Circle's test USDC. No real money has moved.
+- **Local money in and out.** XLM can already be changed into the test dollar, on Testnet at a made-up rate. A bank
+  account or a card, for example in Turkish lira, cannot be connected yet.
+- **The school fee itself, also in instalments.** Today it is paid outside ArrivalPay, and only the promise to refund it
+  is here.
+- **An independent security audit.** There has been none yet, and it comes before real money.

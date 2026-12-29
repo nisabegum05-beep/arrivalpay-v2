@@ -31,7 +31,7 @@ export const REAL_LISTS: { office: string; text: string; links: [what: string, p
     },
     {
       office: "Czech consulate, Los Angeles",
-      text: "734 decisions on 27 December 2026. Our code reads this list from the official pages and checks it.",
+      text: "745 decisions on 29 December 2026. Our code reads this list from the official pages and checks it.",
       links: [
         [
           "Official pages",

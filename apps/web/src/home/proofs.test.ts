@@ -42,8 +42,8 @@ describe("the real lists on the first page", () => {
   it("gives the counts and the days that were measured", () => {
     expect(ireland!.text).toMatch(/^224 decisions from 13 to 20 June 2026\./);
     expect(rowWith("| Irish embassy, Ankara", "13 to 20 June 2026", "| 224 ")).toBeDefined();
-    expect(consulate!.text).toMatch(/^734 decisions on 27 December 2026\./);
-    expect(rowWith("| Czech consulate, Los Angeles", "| 734 ", "27 Dec 2026")).toBeDefined();
+    expect(consulate!.text).toMatch(/^745 decisions on 29 December 2026\./);
+    expect(rowWith("| Czech consulate, Los Angeles", "| 745 ", "29 Dec 2026")).toBeDefined();
   });
 
   it("links the official pages that the code reads", () => {
