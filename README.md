@@ -206,7 +206,7 @@ The contract, the program on Stellar that paid this refund: [`CB3K4ZN3KW5MFJ25QL
 
 ## After the visa: First days
 
-**A new country, with Stellar.** After the decision, the same money pays for what comes next. A payment link says who gets how much, and what for.
+**A new country, with Stellar.** After the decision, the same money pays for what comes next. A payment link says who gets how much, and what for. In this table, one student had 15 from the family and paid for transport and a SIM card. Another student paid for housing and food.
 
 | In the new country                                                                                           | What was paid                                        | On chain                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
