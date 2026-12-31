@@ -31,6 +31,10 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$archive" -C "$HOME/.local/bin" stellar
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: stellar contract build --locked
+      - name: Compare the Wasm with the contract on Stellar
+        run: |
+          expected=$(jq -r .wasmHash config/deployments.testnet.json)
+          echo "$expected  target/wasm32v1-none/release/arrivalpay.wasm" | sha256sum --check
 
   typescript:
     runs-on: ubuntu-24.04
