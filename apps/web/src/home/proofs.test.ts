@@ -35,8 +35,15 @@ describe("the real lists on the first page", () => {
 
   it("links both confirmations of the list whose fingerprint is in the contract that stays", () => {
     const row = rowWith(ireland!.office, "13 to 20 June 2026", "confirmation");
-    expect(ireland!.links).toHaveLength(2);
-    for (const [, address] of ireland!.links) expect(row).toContain(`(${address})`);
+    expect(ireland!.links).toHaveLength(3);
+    for (const [, address] of ireland!.links.slice(0, 2)) expect(row).toContain(`(${address})`);
+  });
+
+  it("links the payment that a copy of this list opened", () => {
+    const [, section] = facts.split("## A copy of a real list\n");
+    const [what, address] = ireland!.links[2]!;
+    expect(what).toBe("Payment from the copy");
+    expect(section!.split("\n## ")[0]).toContain(`[25 TESTUSD](${address})`);
   });
 
   it("gives the counts and the days that were measured", () => {

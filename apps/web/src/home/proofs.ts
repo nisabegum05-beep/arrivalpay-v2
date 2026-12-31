@@ -10,14 +10,14 @@ export const CONTRACT = "30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec2329
 export const CODE = "https://github.com/nisabegum05-beep/arrivalpay-v2";
 
 /**
- * Lists that visa offices published, one of each example country. "The lasting contract" and "Official
- * lists" in docs/FACTS.md have the evidence.
+ * Lists that visa offices published, one of each example country. "The lasting contract", "Official lists"
+ * and "A copy of a real list" in docs/FACTS.md have the evidence.
  */
 export const REAL_LISTS: { office: string; text: string; links: [what: string, page: string][] }[] =
   [
     {
       office: "Embassy of Ireland, Ankara",
-      text: "224 decisions from 13 to 20 June 2026. The fingerprint of this list is in the contract that stays online, confirmed twice.",
+      text: "224 decisions from 13 to 20 June 2026. The fingerprint of this list is in the contract that stays online, confirmed twice. A copy of it, with new numbers and dates, opened a payment of 25 test dollars.",
       links: [
         [
           "First check",
@@ -26,6 +26,10 @@ export const REAL_LISTS: { office: string; text: string; links: [what: string, p
         [
           "Second check",
           transactionPage("1f635191b1815f12250b9091d6f201e7ffef8ec43f2caa8c4dc8849db8a56b27"),
+        ],
+        [
+          "Payment from the copy",
+          transactionPage("36c81fc4be908f03212f487d3d0ae832d1e9f5d4405614699592c67042e2a513"),
         ],
       ],
     },
