@@ -1,0 +1,35 @@
+name: Witness
+
+# GitHub's machine downloads the official list itself, compares it with the confirmed one and signs what
+# it saw. The file stays in memory: nothing of it is stored or uploaded.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run list:witness -- --record "$RUNNER_TEMP/witness.json"
+      - name: Read the name and the hash of the file for the signed record
+        id: file
+        run: |
+          jq -r '"name=" + (.address | split("/") | last), "digest=sha256:" + .fileSha256' \
+            "$RUNNER_TEMP/witness.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest@v4.2.2
+        with:
+          subject-name: ${{ steps.file.outputs.name }}
+          subject-digest: ${{ steps.file.outputs.digest }}
+          predicate-type: https://github.com/nisabegum05-beep/arrivalpay-v2/blob/main/scripts/list-witness.ts
+          predicate-path: ${{ runner.temp }}/witness.json

@@ -4,11 +4,20 @@ const DOWNLOAD_TIMEOUT_MS = 30_000;
 /** The longest pause that a known site asks for in its robots.txt. */
 const PAUSE_MS = 20_000;
 
-type Download = (address: string, options: RequestInit) => Promise<Response>;
+export type Download = (address: string, options: RequestInit) => Promise<Response>;
 
 /** Reads a published list from a path or an https address. A download stays in memory. */
 export async function loadListFile(place: string, download: Download = fetch): Promise<Uint8Array> {
-  if (place.startsWith("https://")) return await downloaded(place, download);
+  if (place.startsWith("https://")) {
+    try {
+      return await downloadFile(place, download);
+    } catch (error) {
+      throw new Error(
+        `The list could not be downloaded (${(error as Error).message}). Download it in a browser and use --file <path>.`,
+        { cause: error },
+      );
+    }
+  }
   if (/^[a-z]+:\/\//i.test(place)) throw new Error("A web address must start with https://.");
   try {
     return Uint8Array.from(await readFile(place));
@@ -32,7 +41,8 @@ export async function loadListFiles(
   return files;
 }
 
-async function downloaded(address: string, download: Download): Promise<Uint8Array> {
+/** The file at an address, in memory. If it does not arrive, the message is only the reason. */
+export async function downloadFile(address: string, download: Download): Promise<Uint8Array> {
   let reason = "no answer from the server";
   try {
     const response = await download(address, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
@@ -41,7 +51,5 @@ async function downloaded(address: string, download: Download): Promise<Uint8Arr
   } catch {
     // The reason above already covers a failed connection and a timeout.
   }
-  throw new Error(
-    `The list could not be downloaded (${reason}). Download it in a browser and use --file <path>.`,
-  );
+  throw new Error(reason);
 }

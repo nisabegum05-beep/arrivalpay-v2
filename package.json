@@ -25,6 +25,7 @@
     "setup:testnet": "node scripts/setup-testnet.ts",
     "check:onchain": "node scripts/check-onchain.ts",
     "list:check": "node scripts/list-check.ts",
+    "list:witness": "node scripts/list-witness.ts",
     "replay:testnet": "node scripts/replay-testnet.ts",
     "verify:evidence": "node scripts/verify-evidence.ts",
     "scan:secrets": "node scripts/scan-secrets.ts"
