@@ -44,7 +44,7 @@ const STEPS: Partial<Record<FamilyState, Step>> = {
   "refund-ready": {
     id: "claim",
     page: "family",
-    text: "The visa was refused. The family gets its refund.",
+    text: "The visa was refused. The agency's ready money pays the family its refund.",
     take: (demo) => demo.settle("claim"),
   },
 };

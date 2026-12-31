@@ -67,7 +67,7 @@ describe("playing the demo for a visitor", () => {
       "The school signs: it owes the family 25 if the visa is refused.",
       "The first checker confirms the list.",
       "A second checker confirms the same list.",
-      "The visa was refused. The family gets its refund.",
+      "The visa was refused. The agency's ready money pays the family its refund.",
     ]);
   });
 
