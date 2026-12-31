@@ -1,6 +1,6 @@
 # What agencies told us
 
-These are the answers of people who work with refused visas. Their words are theirs. We did not measure or check them, and we keep the critical ones, too.
+These are the answers of people who work with refused visas. These are their words, not our measurements, and the critical ones are here, too.
 
 ## Lemon Academy Yurtdışı Eğitim, 29 December 2026
 
@@ -29,7 +29,7 @@ We told them the idea like this: when a visa is refused, the family gets the ref
 
 ### Our second question
 
-**Would it be easier to use if the money paid in advance came from an escrow account like that one, and not from the agency?** The answer was about how fees are paid today, so this question is still open:
+**Would it be easier to use if the money paid in advance came from an escrow account like that one, and not from the agency?** The answer was about how fees are paid today:
 
 > Okul ücretleri İrlanda'da zaten okula ödenmesi gerekiyor vize koşulu gereği onun için zaten danışmanlık firmalarına bir şey ödemiyorlar ekstra bir hizmet almazlarsa ekstra hizmetler genelde 100 Euro 200 Euro 300 Euro falan oluyor […]
 
@@ -52,6 +52,7 @@ In English: the changes you made for the large fees look positive.
 ### What we take from it
 
 - **The wait is real.** A rule of 20 working days exists, and it still sometimes takes longer.
+- **The school fee doesn't pass through the agency.** So the agency's ready money is its own money, and that is why it must be able to decide its own risk.
 - **Bank details matter.** With ArrivalPay, the refund goes to the account written in the promise. That account has to be right from the start, because nobody can change it later.
 - **The agency must be able to decide its own risk.** Three things in the contract do this today:
   - It can never lose more than the ready money it puts in, and it can start with a small amount ([code](../contracts/arrivalpay/src/reserve.rs)).

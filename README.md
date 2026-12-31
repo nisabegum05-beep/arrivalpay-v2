@@ -170,7 +170,8 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
 
 - **The wait is real.** Ireland's rule is 20 working days, but it can take longer. They see it most in Ireland, and at some schools in Malta.
 - **Bank details often stop a refund.** If the IBAN, name or address doesn't match, the money goes back to the school. With ArrivalPay, the refund goes straight to the account written in the promise.
-- **Ireland already has one answer.** They told us about TransferMate's escrow account: the fee waits there until the visa answer, and after a refusal it usually comes back within 15 days. ArrivalPay is for schools without such an account. The school locks no money, and the family is paid from the agency's ready money, as long as it covers the refund.
+- **The school fee doesn't pass through the agency.** In Ireland, the visa rules require students to pay it to the school. They pay the agency only for extra services. ArrivalPay keeps it that way: the family still pays the school, and the agency only adds ready money for refunds.
+- **Ireland already has one answer.** They told us about TransferMate's escrow account: the fee waits there until the visa answer, and after a refusal it usually comes back within 15 days. ArrivalPay is for schools without such an account, and for refunds that still come late. The school locks no money, and the family is paid from the agency's ready money, as long as it covers the refund.
 
 **Their concern:** the amounts are too large for an agency to take this risk. **Our answer** is that the agency decides how large its risk is:
 

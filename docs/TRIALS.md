@@ -24,4 +24,4 @@ A fourth person said that they understood it quickly and did it.
 
 ## What we take from it
 
-All three answers are about the refund. None of them names the agency's ready money, which pays it. So `Play it for me` now says who pays.
+All three answers are about the refund. We wanted the agency's ready money to be just as clear, so `Play it for me` now says who pays.
