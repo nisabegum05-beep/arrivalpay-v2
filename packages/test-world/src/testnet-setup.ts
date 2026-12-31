@@ -55,13 +55,18 @@ export async function fundAccount(
     const answer = await ask(`${network.friendbotUrl}?addr=${address}`, {
       signal: AbortSignal.timeout(FRIENDBOT_TIMEOUT_MS),
     }).catch(() => undefined);
-    if (answer?.ok) return;
+    if (answer?.ok || (answer && (await isFunded(answer)))) return;
     if (answer) reason = `HTTP ${answer.status}`;
     await new Promise((resolve) => setTimeout(resolve, pauseMs));
   }
   throw new SetupError(
     `Friendbot, which gives out free test XLM, could not create an account (${reason}). Try again in a few minutes.`,
   );
+}
+
+/** An earlier try has worked and only its answer was lost. */
+async function isFunded(answer: Response): Promise<boolean> {
+  return /already funded/.test(await answer.text().catch(() => ""));
 }
 
 /** One transaction for all accounts, because Friendbot limits how often it can be asked. */

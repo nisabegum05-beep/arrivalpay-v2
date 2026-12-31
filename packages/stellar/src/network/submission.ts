@@ -1,4 +1,4 @@
-import { rpc, scValToNative } from "@stellar/stellar-sdk";
+import { rpc, scValToNative, type Transaction } from "@stellar/stellar-sdk";
 import { formatAmount } from "@arrivalpay/core";
 import { NETWORK_BUSY } from "../errors/contract-error.ts";
 import type { PreparedInvocation } from "./invocations.ts";
@@ -14,7 +14,10 @@ import {
 /** How long a transaction can still enter a ledger after it was prepared. */
 export const VALID_FOR_SECONDS = 180;
 const MAX_SENDS = 5;
+/** After the server said that its queue is full. */
 const SEND_AGAIN_MS = 3_000;
+/** After sending got no answer. Two ledgers have closed by then, so a transaction that arrived shows. */
+const LOST_AFTER_MS = 10_000;
 const LOOK_AGAIN_MS = 2_000;
 /** Enough to see a ledger after the transaction has expired. */
 const LOOK_FOR_MS = 210_000;
@@ -43,31 +46,25 @@ export async function submitInvocation(
   signedXdr: string,
 ): Promise<InvocationResult> {
   const signed = verifySignedTransaction(invocation.xdr, signedXdr, invocation.sourceAddress);
-  const hash = transactionHash(signed);
   hasSent = true;
-  for (let attempt = 1; attempt <= MAX_SENDS; attempt++) {
-    const status = await sorobanServer.sendTransaction(signed).then(
-      (sent) => sent.status,
-      () => "UNKNOWN" as const,
-    );
-    // Only a first rejection is final. A later one may mean that an earlier try did run.
-    if (status === "ERROR" && attempt === 1)
-      return {
-        hash,
-        state: "failed",
-        message:
-          "Stellar rejected this transaction before it was included. Refresh your account and try again.",
-      };
-    if (status !== "TRY_AGAIN_LATER") return waitForResult(hash, invocation.expiresAt);
-    const seen = await invocationStatus(hash, invocation.expiresAt);
-    if (seen.state !== "pending") return seen;
-    await sleep(SEND_AGAIN_MS);
-  }
-  return {
-    hash,
-    state: "pending",
-    message: `${NETWORK_BUSY} Check this transaction before starting another.`,
-  };
+  const answer = await send(signed);
+  // Only a first rejection is final. A later one may mean that an earlier try did run.
+  if (answer === "ERROR")
+    return {
+      hash: transactionHash(signed),
+      state: "failed",
+      message:
+        "Stellar rejected this transaction before it was included. Refresh your account and try again.",
+    };
+  return waitForResult(signed, invocation.expiresAt, answer);
+}
+
+/** `UNKNOWN` means that no answer came, so the transaction may have arrived or not. */
+function send(signed: Transaction): Promise<string> {
+  return sorobanServer.sendTransaction(signed).then(
+    ({ status }) => status,
+    () => "UNKNOWN",
+  );
 }
 
 /** Asks for a transaction by its hash. `failed` means that it can no longer change anything. */
@@ -101,17 +98,41 @@ export async function invocationStatus(hash: string, expiresAt: number): Promise
 }
 
 /**
- * A server that gives no answer says nothing about the transaction, so the search goes on until the
- * transaction can no longer run. The clock of the device only ends the search, it decides no result.
+ * Looks for the transaction until it can no longer run. The same envelope is sent again only when the
+ * chain has just answered that it is not there. The clock of the device may stop that, and it ends the
+ * search, but it decides no result.
  */
-async function waitForResult(hash: string, expiresAt: number): Promise<InvocationResult> {
+async function waitForResult(
+  signed: Transaction,
+  expiresAt: number,
+  answer: string,
+): Promise<InvocationResult> {
+  const hash = transactionHash(signed);
   const end = Date.now() + LOOK_FOR_MS;
+  let last = { answer, at: Date.now() };
+  let sends = 1;
   while (Date.now() < end) {
+    // A server that gives no answer says nothing about the transaction.
     const seen = await invocationStatus(hash, expiresAt).catch(() => undefined);
     if (seen && seen.state !== "pending") return seen;
-    await sleep(LOOK_AGAIN_MS);
+    const isRefused = last.answer === "TRY_AGAIN_LATER";
+    const isLost = last.answer === "UNKNOWN" && Date.now() - last.at >= LOST_AFTER_MS;
+    await sleep(isRefused ? SEND_AGAIN_MS : LOOK_AGAIN_MS);
+    const canRun = Date.now() / 1000 < expiresAt;
+    if (seen && (isRefused || isLost) && canRun && sends < MAX_SENDS) {
+      last = { answer: await send(signed), at: Date.now() };
+      sends++;
+    }
   }
-  return unconfirmed(hash);
+  return last.answer === "TRY_AGAIN_LATER" ? busy(hash) : unconfirmed(hash);
+}
+
+function busy(hash: string): InvocationResult {
+  return {
+    hash,
+    state: "pending",
+    message: `${NETWORK_BUSY} Check this transaction before starting another.`,
+  };
 }
 
 function unconfirmed(hash: string): InvocationResult {

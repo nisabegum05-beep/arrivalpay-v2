@@ -1,11 +1,12 @@
 import {
   Account,
   Contract,
+  Keypair,
   rpc,
   scValToNative,
   type Transaction,
   TransactionBuilder,
-  type xdr,
+  xdr,
 } from "@stellar/stellar-sdk";
 import { displayAmount, formatAmount } from "@arrivalpay/core";
 import {
@@ -48,21 +49,26 @@ export type PreparedInvocation = {
   expected: unknown;
 };
 
-/** Nothing is sent here, so only the answer that there is no such account ends the search at once. */
 async function loadAccount(address: string) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await sorobanServer.getAccount(address);
-    } catch (error) {
-      if (error instanceof Error && error.message.startsWith("Account not found"))
-        throw new SorobanError(
-          "ACCOUNT_MISSING",
-          "This account needs to exist and hold XLM on Testnet before it can use the contract.",
-        );
-      if (attempt === MAX_SIMULATIONS) throw safeContractError(undefined);
-      await sleep(SIMULATE_AGAIN_MS);
-    }
+  try {
+    return await sorobanServer.getAccount(address);
+  } catch {
+    if (!(await isMissing(address))) throw safeContractError(undefined);
+    throw new SorobanError(
+      "ACCOUNT_MISSING",
+      "This account needs to exist and hold XLM on Testnet before it can use the contract.",
+    );
   }
+}
+
+/** The SDK words a lost connection as a missing account, so the ledger is asked once more. */
+async function isMissing(address: string): Promise<boolean> {
+  const accountId = Keypair.fromPublicKey(address).xdrAccountId();
+  const key = xdr.LedgerKey.account(new xdr.LedgerKeyAccount({ accountId }));
+  return sorobanServer.getLedgerEntries(key).then(
+    ({ entries }) => entries.length === 0,
+    () => false,
+  );
 }
 
 /** Simulates an operation and returns it ready to sign. Throws before any signature if it would fail. */

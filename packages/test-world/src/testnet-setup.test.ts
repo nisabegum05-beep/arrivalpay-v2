@@ -13,6 +13,16 @@ describe("friendbot", () => {
     expect(download).toHaveBeenCalledTimes(2);
   });
 
+  it("has done its work when it says that the account is there already", async () => {
+    const funded = { status: 400, detail: "account already funded to starting balance" };
+    const download = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("the answer was lost"))
+      .mockResolvedValue(new Response(JSON.stringify(funded), { status: 400 }));
+    await fundAccount("G", download, 0);
+    expect(download).toHaveBeenCalledTimes(2);
+  });
+
   it.each([
     ["it refuses", () => answer(429), /HTTP 429/],
     ["it does not answer", () => Promise.reject(new Error("offline")), /no answer/],
