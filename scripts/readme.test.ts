@@ -59,7 +59,9 @@ describe("README", () => {
       "The school, for repaying the agent",
     ];
     const fees = steps.reduce((sum, who) => sum + feeOf(who), 0);
-    expect(readme).toContain(`**${fees.toFixed(2)} XLM in all, nothing from the family**`);
+    expect(readme).toContain(
+      `**${fees.toFixed(2)} XLM in all, and the family doesn't have to pay any of it**`,
+    );
   });
 
   it("links only to transactions that npm run verify:evidence asks about, and the other way round", () => {

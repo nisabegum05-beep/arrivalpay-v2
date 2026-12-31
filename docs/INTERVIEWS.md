@@ -35,9 +35,13 @@ We told them the idea like this: when a visa is refused, the family gets the ref
 
 In English: in Ireland the visa rules already require the fee to be paid to the school. So students pay the agency nothing, unless they take an extra service, and those usually cost about 100, 200 or 300 euros.
 
-They also offered to share the project with their students, and we are staying in touch.
+They also offered to share the project, and we are staying in touch:
 
-### Their reply to our changes, 31 December 2026
+> […] paylaşınca linkini verebilirseniz biz de gruplarımızda falan paylaşırız öğrencilerimizle paylaşırız hani böyle eğer destek olmak ve denemek isteriz
+
+In English: when you publish it, if you can give us the link, we will share it in our groups and with our students. We would like to support it and try it.
+
+### Their reply, 31 December 2026
 
 We showed them how the agency limits its own risk.
 

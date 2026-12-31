@@ -37,7 +37,7 @@ Each point first says what holds, and then where it ends. Everything runs on Ste
 
 **Lists**
 
-- **Real lists are read and checked, and test money moves with made-up ones.** Ireland and Czechia are two examples.
+- **Real lists are read and checked. Test money moves with made-up lists and with a copy of a real one.** Ireland and Czechia are two examples.
   The refund needs a visa office that publishes its decisions, and a reader for its files.
 - **A list needs days.** With the standard times it may cover at most 14, so an office that publishes once a month
   needs a contract with other times. The list of the Czech consulate in Los Angeles holds all decisions so far without

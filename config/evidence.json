@@ -80,6 +80,12 @@
     "transaction": "1f635191b1815f12250b9091d6f201e7ffef8ec43f2caa8c4dc8849db8a56b27"
   },
   {
+    "what": "A copy of a real list opens a refund",
+    "transaction": "36c81fc4be908f03212f487d3d0ae832d1e9f5d4405614699592c67042e2a513",
+    "amount": "25",
+    "asset": "TESTUSD"
+  },
+  {
     "what": "A browser wallet signs, and the family gets its refund",
     "transaction": "7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b",
     "amount": "25",

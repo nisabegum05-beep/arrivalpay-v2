@@ -51,7 +51,8 @@ The evidence for the problem. No student and no school with a complaint is named
 | One university in the United Kingdom asks for a deposit of at least £4,000 before the visa papers, and its policy is not to refund it after a refusal                                                                                                                                           | [The PIE News, 26 May 2026](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)                                                                             | 28 Dec 2026 |
 | Several agents each reported 50 to 100 open disputes about deposits after failed visa interviews                                                                                                                                                                                                | [The PIE News, 26 May 2026](https://thepienews.com/the-pie-investigates-the-real-cost-of-non-refundable-deposits)                                                                             | 28 Dec 2026 |
 | An agency that sends students to Ireland says that refunds sometimes take longer than the 20 working days, that wrong bank details often send them back, and that agencies would not take the risk of paying in advance, because the amounts are very large                                     | Lemon Academy Yurtdışı Eğitim, 29 December 2026, published with its permission: [INTERVIEWS.md](INTERVIEWS.md)                                                                                |
-| The same agency says that our changes for the large fees look positive                                                                                                                                                                                                                          | Lemon Academy Yurtdışı Eğitim, 31 December 2026, published with its permission: [INTERVIEWS.md](INTERVIEWS.md)                                                                                |
+| We showed the same agency how it limits its own risk. Its reply: “The changes you made for the large fees look positive.”                                                                                                                                                                       | Lemon Academy Yurtdışı Eğitim, 31 December 2026, published with its permission: [INTERVIEWS.md](INTERVIEWS.md)                                                                                |
+| The same agency offered to share the link in its groups and with its students, and would like to support it and try it                                                                                                                                                                          | Lemon Academy Yurtdışı Eğitim, 29 December 2026, published with its permission: [INTERVIEWS.md](INTERVIEWS.md)                                                                                |
 | A private high school in the United Kingdom asks for a full term before it issues the visa papers. After a refusal it keeps a deposit of £2,000 and a registration fee of £500                                                                                                                  | [The fee page of the school](https://northlondongrammar.com/school-fees/)                                                                                                                     | 28 Dec 2026 |
 | A student from India had paid 190,000 lira for a six-month language course in Istanbul. The visa was refused on 27 May 2025. The student said that the school delayed the refund. It came on 6 May 2026, more than 11 months after the refusal, after the ombudsman of Türkiye had stepped in   | [DHA, 20 May 2026](https://www.dha.com.tr/gundem/vizesi-reddedilen-hintli-ogrencinin-turkce-egitim-ucreti-kdk-karariyla-iade-edildi-2876701)                                                  | 28 Dec 2026 |
 | The mediator for education in France reports cases of foreign students who did not get a visa and could not get their fees back from a private school                                                                                                                                           | [French Senate, 4 February 2026](https://www.senat.fr/rap/l25-350/l25-3501.pdf#page=16), note 1                                                                                               | 28 Dec 2026 |
@@ -102,16 +103,17 @@ What it does not do is in [LIMITS.md](LIMITS.md).
 
 ## Commands
 
-The first eight need only Node 24 or newer and Git. The README names the tools for the others.
+The first nine need only Node 24 or newer and Git. The README names the tools for the others.
 
 | Command                                              | What it shows                                                                                              | Result                                                                      | Measured    |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------- |
 | `npm run web`                                        | The website on this computer, at http://localhost:5173                                                     | See [The website](#the-website)                                             | 28 Dec 2026 |
 | `npm run demo`                                       | Four refund examples, first days and a swap                                                                | `RESULT: every example ended as it should.`                                 | 27 Dec 2026 |
 | `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                                 | See [Official lists](#official-lists)                                       | 27 Dec 2026 |
-| `npm run verify:evidence`                            | Asks Stellar about every transaction that the README links to: did it succeed, and did it move the amount? | `RESULT: All 19 transactions succeeded on Stellar, with the amounts above.` | 29 Dec 2026 |
+| `npm run replay:testnet`                             | A refund on Testnet with a copy of a real list: new numbers and dates, same decisions (example: Ireland)   | See [A copy of a real list](#a-copy-of-a-real-list)                         | 31 Dec 2026 |
+| `npm run verify:evidence`                            | Asks Stellar about every transaction that the README links to: did it succeed, and did it move the amount? | `RESULT: All 20 transactions succeeded on Stellar, with the amounts above.` | 29 Dec 2026 |
 | `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland)     | `row: yes / changed row: no`                                                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                               | 964 tests passed                                                            | 31 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                               | 975 tests passed                                                            | 31 Dec 2026 |
 | `npm run web:build`                                  | Builds the website into `apps/web/dist`                                                                    | `✓ built`                                                                   | 28 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                         | `No secret keys found.`                                                     | 28 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                                  | 93 tests passed                                                             | 28 Dec 2026 |
@@ -171,8 +173,8 @@ and one payment of 15 from the family to the student after an approved visa. All
 The page makes the test accounts, the contract and the ready money ready while it is read, from three seconds after it is
 visible. The promise, the checks and the refund are sent only after the press. In a text, write "less than a minute".
 
-GitHub compares the hash of the Wasm with `config/deployments.testnet.json` on every push, and asks Stellar every day
-about the payments in the README: `.github/workflows/ci.yml` and `.github/workflows/evidence.yml`.
+GitHub compares the hash of the Wasm with `config/deployments.testnet.json` on every push, and is scheduled to ask Stellar
+every day about the payments in the README: `.github/workflows/ci.yml` and `.github/workflows/evidence.yml`.
 
 The swap of XLM is only in `npm run demo`, not on the website.
 
@@ -206,6 +208,22 @@ three.
 The command also checks every row. In the three lists together, 1,029 of 1,029 published decisions are proven,
 and with the answer changed, 1,029 of 1,029 are rejected. Measured on 29 December 2026.
 
+## A copy of a real list
+
+`npm run replay:testnet` pays a refund on Testnet with a copy of the list that the lasting contract holds. It reads the
+published file from the web, keeps it in memory and stops if its file hash or its root is not the confirmed one. No
+real number is shown, stored or sent.
+
+| What                                             | Value                                                                                                                                                                              | Checked     |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| The real list                                    | Embassy of Ireland, Ankara, 13 to 20 June 2026: 224 decisions, 183 approved and 41 refused                                                                                         | 31 Dec 2026 |
+| The copy                                         | 224 decisions, 183 approved and 41 refused, published by the made-up office `test-ie`                                                                                              | 31 Dec 2026 |
+| Kept                                             | Every decision                                                                                                                                                                     | 31 Dec 2026 |
+| Replaced                                         | The application numbers (random, starting with 0000), the dates and the order of the rows                                                                                          | 31 Dec 2026 |
+| A refusal in the copy paid the family            | [25 TESTUSD](https://stellar.expert/explorer/testnet/tx/36c81fc4be908f03212f487d3d0ae832d1e9f5d4405614699592c67042e2a513): the family from 0 to 25, the ready money from 100 to 75 | 31 Dec 2026 |
+| The same row with the answer changed to approved | Blocked with `INVALID_PROOF`, nothing was sent                                                                                                                                     | 31 Dec 2026 |
+| Two runs in a row from a clean clone             | 45 and 46 seconds, both with `RESULT: a refusal in the copy paid the family 25 TESTUSD`                                                                                            | 31 Dec 2026 |
+
 ## Times
 
 From one run of `npm run demo`. The same run made every link under
@@ -227,28 +245,30 @@ In a text, write "a few seconds after the second confirmation" and "about two mi
 
 ## Fees
 
-In XLM, paid to the network. The rows with a link are from the same run.
+In XLM, paid to the network. The rows with a link are from the same run, unless a row names another one.
 
-| Who and what                                                                       | Fee        | Evidence                                                                                                                   | Measured    |
-| ---------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| The family, for its refund                                                         | 0          | It sends no transaction. Printed at the end of the demo                                                                    | 27 Dec 2026 |
-| The school, for a promise                                                          | 0.1190800  | [Transaction](https://stellar.expert/explorer/testnet/tx/5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f) | 27 Dec 2026 |
-| The school, for repaying the agent                                                 | 0.0015899  | [Transaction](https://stellar.expert/explorer/testnet/tx/244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91) | 27 Dec 2026 |
-| The agent, for putting money into the reserve                                      | 0.0102061  | [Transaction](https://stellar.expert/explorer/testnet/tx/c248833a7b164b5c901e78d4686b94dbf2846903c042dd8b7c3dbd4c0e726dab) | 27 Dec 2026 |
-| The agent, for the limit of a school                                               | 0.0546681  | [Transaction](https://stellar.expert/explorer/testnet/tx/1e2cdc0bc9c75290c18328c6cfa0bd1709bc787d9775fb8302bcc3eccc7e3486) | 27 Dec 2026 |
-| The checker who confirms a list first, with the rent for storing it                | 0.0967640  | [Transaction](https://stellar.expert/explorer/testnet/tx/284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6) | 27 Dec 2026 |
-| The checker who confirms it second                                                 | 0.0007654  | [Transaction](https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a) | 27 Dec 2026 |
-| Whoever proves the refusal                                                         | 0.0023277  | [Transaction](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7) | 27 Dec 2026 |
-| One payment of the first days                                                      | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738) | 27 Dec 2026 |
-| One swap                                                                           | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) | 27 Dec 2026 |
-| Daily use in the four examples together                                            | 1.5150712  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
-| Accounts, token and four contracts of the demo                                     | 0.7301871  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
-| New code: the upload                                                               | 1.6316753  | [Transaction](https://stellar.expert/explorer/testnet/tx/26f1b7f44c7b008b23ab8be77fb8992a754cf56a182a484c302b31fb789523d1) | 27 Dec 2026 |
-| New code: the first contract from it, which pays the rent of the code for 180 days | 40.3089212 | [Transaction](https://stellar.expert/explorer/testnet/tx/45f121ef5b2a5ff753f979e93bc860e70c2061f448b7399992f69f896a46951b) | 27 Dec 2026 |
-| The next contract from the same code                                               | 0.1921576  | [Transaction](https://stellar.expert/explorer/testnet/tx/30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645) | 27 Dec 2026 |
+| Who and what                                                                        | Fee        | Evidence                                                                                                                   | Measured    |
+| ----------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| The family, for its refund                                                          | 0          | It sends no transaction. Printed at the end of the demo                                                                    | 27 Dec 2026 |
+| The school, for a promise                                                           | 0.1190800  | [Transaction](https://stellar.expert/explorer/testnet/tx/5d837ead407d20b3b1e73b2d9b98b4ef7af7be0b31e4a6a8ed949fb9430ed11f) | 27 Dec 2026 |
+| The school, for repaying the agent                                                  | 0.0015899  | [Transaction](https://stellar.expert/explorer/testnet/tx/244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91) | 27 Dec 2026 |
+| The agent, for putting money into the reserve                                       | 0.0102061  | [Transaction](https://stellar.expert/explorer/testnet/tx/c248833a7b164b5c901e78d4686b94dbf2846903c042dd8b7c3dbd4c0e726dab) | 27 Dec 2026 |
+| The agent, for the limit of a school                                                | 0.0546681  | [Transaction](https://stellar.expert/explorer/testnet/tx/1e2cdc0bc9c75290c18328c6cfa0bd1709bc787d9775fb8302bcc3eccc7e3486) | 27 Dec 2026 |
+| The checker who confirms a list first, with the rent for storing it                 | 0.0967640  | [Transaction](https://stellar.expert/explorer/testnet/tx/284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6) | 27 Dec 2026 |
+| The checker who confirms it second                                                  | 0.0007654  | [Transaction](https://stellar.expert/explorer/testnet/tx/c8ab53ef49951df7569a0a3aaa5f05d20701ce06cab1ca17bbdb75aa203cba4a) | 27 Dec 2026 |
+| Whoever proves the refusal                                                          | 0.0023277  | [Transaction](https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7) | 27 Dec 2026 |
+| The family, when it sends the proof itself, as on the website: a run of 31 December | 0.0034057  | [Transaction](https://stellar.expert/explorer/testnet/tx/845ee23d302fa4491ec3bad7769b33cef51ec0c645349c3432237f375d9f61ea) | 31 Dec 2026 |
+| One payment of the first days                                                       | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/a5710867c94d26a161b6f2e7985314946eb80731d4b45dd58d4c27284a608738) | 27 Dec 2026 |
+| One swap                                                                            | 0.0000100  | [Transaction](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) | 27 Dec 2026 |
+| Daily use in the four examples together                                             | 1.5150712  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
+| Accounts, token and four contracts of the demo                                      | 0.7301871  | Printed at the end of the demo                                                                                             | 27 Dec 2026 |
+| New code: the upload                                                                | 1.6316753  | [Transaction](https://stellar.expert/explorer/testnet/tx/26f1b7f44c7b008b23ab8be77fb8992a754cf56a182a484c302b31fb789523d1) | 27 Dec 2026 |
+| New code: the first contract from it, which pays the rent of the code for 180 days  | 40.3089212 | [Transaction](https://stellar.expert/explorer/testnet/tx/45f121ef5b2a5ff753f979e93bc860e70c2061f448b7399992f69f896a46951b) | 27 Dec 2026 |
+| The next contract from the same code                                                | 0.1921576  | [Transaction](https://stellar.expert/explorer/testnet/tx/30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645) | 27 Dec 2026 |
 
 One refund takes five of these: the promise, both confirmations, the proof and the repayment. Together they
-cost 0.2205270 XLM, and the family pays none of it. Other refunds can use the same confirmed list.
+cost 0.2205270 XLM. In that run somebody else sent the proof, so the family paid none of it. On the website the family
+sends the proof itself and pays its fee. Other refunds can use the same confirmed list.
 
 A contract call offers up to 0.001 XLM for its place in a ledger (`packages/stellar/src/network/invocations.ts`).
 Only what that ledger needs is charged, 0.00001 in a quiet one, so the fees above stay as they are. On 28

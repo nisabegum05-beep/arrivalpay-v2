@@ -37,22 +37,24 @@
 </p>
 
 <p align="center">
-  <sub>A real refund on the family's screen. The wait of 7 seconds is shortened.</sub><br>
+  <sub>A refund on the family's screen, on Stellar testnet. The wait of 7 seconds is shortened.</sub><br>
   On chain: <a href="https://stellar.expert/explorer/testnet/tx/25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7">a refund of 25</a> · <a href="https://stellar.expert/explorer/testnet/contract/CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2">the contract that paid it</a>
 </p>
 
 ## Measured
 
-| What                                                              | Result                                       |
-| ----------------------------------------------------------------- | -------------------------------------------- |
-| From the second check of the list to the family's refund          | **5.7 seconds**                              |
-| The refund: promised and received                                 | **25 of 25**                                 |
-| Network fees from the school's promise to its repayment           | **0.22 XLM in all, nothing from the family** |
-| Real visa decisions that our code read and proved                 | **1,029 of 1,029**, from three visa offices  |
-| The same decisions with the answer changed                        | **1,029 of 1,029 rejected**                  |
-| Random sequences of contract calls after which the money added up | **1,000 of 1,000**                           |
+| What                                                              | Result                                                            |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| From the second check of the list to the family's refund          | **5.7 seconds**                                                   |
+| The refund: promised and received                                 | **25 of 25**                                                      |
+| Network fees from the school's promise to its repayment           | **0.22 XLM in all, and the family doesn't have to pay any of it** |
+| Real visa decisions that our code read and proved                 | **1,029 of 1,029**, from three visa offices                       |
+| The same decisions with the answer changed                        | **1,029 of 1,029 rejected**                                       |
+| Random sequences of contract calls after which the money added up | **1,000 of 1,000**                                                |
 
-Measured on 27 and 29 December 2026, on Stellar testnet and on public visa lists. No payment depends on the real lists. [Every number with its evidence](docs/FACTS.md)
+Measured on 27 and 29 December 2026, on Stellar testnet and on public visa lists. The real lists themselves move no money. [Every number with its evidence](docs/FACTS.md)
+
+**A copy of a real list has moved test money.** We took the list that Ireland's embassy in Ankara published for 13 to 20 June 2026 and replaced the application numbers and the dates. Every decision stayed as published. Two checkers confirmed the copy, and a refusal in it [paid the family 25 test dollars](https://stellar.expert/explorer/testnet/tx/36c81fc4be908f03212f487d3d0ae832d1e9f5d4405614699592c67042e2a513).
 
 ## What families go through
 
@@ -168,6 +170,7 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
 
 - **The wait is real.** Ireland's rule is 20 working days, but it can take longer. They see it most in Ireland, and at some schools in Malta.
 - **Bank details often stop a refund.** If the IBAN, name or address doesn't match, the money goes back to the school. With ArrivalPay, the refund goes straight to the account written in the promise.
+- **Ireland already has one answer.** They told us about TransferMate's escrow account: the fee waits there until the visa answer, and after a refusal it usually comes back within 15 days. ArrivalPay is for schools without such an account. The school locks no money, and the family is paid from the agency's ready money, as long as it covers the refund.
 
 **Their concern:** the amounts are too large for an agency to take this risk. **Our answer** is that the agency decides how large its risk is:
 
@@ -178,9 +181,11 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
   </picture>
 </p>
 
-**We showed them these changes.** Their reply: “The changes you made for the large fees look positive.”
+For example, an agency that puts in €5,000 and sets a limit of €2,500 for each school can lose at most €2,500 with one school and €5,000 in all.
 
-They also offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
+**We showed them how the agency limits its risk.** Their reply: “The changes you made for the large fees look positive.”
+
+**They want to try it.** They offered to share the link in their groups and with their students, and said that they would like to support it and try it. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
 
 ## Who pays
 
@@ -196,13 +201,14 @@ The student pays at the start, and the fee waits until the visa answer. This is 
 
 ## Try it yourself
 
-| We say                              | You do                                                                                                    | You see                                                                        |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| One press shows a whole refund      | Open [the app](https://arrivalpay.vercel.app) and press `Play it for me`. No wallet needed                | In less than a minute the family goes from 0 to 25, with a link to the payment |
-| A refused visa pays the family      | Open [the app](https://arrivalpay.vercel.app), press `Start demo` and follow the steps to `Get my refund` | 0 becomes 25, with a link to the payment                                       |
-| The payments on this page are real  | `npm run verify:evidence`                                                                                 | Every transaction, checked on Stellar in a few seconds                         |
-| Real visa lists can be read         | `npm run list:check -- --source cz-losangeles`                                                            | Every published decision proven, no number shown                               |
-| The whole story runs in one command | `npm run demo`                                                                                            | `RESULT: every example ended as it should.`                                    |
+| We say                                   | You do                                                                                                    | You see                                                                        |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| One press shows a whole refund           | Open [the app](https://arrivalpay.vercel.app) and press `Play it for me`. No wallet needed                | In less than a minute the family goes from 0 to 25, with a link to the payment |
+| A refused visa pays the family           | Open [the app](https://arrivalpay.vercel.app), press `Start demo` and follow the steps to `Get my refund` | 0 becomes 25, with a link to the payment                                       |
+| The payments on this page are real       | `npm run verify:evidence`                                                                                 | Every transaction, checked on Stellar in a few seconds                         |
+| Real visa lists can be read              | `npm run list:check -- --source cz-losangeles`                                                            | Every published decision proven, no number shown                               |
+| A copy of a real list can open a payment | `npm run replay:testnet`                                                                                  | The family goes from 0 to 25, and no real number is shown                      |
+| The whole story runs in one command      | `npm run demo`                                                                                            | `RESULT: every example ended as it should.`                                    |
 
 The commands need `npm ci` first. To sign for the family yourself, press `Use your own wallet` in the app and connect Varial, formerly Freighter.
 
@@ -258,7 +264,7 @@ Everything here works today, and every row has its proof.
 | Pressing `Pay` twice makes one payment                                                  | [The only payment](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625)                                                                                                                                                                                                                                  |
 | A browser wallet signs for the family                                                   | [Signed with Varial](https://stellar.expert/explorer/testnet/tx/7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b)                                                                                                                                                                                                                                |
 | The same contract code also refunds in Circle's test USDC                               | [25 USDC paid](https://stellar.expert/explorer/testnet/tx/a31aa3a2e1865a4742ced67c41d426e0c32560bfaf5b11f73f6bab57fe11b76e)                                                                                                                                                                                                                                      |
-| 964 TypeScript and 93 contract tests pass                                               | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
+| 975 TypeScript and 93 contract tests pass                                               | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
 
 **Built during the hackathon.** This repository was started on 27 December 2026, during Stellar Hacks: Full Orbit. The contract, the list readers, the refund and the website are all new. Some files come from an earlier project, ArrivalPAY. Full list: [docs/ORIGIN.md](docs/ORIGIN.md)
 
@@ -272,11 +278,11 @@ The contract refuses it, and a test shows each case.
 | Confirm a false list alone           | Two different checkers must confirm the same one | [Test](contracts/arrivalpay/src/test/evidence.rs#L29 "a_list_needs_two_confirmations")                           |
 | Make a promise in a school's name    | Only the school's own signature counts           | [Test](contracts/arrivalpay/src/test/promises.rs#L152 "only_the_signature_of_the_school_makes_a_promise")        |
 | Sign after the refusal is known      | The list must start after the signature          | [Test](contracts/arrivalpay/src/test/evidence.rs#L42 "the_list_must_start_after_the_promise_was_signed")         |
-| Use one result twice                 | A result is processed once                       | [Test](contracts/arrivalpay/src/test/settling.rs#L149 "a_result_is_not_processed_twice")                         |
+| Settle the same promise twice        | A promise is settled once                        | [Test](contracts/arrivalpay/src/test/settling.rs#L149 "a_result_is_not_processed_twice")                         |
 | Call a missing application refused   | Not in the list means no decision                | [Test](contracts/arrivalpay/src/test/evidence.rs#L114 "an_application_that_is_not_in_the_list_is_not_a_refusal") |
 | Withdraw money that a family is owed | Money for a proven refusal stays                 | [Test](contracts/arrivalpay/src/test/withdrawals.rs#L125 "money_for_a_proven_debt_stays_in_the_reserve")         |
 
-Two checkers who confirm the same wrong list together are not stopped: [limits](docs/LIMITS.md).
+Two things to know: this works as long as two of the three checkers are honest, and within its limit a school can sign more than one promise for one application. [Details](docs/LIMITS.md)
 
 ## How the code is checked
 
@@ -338,7 +344,7 @@ More: [how it is built](docs/ARCHITECTURE.md), [the contract](docs/CONTRACT.md),
 
 ## About this demo
 
-Every signature, confirmation and payment here really happens on Stellar testnet, with test money. Our test accounts play the schools, the agency, the checkers and the sellers. The refunds in this demo use example visa lists. We also read the real public lists, but no payment depends on them. The people and the exchange rate are examples, and the late repayment uses short time limits. All limits: [docs/LIMITS.md](docs/LIMITS.md)
+Every signature, confirmation and payment here really happens on Stellar testnet, with test money. Our test accounts play the schools, the agency, the checkers and the sellers. The refunds in this demo use example visa lists. We also read the real public lists, and a copy of one, with new numbers and dates, has moved test money. The people and the exchange rate are examples, and the late repayment uses short time limits. All limits: [docs/LIMITS.md](docs/LIMITS.md)
 
 ## License
 

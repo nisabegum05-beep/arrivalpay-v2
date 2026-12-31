@@ -10,24 +10,25 @@ the modules. Everything runs on Stellar Testnet.
 
 ## Commands
 
-| Command                                                                                  | What it does                                                                                |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `npm ci`                                                                                 | Install the exact locked dependencies                                                       |
-| `npm run check`                                                                          | Format, lint, types and TypeScript tests                                                    |
-| `npm run format`                                                                         | Rewrite files in the project format                                                         |
-| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                           |
-| `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust |
-| `npm run check:onchain`                                                                  | Check a row of a real list on chain, without showing it (example: Ireland)                  |
-| `npm run verify:evidence`                                                                | Ask Stellar about every transaction that the README links to. Sends nothing                 |
-| `npm run web`                                                                            | Start the website on this computer: http://localhost:5173                                   |
-| `npm run web:build`                                                                      | Build the website into `apps/web/dist`                                                      |
-| `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`   |
-| `npm run list:check -- --source cz-losangeles`                                           | Check a cumulative list on web pages (example: Czechia). Takes 40 seconds                   |
-| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                         |
-| `cargo fmt --check`                                                                      | Rust format                                                                                 |
-| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                   |
-| `cargo test --locked`                                                                    | Contract tests                                                                              |
-| `stellar contract build --locked`                                                        | Build the contract to Wasm                                                                  |
+| Command                                                                                  | What it does                                                                                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm ci`                                                                                 | Install the exact locked dependencies                                                                        |
+| `npm run check`                                                                          | Format, lint, types and TypeScript tests                                                                     |
+| `npm run format`                                                                         | Rewrite files in the project format                                                                          |
+| `npm run list:check -- --source <id> --file <path or address> --start <day> --end <day>` | Check an official list without showing any number                                                            |
+| `npm run demo`                                                                           | Run the refund examples, the first days and a swap on Testnet. Needs no `.env`, key or Rust                  |
+| `npm run check:onchain`                                                                  | Check a row of a real list on chain, without showing it (example: Ireland)                                   |
+| `npm run replay:testnet`                                                                 | Pay a refund on Testnet with a copy of a real list: new numbers and dates, same decisions (example: Ireland) |
+| `npm run verify:evidence`                                                                | Ask Stellar about every transaction that the README links to. Sends nothing                                  |
+| `npm run web`                                                                            | Start the website on this computer: http://localhost:5173                                                    |
+| `npm run web:build`                                                                      | Build the website into `apps/web/dist`                                                                       |
+| `npm run setup:testnet`                                                                  | Upload the Wasm and deploy the lasting contract. Writes `config/deployments.testnet.json`                    |
+| `npm run list:check -- --source cz-losangeles`                                           | Check a cumulative list on web pages (example: Czechia). Takes 40 seconds                                    |
+| `npm run scan:secrets`                                                                   | Fail if a staged or working file holds a secret key                                                          |
+| `cargo fmt --check`                                                                      | Rust format                                                                                                  |
+| `cargo clippy --locked --all-targets -- -D warnings`                                     | Rust lint                                                                                                    |
+| `cargo test --locked`                                                                    | Contract tests                                                                                               |
+| `stellar contract build --locked`                                                        | Build the contract to Wasm                                                                                   |
 
 Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secrets` must pass.
 
