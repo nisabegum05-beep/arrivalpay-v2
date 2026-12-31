@@ -33,6 +33,13 @@
 - **In a terminal:** `npm ci && npm run demo`
 
 <p align="center">
+  <a href="https://arrivalpay.vercel.app/arrivalpay-demo.mp4"><img src="docs/images/demo-film.jpg" width="640" alt="Watch the ArrivalPay demo film, 90 seconds: a visa is refused, and the family gets its refund from the agency's ready money."></a>
+</p>
+<p align="center">
+  <sub>Watch the demo: 90 seconds, with sound and captions.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/refund.gif" width="520" alt="The school has signed that it owes the family 25 if the visa is refused. The visa is refused, the family presses Get my refund, and 0 becomes 25.">
 </p>
 
