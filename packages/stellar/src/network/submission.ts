@@ -17,8 +17,7 @@ const MAX_SENDS = 5;
 const SEND_AGAIN_MS = 3_000;
 const LOOK_AGAIN_MS = 2_000;
 /** Enough to see a ledger after the transaction has expired. */
-const MAX_LOOKS = 105;
-const MAX_FAILED_LOOKS = 5;
+const LOOK_FOR_MS = 210_000;
 
 export type InvocationResult = TransactionResult & {
   /** The fee that was charged, in XLM. */
@@ -101,16 +100,15 @@ export async function invocationStatus(hash: string, expiresAt: number): Promise
   return unconfirmed(hash);
 }
 
+/**
+ * A server that gives no answer says nothing about the transaction, so the search goes on until the
+ * transaction can no longer run. The clock of the device only ends the search, it decides no result.
+ */
 async function waitForResult(hash: string, expiresAt: number): Promise<InvocationResult> {
-  let failedLooks = 0;
-  for (let look = 1; look <= MAX_LOOKS && failedLooks < MAX_FAILED_LOOKS; look++) {
-    try {
-      const seen = await invocationStatus(hash, expiresAt);
-      if (seen.state !== "pending") return seen;
-      failedLooks = 0;
-    } catch {
-      failedLooks++;
-    }
+  const end = Date.now() + LOOK_FOR_MS;
+  while (Date.now() < end) {
+    const seen = await invocationStatus(hash, expiresAt).catch(() => undefined);
+    if (seen && seen.state !== "pending") return seen;
     await sleep(LOOK_AGAIN_MS);
   }
   return unconfirmed(hash);

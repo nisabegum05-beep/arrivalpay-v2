@@ -53,6 +53,14 @@ it("finds the result by hash after a lost connection, without sending again", as
   expect(rpc.send).toHaveBeenCalledTimes(1);
 });
 
+it("keeps looking while the transaction can still run, however often the network gives no answer", async () => {
+  const noAnswer = Array.from({ length: 10 }, () => new Error("still offline"));
+  const rpc = fakeRpc({ found: [...noAnswer, { status: "SUCCESS" }] });
+  const { result } = await submit();
+  expect(result.state).toBe("confirmed");
+  expect(rpc.send).toHaveBeenCalledTimes(1);
+});
+
 it("looks on chain when the queue is full, and then sends the same envelope again", async () => {
   const rpc = fakeRpc({
     sent: [{ status: "TRY_AGAIN_LATER" }, { status: "TRY_AGAIN_LATER" }, { status: "PENDING" }],
