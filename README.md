@@ -212,7 +212,7 @@ The student pays at the start, and the fee waits until the visa answer. This is 
 
 The commands need `npm ci` first. To sign for the family yourself, press `Use your own wallet` in the app and connect Varial, formerly Freighter.
 
-[Watch the demo](https://arrivalpay.vercel.app/arrivalpay-demo.mp4) in 75 seconds, also [on X](https://x.com/begumerklch/status/2137615963822399515).
+[Watch the demo](https://arrivalpay.vercel.app/arrivalpay-demo.mp4) in 90 seconds. The first version is [on X](https://x.com/begumerklch/status/2137615963822399515).
 
 On 31 December 2026, five people we know tried the live site, following our written steps. Four chose the refused visa, and each received the refund of 25. One chose the approved visa, and 15 from the family reached the student. [What each of them did](docs/TRIALS.md)
 
