@@ -6,26 +6,19 @@ import { type ActionState, runAction, SentenceError, sentenceOf } from "./action
 import { pause, resultOf } from "./earlier.ts";
 import type { Example } from "./examples.ts";
 import { type Facts, haveChanged, isPrepared, readFacts } from "./facts.ts";
-import { Kept } from "./kept.ts";
+import { Kept, type Origin } from "./kept.ts";
 import { networkTime } from "./network-time.ts";
 import { newDemo } from "./new-demo.ts";
 import { type PaymentId, PAYMENTS } from "./payments.ts";
 import type { Checker, Person } from "./people.ts";
 import { type Call, type Do, openAccount, prepare } from "./prepare.ts";
 import { type ActionId, type DemoState, hasHappened } from "./state.ts";
-import { entryOf, type LogEntry, openTransactions, type SavedDemo } from "./storage.ts";
+import { entryOf, type LogEntry, openTransactions } from "./storage.ts";
 import { PROMISED, TO_TAKE_OUT } from "./terms.ts";
 import { trackedSigner } from "./tracked-signer.ts";
 
 const LOOK_AGAIN_MS = 1_500;
 const MAX_LOOKS = 8;
-
-type Origin = {
-  /** The address of the visitor's wallet, when it takes the place of the family. */
-  wallet?: string;
-  /** What the tab kept of this demo before a reload. */
-  saved?: SavedDemo;
-};
 
 /**
  * One visitor's demo on Testnet: its accounts, its contract and what the chain says about them.
@@ -37,11 +30,12 @@ export class Demo {
   readonly #open = openTransactions();
   readonly #clients = new Map<Person, RefundClient>();
   readonly #running = new Map<Person, ActionId>();
+  readonly #save: Origin["save"];
   #kept: Kept | undefined;
   #isStopped = false;
 
-  constructor(example: Example, tell: () => void, { wallet, saved }: Origin) {
-    this.#tell = tell;
+  constructor(example: Example, tell: () => void, { wallet, saved, save }: Origin) {
+    [this.#tell, this.#save] = [tell, save];
     const setup = { phase: "running" } as const;
     this.state = { example, wallet, setup, actions: {}, log: saved?.log ?? [] };
     if (saved) this.#kept = new Kept(saved);
@@ -145,7 +139,8 @@ export class Demo {
       newDemo(example, (id, hash) => this.#log({ id, hash })),
       wallet && openAccount(wallet),
     ]);
-    if (!this.#isStopped) this.#kept = new Kept({ ...made, wallet, log: this.state.log });
+    if (this.#isStopped) return;
+    this.#kept = new Kept({ ...made, wallet, log: this.state.log }, this.#save);
   }
 
   /** The setup cannot go on without this step. */

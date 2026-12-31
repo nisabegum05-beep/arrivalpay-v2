@@ -9,6 +9,8 @@ type PageModule = {
   default: ComponentType;
   /** Runs before the page is shown, so that its first picture is already the right one. */
   enter?: (start?: Start) => void;
+  /** Does the slow part of a demo before the visitor asks for it. */
+  getReady?: () => void;
 };
 /** The address is part of it: two payment links are two pages. */
 export type Shown = { page: Page; address: string; Screen: ComponentType };

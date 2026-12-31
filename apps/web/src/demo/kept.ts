@@ -5,13 +5,24 @@ import { newLink, openLink, type PaymentId, PAYMENTS } from "./payments.ts";
 import { type Party, type Person, signersOf } from "./people.ts";
 import { type SavedDemo, saveDemo } from "./storage.ts";
 
+export type Origin = {
+  /** The address of the visitor's wallet, when it takes the place of the family. */
+  wallet?: string;
+  /** What the tab kept of this demo before a reload. */
+  saved?: SavedDemo;
+  /** Where the demo is kept. Without it, in the tab. */
+  save?: (demo: SavedDemo) => void;
+};
+
 /** What the tab keeps of one demo: its keys, its contract, the file of the family and its links. */
 export class Kept {
   readonly signers: Record<Person, Party>;
   #saved: SavedDemo;
   #hasEnded = false;
+  readonly #store: (demo: SavedDemo) => void;
 
-  constructor(saved: SavedDemo) {
+  constructor(saved: SavedDemo, store: (demo: SavedDemo) => void = saveDemo) {
+    this.#store = store;
     this.signers = signersOf(saved.secrets, saved.wallet);
     this.#saved = saved;
     this.save({});
@@ -29,7 +40,7 @@ export class Kept {
   save(change: Partial<SavedDemo>): void {
     if (this.#hasEnded) return;
     this.#saved = { ...this.#saved, ...change };
-    saveDemo(this.#saved);
+    this.#store(this.#saved);
   }
 
   /** Undefined until the school has signed once. */

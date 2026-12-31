@@ -3,6 +3,7 @@ import { newListeners } from "../app/listeners.ts";
 import { navigate, shownPage } from "../app/navigation.ts";
 import { ROLE_PAGES, type RolePage } from "../app/route.ts";
 import type { Start } from "../examples/cards.ts";
+import { Ahead, type Made } from "./ahead.ts";
 import { Demo } from "./demo.ts";
 import { EXAMPLES } from "./examples.ts";
 import { canPlay, Play } from "./play.ts";
@@ -13,17 +14,39 @@ let current: Demo | undefined;
 /** Does the steps for a visitor who watches. After a reload the visitor does them. */
 let play: Play | undefined;
 const { tell, subscribe } = newListeners();
+const ahead = new Ahead(tell);
 
-/** Makes new accounts and a new contract for this example. An earlier demo of the tab ends. */
+/** Makes the refused example ready before anybody asks, unless this tab has a demo already. */
+export function getReady(): void {
+  if (!current && !loadDemo() && shownPage().page === "home") ahead.begin();
+}
+
+/** Starts this example, with what was made ready for it. An earlier demo of the tab ends. */
 export function startDemo(start: Start): void {
-  const { example, wallet } = start;
-  play?.stop();
   current?.stop();
+  play?.stop();
+  const made = ahead.take(start);
+  if (!made) return startNew(start);
+  void show(start, made).then(() => {
+    const isUnusable = made.demo.state.setup.phase === "failed";
+    if (isUnusable && current === made.demo) startNew(start);
+  });
+}
+
+/** Makes new accounts and a new contract. */
+function startNew(start: Start): void {
+  current?.stop();
+  play?.stop();
   forgetDemo();
-  const demo = new Demo(EXAMPLES[example], tell, { wallet });
+  const demo = new Demo(EXAMPLES[start.example], tell, { wallet: start.wallet });
+  void show(start, { demo, ready: demo.setUp() });
+}
+
+async function show(start: Start, { demo, ready }: Made): Promise<void> {
   const played = canPlay(start) ? new Play(demo, openPerson, tell) : undefined;
   [current, play] = [demo, played];
-  void demo.setUp().then(() => played?.run());
+  await ready;
+  void played?.run();
 }
 
 /** Goes on after a reload with what the tab kept. */

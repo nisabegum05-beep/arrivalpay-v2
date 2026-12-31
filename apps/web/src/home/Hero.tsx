@@ -5,22 +5,20 @@ import { Button } from "../ui/Button.tsx";
 import { WalletLink } from "../wallet/WalletLink.tsx";
 import { Underlined } from "./Underlined.tsx";
 import { useTravel } from "./use-travel.ts";
+import { whenVisible } from "./when-visible.ts";
 import { World } from "./World.tsx";
 import { ZeroTo25 } from "./ZeroTo25.tsx";
 import "./hero.css";
 
 /** After the opening, so that it does not slow it down. */
-const LOAD_NEXT_AFTER_MS = 2_500;
+const GET_READY_AFTER_MS = 3_000;
 
 export function Hero() {
   const land = useRef<HTMLImageElement>(null);
   const student = useRef<HTMLDivElement>(null);
   const travel = useTravel(land, student);
   const { start, problem } = useStart();
-  useEffect(() => {
-    const timer = setTimeout(() => void load("family").catch(() => undefined), LOAD_NEXT_AFTER_MS);
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(() => whenVisible(GET_READY_AFTER_MS, getReady), []);
   return (
     <section className="hero" aria-labelledby="headline">
       <Intro
@@ -33,6 +31,12 @@ export function Hero() {
     </section>
   );
 }
+
+/** The network code comes with the page of the family, and not with this one. */
+const getReady = () =>
+  void load("family")
+    .then((family) => family.getReady?.())
+    .catch(() => undefined);
 
 type IntroProps = { onStart: () => void; onPlay: () => void; problem?: string };
 function Intro({ onStart, onPlay, problem }: IntroProps) {
