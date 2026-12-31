@@ -111,7 +111,7 @@ The first eight need only Node 24 or newer and Git. The README names the tools f
 | `npm run list:check -- --source <id> …`              | An official list, without showing a number (examples: Ireland and Czechia)                                 | See [Official lists](#official-lists)                                       | 27 Dec 2026 |
 | `npm run verify:evidence`                            | Asks Stellar about every transaction that the README links to: did it succeed, and did it move the amount? | `RESULT: All 19 transactions succeeded on Stellar, with the amounts above.` | 29 Dec 2026 |
 | `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland)     | `row: yes / changed row: no`                                                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                               | 947 tests passed                                                            | 31 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                               | 964 tests passed                                                            | 31 Dec 2026 |
 | `npm run web:build`                                  | Builds the website into `apps/web/dist`                                                                    | `✓ built`                                                                   | 28 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                         | `No secret keys found.`                                                     | 28 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                                  | 93 tests passed                                                             | 28 Dec 2026 |
@@ -161,9 +161,15 @@ without a name: four refunds of 25 after a refused visa, 65 to 95 seconds after 
 and one payment of 15 from the family to the student after an approved visa. All five links are in
 [TRIALS.md](TRIALS.md).
 
-`Play it for me` took 41.8, 47.7 and 51.7 seconds from the press of the button to the refund, on 31 December 2026
-at the size of a phone. After it was published, it took 52.3 seconds on the live site:
-[25 paid](https://stellar.expert/explorer/testnet/tx/1fbbe070acf35bea10ecd88103f466d1cf7061ed68c5ff03b6bc71bd3882b68a). In a text, write "about 50 seconds".
+`Play it for me`, from the press of the button to the refund, measured on 31 December 2026 at the size of a phone:
+
+- **Pressed 25 seconds after the page opened:** 24.4, 25.2, 30.4, 30.4 and 34.8 seconds, five runs with 30.4 in the middle.
+- **Pressed as soon as the page opened:** 50.4, 51.5 and 53.8 seconds, three runs with 51.5 in the middle.
+- **Pressed ten minutes after the page opened:** 25.4 seconds, one run:
+  [25 paid](https://stellar.expert/explorer/testnet/tx/af6eeb6e39a4c6f3ae16a775d4c66f29fe1502a8819cef5be46fb2d30cb1b13e).
+
+The page makes the test accounts, the contract and the ready money ready while it is read, from three seconds after it is
+visible. The promise, the checks and the refund are sent only after the press. In a text, write "less than a minute".
 
 GitHub compares the hash of the Wasm with `config/deployments.testnet.json` on every push, and asks Stellar every day
 about the payments in the README: `.github/workflows/ci.yml` and `.github/workflows/evidence.yml`.

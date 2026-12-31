@@ -1,6 +1,6 @@
 # Check ArrivalPay in two minutes
 
-1. Open https://arrivalpay.vercel.app and press `Play it for me`. No wallet needed. In about 50 seconds the family goes from 0 to 25, with a link to the payment.
+1. Open https://arrivalpay.vercel.app and press `Play it for me`. No wallet needed. In less than a minute the family goes from 0 to 25, with a link to the payment.
 2. To do the steps by hand, press `Start demo` and follow them to `Get my refund`. The preparation takes about half a minute.
 3. Press "Proof of this refund" to see the payment on Stellar.
 
