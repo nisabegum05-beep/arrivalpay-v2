@@ -8,7 +8,7 @@
 
 <p align="center">
   One student paid <strong>€2,540</strong> to a language school. That is eight months of work, the student told <a href="https://www.rte.ie/news/education/2026/0501/1571154-english-language-schools/">RTÉ</a>.<br>
-  The visa was refused in January 2025. In May 2026, <strong>€2,177</strong> still hadn't come back.
+  The visa was refused in January 2025. The <strong>€2,177</strong> was <a href="https://www.rte.ie/news/education/2026/0515/1573585-fees-visas/">only on its way in May 2026</a>, after the immigration authorities wrote to the school.
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@
 
 **Try it now**
 
+- **In about 50 seconds:** [open the app](https://arrivalpay.vercel.app) and press `Play it for me`
 - **Without a wallet:** [open the app](https://arrivalpay.vercel.app) and press `Start demo`
 - **With your own wallet:** open the app and press `Use your own wallet`
 - **In a terminal:** `npm ci && npm run demo`
@@ -181,18 +182,35 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
 
 They also offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
 
+## Who pays
+
+We built this model on our conversation with Lemon Academy and on published figures.
+
+| What we learned                                                                                                                                                                                                      | What we decided                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Extra services at agencies usually cost about €100, €200 or €300 ([Lemon Academy](docs/INTERVIEWS.md))                                                                                                               | One fee of €150, inside that range                                                                  |
+| Agencies worry because the amounts are very large ([Lemon Academy](docs/INTERVIEWS.md))                                                                                                                              | The agency gets the largest part, €120, and sets its own limit for each school. ArrivalPay gets €30 |
+| From January to October 2026, 44% of student visa applications to Ireland were refused ([RTÉ](https://www.rte.ie/news/primetime/2026/1215/1602910-universities-warn-of-24m-hit-as-student-visa-refusal-rates-rise/)) | A refused family pays nothing: the whole €150 goes back with the refund                             |
+
+The student pays at the start, and the fee waits until the visa answer. This is the plan for real money. On the test network, nobody pays a fee.
+
 ## Try it yourself
 
-| We say                              | You do                                                                                                    | You see                                                |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| A refused visa pays the family      | Open [the app](https://arrivalpay.vercel.app), press `Start demo` and follow the steps to `Get my refund` | 0 becomes 25, with a link to the payment               |
-| The payments on this page are real  | `npm run verify:evidence`                                                                                 | Every transaction, checked on Stellar in a few seconds |
-| Real visa lists can be read         | `npm run list:check -- --source cz-losangeles`                                                            | Every published decision proven, no number shown       |
-| The whole story runs in one command | `npm run demo`                                                                                            | `RESULT: every example ended as it should.`            |
+| We say                              | You do                                                                                                    | You see                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| One press shows a whole refund      | Open [the app](https://arrivalpay.vercel.app) and press `Play it for me`. No wallet needed                | In about 50 seconds the family goes from 0 to 25, with a link to the payment |
+| A refused visa pays the family      | Open [the app](https://arrivalpay.vercel.app), press `Start demo` and follow the steps to `Get my refund` | 0 becomes 25, with a link to the payment                                     |
+| The payments on this page are real  | `npm run verify:evidence`                                                                                 | Every transaction, checked on Stellar in a few seconds                       |
+| Real visa lists can be read         | `npm run list:check -- --source cz-losangeles`                                                            | Every published decision proven, no number shown                             |
+| The whole story runs in one command | `npm run demo`                                                                                            | `RESULT: every example ended as it should.`                                  |
 
 The commands need `npm ci` first. To sign for the family yourself, press `Use your own wallet` in the app and connect Varial, formerly Freighter.
 
 [Watch the demo](https://arrivalpay.vercel.app/arrivalpay-demo.mp4) in 75 seconds, also [on X](https://x.com/begumerklch/status/2137615963822399515).
+
+On 31 December 2026, five people we know tried the live site, following our written steps. Four chose the refused visa, and each received the refund of 25. One chose the approved visa, and 15 from the family reached the student. [What each of them did](docs/TRIALS.md)
+
+Two minutes, and the proof for each claim: [docs/JUDGES.md](docs/JUDGES.md)
 
 One refund, from the promise to the next application:
 
@@ -260,6 +278,14 @@ The contract refuses it, and a test shows each case.
 
 Two checkers who confirm the same wrong list together are not stopped: [limits](docs/LIMITS.md).
 
+## How the code is checked
+
+- **On every push:** the contract and TypeScript tests run [on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml).
+- **More than examples:** after 1,000 random sequences of contract calls, the money added up. With the answer changed, all 1,029 real decisions were rejected.
+- **The payments on this page:** `npm run verify:evidence` asks Stellar about each one.
+- **The same program:** building the contract from this source gives the same Wasm hash as the contract on Stellar. GitHub checks this on every push.
+- **No silent change:** nobody can upgrade the contract, not even us.
+
 ## Where this goes next
 
 **Planned:** ArrivalPay will grow country by country. Each step starts from something that works today.
@@ -267,6 +293,7 @@ Two checkers who confirm the same wrong list together are not stopped: [limits](
 - **New countries** will need a settings file and a list reader. The same contract code has already [paid a refund](https://stellar.expert/explorer/testnet/tx/e5fc2a97df5f69af9408134a24ead02f5e5acafd05fcb8fdd7e2d5e1ca080a5f) using the decision list of a made-up third country.
 - **More schools** will join through agencies, which already set a limit for each school.
 - **Fees in instalments** will build on payment links, which already carry an amount and a purpose.
+- **Support for the first days (planned):** a scholarship fund or a student organisation could pay a student's link for a first night or a transport ticket, and see on chain that it arrived.
 - **Loading and withdrawing local money** will follow. XLM can already [be changed](https://stellar.expert/explorer/testnet/tx/e9d5e746fd0ed13c00ef5bb79e1f1902ccec4f1e79e953aacf2ae2f29b96ea21) into the test dollar.
 - Next, we want to **try it with agencies** on the live site, where every step already runs.
 
