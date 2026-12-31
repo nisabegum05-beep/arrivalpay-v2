@@ -69,7 +69,7 @@ Many families face the same question. They pay a school before they know if the 
   </picture>
 </p>
 
-These are real cases from the news and official pages:
+**We looked for the evidence.** We found cases in nine countries, in the news and on official pages. In Ireland alone, more than 100 students had contacted the Irish Council for International Students about late or missing refunds after a refusal by July 2026 ([The Irish Times](https://www.irishtimes.com/ireland/education/2026/07/18/language-schools-face-sanctions-after-inquiry-into-alleged-failure-to-return-student-fees/)).
 
 | Where                        | What happened                                                                                                                    | Source                                                                                                                          |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -136,7 +136,7 @@ With ArrivalPay, the school promises the refund before the visa answer, and the 
 
 ## What's new, and why Stellar
 
-The school locks no money; it only signs its promise. The published visa decision opens the payment, and the family is paid from the agency's ready money, as long as it covers the refund. An escrow account works the other way round: the family's fee itself is set aside until the visa answer, and after a refusal it still has to be sent back.
+The published visa decision opens the payment, and the family is paid from the agency's ready money, as long as it covers the refund. An escrow account works the other way round: the family's fee itself is set aside until the visa answer, and after a refusal it still has to be sent back.
 
 ArrivalPay is built with this year's Stellar tools: soroban-sdk 30, Stellar CLI 30 and Varial, formerly Freighter, which signs for the family.
 
@@ -151,11 +151,11 @@ Why it runs on Stellar:
 
 |                                                                    | Today                                                                                                                                                                                                                                | With ArrivalPay                                                                                                                 |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/images/family.svg" width="56" alt=""><br>**Family** | Pays before the visa answer. After a refusal, it waits for the school                                                                                                                                                                | Knows its refund before the visa answer. After a refusal, it is paid from ready money and can apply again                       |
+| <img src="docs/images/family.svg" width="56" alt=""><br>**Family** | Pays before the visa answer. After a refusal, it waits for the school                                                                                                                                                                | Knows its refund before the visa answer. After a refusal, it is paid from ready money                                           |
 | <img src="docs/images/school.svg" width="56" alt=""><br>**School** | Asks families to pay while the visa is uncertain. If refunds come late, it can lose its place on the official list of approved courses, as [one school did](https://www.thejournal.ie/icot-college-closure-refunds-7253157-Dec2026/) | Gives families a signed promise and ties up no money. After a refusal, ready money can refund the family before the school pays |
 | <img src="docs/images/agency.svg" width="56" alt=""><br>**Agency** | Has refused students whose money is stuck at a school                                                                                                                                                                                | Refunds the student and keeps them for the next application. The school owes it the amount                                      |
 
-The agency stays in control of its ready money. It sets how much each school may promise, and with 21 days' notice it can take money back. Money for a proven refusal stays. A promise without a proven refusal is not kept back.
+The agency stays in control of its ready money. With 21 days' notice it can take money back. Money for a proven refusal stays. A promise without a proven refusal is not kept back.
 
 **Why would an agency do this?** Agencies earn when a student enrols. In a [2026 survey of US institutions](https://monitor.icef.com/2026/07/survey-provides-a-snapshot-of-agency-commission-practices-of-us-institutions/), 67% paid no commission until all tuition and fees had arrived. After a refusal, a family that has its money back can apply again with the same agency.
 
