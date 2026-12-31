@@ -207,6 +207,18 @@ We built this model on our conversation with Lemon Academy and on published figu
 
 The student pays at the start, and the fee waits until the visa answer. This is the plan for real money. On the test network, nobody pays a fee.
 
+### Does it pay off for an agency?
+
+With 100 students, a refund of €2,500 each, and the [44% that Ireland refused](https://www.rte.ie/news/primetime/2026/1215/1602910-universities-warn-of-24m-hit-as-student-visa-refusal-rates-rise/) from January to October 2026:
+
+| What happens                                                       | Amount          |
+| ------------------------------------------------------------------ | --------------- |
+| It earns from 56 approved students                                 | €6,720          |
+| It pays first for 44 refused students, and uses repaid money again | €110,000 in all |
+| It breaks even when schools repay                                  | about 94%       |
+
+The limit for each school caps what the agency can lose there. It decides which schools it trusts, and with how much. [Try your own numbers](https://arrivalpay.vercel.app/#agency-numbers)
+
 ## Try it yourself
 
 | We say                                                    | You do                                                                                                    | You see                                                                        |
@@ -273,7 +285,7 @@ Everything here works today, and every row has its proof.
 | Pressing `Pay` twice makes one payment                                                  | [The only payment](https://stellar.expert/explorer/testnet/tx/bf5707e8f64281e56b110e40626e749444f516e2f12ce7cf1069eba29ec17625)                                                                                                                                                                                                                                  |
 | A browser wallet signs for the family                                                   | [Signed with Varial](https://stellar.expert/explorer/testnet/tx/7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b)                                                                                                                                                                                                                                |
 | The same contract code also refunds in Circle's test USDC                               | [25 USDC paid](https://stellar.expert/explorer/testnet/tx/a31aa3a2e1865a4742ced67c41d426e0c32560bfaf5b11f73f6bab57fe11b76e)                                                                                                                                                                                                                                      |
-| 985 TypeScript and 93 contract tests pass                                               | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
+| 1022 TypeScript and 93 contract tests pass                                              | [Checks on GitHub](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/workflows/ci.yml)                                                                                                                                                                                                                                                                   |
 
 **Built during the hackathon.** This repository was started on 27 December 2026, during Stellar Hacks: Full Orbit. The contract, the list readers, the refund and the website are all new. Some files come from an earlier project, ArrivalPAY. Full list: [docs/ORIGIN.md](docs/ORIGIN.md)
 

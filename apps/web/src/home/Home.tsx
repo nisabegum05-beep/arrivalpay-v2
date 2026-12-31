@@ -1,3 +1,4 @@
+import { AgencyNumbers } from "./AgencyNumbers.tsx";
 import { Audience } from "./Audience.tsx";
 import { Cases } from "./Cases.tsx";
 import { Ending } from "./Ending.tsx";
@@ -21,6 +22,7 @@ export default function Home() {
       <HowItWorks />
       <WhatIf />
       <WhoGains />
+      <AgencyNumbers />
       <Goal />
       <Proofs />
       <Ending />

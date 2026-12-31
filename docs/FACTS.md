@@ -82,6 +82,35 @@ work today, but no fund or organisation takes part.
 Planned: one fee of €150, €120 for the agency and €30 for ArrivalPay. The amounts are our own decision. No code
 collects a fee today.
 
+### What an agency can earn, and lose
+
+The calculation of the [website](https://arrivalpay.vercel.app/#agency-numbers) and of "Does it pay off for an
+agency?" in the README. The code is `apps/web/src/home/agency-numbers.ts`, and its test has these results.
+
+| Input                                       | First number | Where it comes from                                                                                                                                                             |
+| ------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Students                                    | 100          | Our example                                                                                                                                                                     |
+| Refused                                     | 44%          | Ireland, January to October 2026: [RTÉ, 15 December 2026](https://www.rte.ie/news/primetime/2026/1215/1602910-universities-warn-of-24m-hit-as-student-visa-refusal-rates-rise/) |
+| Refund for each                             | €2,500       | Our example                                                                                                                                                                     |
+| Ready money                                 | €25,000      | Our example                                                                                                                                                                     |
+| Refused at the same time                    | 15           | Our example                                                                                                                                                                     |
+| Share of refunds that schools never repay   | 5%           | Our example, only the first number of a field on the website                                                                                                                    |
+| The agency's part for each approved student | €120         | Our planned price, above                                                                                                                                                        |
+
+| Result                | Formula                                                          | With the first numbers |
+| --------------------- | ---------------------------------------------------------------- | ---------------------- |
+| Refused, approved     | students × refused, rounded; the other students                  | 44, 56                 |
+| It earns              | approved × €120                                                  | €6,720                 |
+| It pays first         | refused × refund                                                 | €110,000               |
+| Schools never repay   | what it pays first × the share, at most the ready money          | €5,500                 |
+| The agency keeps      | what it earns − what schools never repay                         | €1,220                 |
+| Paid at once          | ready money ÷ refund, rounded down, at most the refused students | 10 of 15               |
+| Waiting, and the debt | the others, and others × refund                                  | 5, €12,500             |
+| It breaks even        | schools repay 100% − what it earns ÷ what it pays first          | 93.9%                  |
+
+The agency's own costs are not in it. It uses repaid money again, so €25,000 can pay €110,000 over time. When
+what it earns is at least the ready money or all that it pays first, it can't lose more than it earns.
+
 Ireland and Czechia are two examples. Any country whose visa office publishes its decisions can be added.
 
 ## What it is
@@ -116,7 +145,7 @@ The first ten need only Node 24 or newer and Git. The README names the tools for
 | `npm run list:witness`                               | Downloads the official list of the lasting contract again and compares its file hash, root, list id and confirmations (example: Ireland) | `RESULT: this is the list that the checkers confirmed.`                     | 31 Dec 2026 |
 | `npm run verify:evidence`                            | Asks Stellar about every transaction that the README links to: did it succeed, and did it move the amount?                               | `RESULT: All 20 transactions succeeded on Stellar, with the amounts above.` | 29 Dec 2026 |
 | `npm run check:onchain`                              | One row of the list in the lasting contract, checked on chain without publishing it (example: Ireland)                                   | `row: yes / changed row: no`                                                | 27 Dec 2026 |
-| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                                                             | 985 tests passed                                                            | 31 Dec 2026 |
+| `npm run check`                                      | Format, lint, types and the TypeScript tests                                                                                             | 1022 tests passed                                                           | 31 Dec 2026 |
 | `npm run web:build`                                  | Builds the website into `apps/web/dist`                                                                                                  | `✓ built`                                                                   | 28 Dec 2026 |
 | `npm run scan:secrets`                               | Looks for secret keys in the files                                                                                                       | `No secret keys found.`                                                     | 28 Dec 2026 |
 | `cargo test --locked`                                | The tests of the contract                                                                                                                | 93 tests passed                                                             | 28 Dec 2026 |

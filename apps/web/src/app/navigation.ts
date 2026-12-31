@@ -79,6 +79,7 @@ async function show(page: Page, start?: Start): Promise<void> {
     document.title = TITLES[page];
     flushSync(tell);
     scrollTo(0, 0);
+    goToPart();
   };
   if (!before || !("startViewTransition" in document) || isCalm()) return change();
   document.documentElement.dataset.direction = directionBetween(before, page);
@@ -86,4 +87,12 @@ async function show(page: Page, start?: Start): Promise<void> {
   // Turning the phone can end the animation early. The page has changed all the same.
   transition.ready.catch(() => undefined);
   await transition.updateCallbackDone;
+}
+
+/**
+ * Goes to the part that the address names. Only the first page has such parts: on the page of a payment, the
+ * same place of the address holds the request.
+ */
+export function goToPart(): void {
+  if (shown?.page === "home") document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

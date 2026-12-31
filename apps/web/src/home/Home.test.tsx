@@ -143,6 +143,7 @@ describe("the first page", () => {
       "promise",
       "if…",
       "gets",
+      "earn",
       "refused",
       "looked up",
       "decision",
