@@ -177,6 +177,8 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
   </picture>
 </p>
 
+**We showed them these changes.** Their reply: “The changes you made for the large fees look positive.”
+
 They also offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
 
 ## Try it yourself

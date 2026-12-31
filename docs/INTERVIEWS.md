@@ -37,6 +37,14 @@ In English: in Ireland the visa rules already require the fee to be paid to the 
 
 They also offered to share the project with their students, and we are staying in touch.
 
+### Their reply to our changes, 31 December 2026
+
+We showed them how the agency limits its own risk.
+
+> Büyük ücretler için yaptığınız düzenlemeler olumlu görünüyor.
+
+In English: the changes you made for the large fees look positive.
+
 ### What we take from it
 
 - **The wait is real.** A rule of 20 working days exists, and it still sometimes takes longer.
