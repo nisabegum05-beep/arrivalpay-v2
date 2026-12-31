@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <strong>ArrivalPay is for this moment.</strong> When a student's visa is refused, their family gets the refund the school promised, paid from money the education agency keeps ready. The school then owes the agency.
+  <strong>ArrivalPay is for this moment.</strong> When a student's visa is refused, their family gets the refund the school promised, paid from money the education agency keeps ready. The school then owes the agency. On Stellar, the school, the family and the agency see the same promise and the same ready money, and the refund arrives in seconds.
 </p>
 
 <p align="center">
