@@ -1,16 +1,18 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { words } from "../testing/demo-state.ts";
 import { agencyNumbers, FIRST_NUMBERS } from "./agency-numbers.ts";
 import { AgencyNumbers, Sums } from "./AgencyNumbers.tsx";
 
 const html = renderToStaticMarkup(<AgencyNumbers />);
 const page = words(html).replaceAll("&#x27;", "'");
-const sums = (changed: Partial<typeof FIRST_NUMBERS>) => {
+const drawn = (changed: Partial<typeof FIRST_NUMBERS>) => {
   const numbers = { ...FIRST_NUMBERS, ...changed };
-  const shown = renderToStaticMarkup(<Sums numbers={numbers} {...agencyNumbers(numbers)} />);
-  return words(shown).replaceAll("&#x27;", "'");
+  return renderToStaticMarkup(<Sums numbers={numbers} {...agencyNumbers(numbers)} />);
 };
+const sums = (changed: Partial<typeof FIRST_NUMBERS>) =>
+  words(drawn(changed)).replaceAll("&#x27;", "'");
 
 describe("the numbers of an agency", () => {
   it("can be opened with an address of its own", () => {
@@ -53,9 +55,31 @@ describe("the numbers of an agency", () => {
     expect(shown).not.toMatch(/breaks even|NaN|Infinity/);
   });
 
+  it.each([
+    ["the first numbers", {}, 0.78],
+    ["everything is repaid", { unpaidPercent: 0 }, 1],
+    ["nothing is repaid", { unpaidPercent: 100 }, 0],
+    ["there was no ready money", { readyMoney: 0 }, 0],
+  ])("fills the jar with the ready money that is left when %s", (_, changed, level) => {
+    expect(drawn(changed)).toContain(`style="--level:${level}"`);
+  });
+
+  it("lets the jar smile only while the agency keeps something", () => {
+    const [keeps, loses] = [drawn({}), drawn({ unpaidPercent: 10 })].map(faceOf);
+    expect(keeps).toBe(faceOf(renderToStaticMarkup(<MoneyJar mood="happy" level={1} />)));
+    expect(loses).toBe(faceOf(renderToStaticMarkup(<MoneyJar mood="worried" level={1} />)));
+    expect(keeps).not.toBe(loses);
+  });
+
   it("speaks of one student as one", () => {
     expect(sums({ students: 2, refusedPercent: 50 })).toMatch(
       /1 approved student €.*1 refused student €/,
     );
   });
 });
+
+/** Only the face, in the first of the three pictures: the rest differs by how full the jar is. */
+function faceOf(html: string) {
+  const face = html.slice(html.indexOf("translate(264 344)"));
+  return face.slice(0, face.indexOf('class="frame"'));
+}

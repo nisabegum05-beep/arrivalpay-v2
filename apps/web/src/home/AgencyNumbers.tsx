@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import {
   type AgencyInput,
   agencyNumbers,
@@ -88,6 +89,9 @@ export function Sums({ numbers, breakEven, left, ...sums }: SumsProps) {
     [`It pays first for ${students(sums.refused, "refused")}`, sums.advanced],
     [`Schools never repay, at your ${numbers.unpaidPercent}%`, sums.lost],
   ] as const;
+  const { readyMoney } = numbers;
+  /** The part of the ready money that is there again when the schools have repaid. */
+  const stillReady = readyMoney === 0 ? 0 : (readyMoney - sums.lost) / readyMoney;
   return (
     <div className="agency-sums">
       <dl>
@@ -97,9 +101,12 @@ export function Sums({ numbers, breakEven, left, ...sums }: SumsProps) {
           </div>
         ))}
       </dl>
-      <output className={left < 0 ? "agency-loses" : undefined}>
-        The agency {left < 0 ? "loses" : "keeps"} <strong>{euros(left)}</strong>
-      </output>
+      <div className="agency-result">
+        <MoneyJar mood={left < 0 ? "worried" : "happy"} level={stillReady} />
+        <output className={left < 0 ? "agency-loses" : undefined}>
+          The agency {left < 0 ? "loses" : "keeps"} <strong>{euros(left)}</strong>
+        </output>
+      </div>
       <p>
         {breakEven === undefined
           ? "With these numbers, it can't lose more than it earns."
