@@ -170,11 +170,14 @@ We asked Lemon Academy Yurtdışı Eğitim, an agency that sends students to Ire
 
 **Their concern:** the amounts are too large for an agency to take this risk. **Our answer** is that the agency decides how large its risk is:
 
-- It can start small. It can never lose more than the ready money it puts in.
-- It sets a limit for each school, so one school can't use up everything.
-- The same money works again: when a school repays, it is ready for the next family. A school that repays late pays a fee.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/agency-talk-dark.svg">
+    <img src="docs/images/agency-talk-light.svg" width="640" alt="Lemon Academy Yurtdışı Eğitim says: A very nice idea, congratulations. Agencies would not take this risk. The amounts are very large. ArrivalPay answers: The agency decides how large its risk is. Start small: it can't lose more than it puts in. Limit each school: no school can use up everything. Use it again: repaid money goes to the next family.">
+  </picture>
+</p>
 
-"A very nice idea, congratulations," they wrote, and they offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
+They also offered to share the project with their students. We are staying in touch with them as it grows. [The questions and answers](docs/INTERVIEWS.md)
 
 ## Try it yourself
 
