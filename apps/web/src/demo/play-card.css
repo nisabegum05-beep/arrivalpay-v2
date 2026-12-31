@@ -1,0 +1,23 @@
+.next-step.play p {
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.next-step.play h2 {
+  font-size: 2rem;
+  font-weight: 900;
+}
+.next-step.play[data-over="true"] {
+  background: var(--teal-light);
+}
+/* On a phone it stays at the thumb, so that the visitor can always stop. */
+@media (max-width: 860px) {
+  .next-step.play {
+    position: sticky;
+    z-index: 2;
+    bottom: 12px;
+  }
+  .next-step.play p {
+    font-size: 1rem;
+  }
+}

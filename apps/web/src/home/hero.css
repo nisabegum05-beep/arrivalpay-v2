@@ -186,7 +186,7 @@
   }
 }
 @media (max-width: 560px) {
-  .start .button.main {
+  .start .button {
     width: 100%;
   }
 }

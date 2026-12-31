@@ -6,7 +6,12 @@ export type ExampleId = "refused" | "approved";
 /** The two examples, and two that show what happens when something goes wrong. */
 export type DemoId = ExampleId | "too-low" | "late";
 /** What a visitor picks. Without the address of a wallet the family gets a test account, too. */
-export type Start = { example: DemoId; wallet?: string };
+export type Start = {
+  example: DemoId;
+  wallet?: string;
+  /** The visitor watches, and the demo does the steps. */
+  isPlayed?: boolean;
+};
 /**
  * What the two example cards say. This file does not load the Stellar code, so that the first page
  * opens quickly.

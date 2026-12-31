@@ -103,7 +103,9 @@ describe("the first page", () => {
       "Use your own wallet",
     ]);
     expect(page.match(/No wallet needed\./g)).toHaveLength(2);
-    expect(page).toMatch(/Start demo No wallet needed\. [^.]+\. Use your own wallet/);
+    expect(page).toMatch(
+      /Start demo Play it for me No wallet needed\. [^.]+\. Use your own wallet/,
+    );
   });
 
   it("lets the words and a student fall beside the transactions, and keeps the sentences", () => {
