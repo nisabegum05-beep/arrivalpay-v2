@@ -48,14 +48,20 @@ export type PreparedInvocation = {
   expected: unknown;
 };
 
+/** Nothing is sent here, so only the answer that there is no such account ends the search at once. */
 async function loadAccount(address: string) {
-  try {
-    return await sorobanServer.getAccount(address);
-  } catch {
-    throw new SorobanError(
-      "ACCOUNT_MISSING",
-      "This account needs to exist and hold XLM on Testnet before it can use the contract.",
-    );
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await sorobanServer.getAccount(address);
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith("Account not found"))
+        throw new SorobanError(
+          "ACCOUNT_MISSING",
+          "This account needs to exist and hold XLM on Testnet before it can use the contract.",
+        );
+      if (attempt === MAX_SIMULATIONS) throw safeContractError(undefined);
+      await sleep(SIMULATE_AGAIN_MS);
+    }
   }
 }
 
