@@ -71,6 +71,9 @@
 .start .button.main {
   padding-inline: 23px;
 }
+.start .button {
+  --wave: 3.5deg;
+}
 .start p {
   flex-basis: 100%;
   font-size: 0.88rem;
@@ -132,6 +135,13 @@
   .zero-to-25 .plane {
     animation: hover 2.4s ease-in-out infinite alternate;
   }
+  /* "Play it for me" waves twice after the page has come. Under a hand it stands still. */
+  .start .button.main + .button {
+    animation: wave 1.5s ease-in-out 1.2s 2;
+  }
+  .start .button.main + .button:is(:hover, :focus-visible, :active) {
+    animation: none;
+  }
   /* It goes away with the headline, and is drawn again on the way back up. */
   @supports (animation-timeline: view()) {
     .hero .underlined svg {
@@ -147,6 +157,21 @@
   }
   to {
     clip-path: inset(-60% 104% -60% -4%);
+  }
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  10%,
+  34% {
+    rotate: calc(-1 * var(--wave));
+  }
+  22%,
+  46% {
+    rotate: var(--wave);
   }
 }
 @keyframes draw-again {
@@ -187,6 +212,8 @@
 }
 @media (max-width: 560px) {
   .start .button {
+    --wave: 1.8deg;
+
     width: 100%;
   }
 }
