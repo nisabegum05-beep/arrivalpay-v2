@@ -81,7 +81,7 @@ function Quote() {
 function WithArrivalPay() {
   return (
     <section className="note-change">
-      <h3>With ArrivalPay, they know before they pay</h3>
+      <h3>With ArrivalPay, they know before the visa answer</h3>
       <ul>
         <li>The school has signed what comes back, and how long its promise holds.</li>
         <li>

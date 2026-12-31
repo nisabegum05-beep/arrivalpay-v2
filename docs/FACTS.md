@@ -9,7 +9,7 @@ money.
 
 ## Product story
 
-These are the exact words for the website and the README:
+These are the exact words for the website:
 
 > **Problem:** Families pay a school before they know if the visa will be approved. If it is refused, many
 > don't know what they will get back, or when. One student reported a refusal to a school in Ireland in

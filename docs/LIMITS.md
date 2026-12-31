@@ -11,16 +11,23 @@ Each point first says what holds, and then where it ends. Everything runs on Ste
   before, with the standard times, and everyone can see it (`readPendingWithdrawal`). An agency that announces again
   and again can take that other money out in 7 of every 28 days, also in the week when a refusal is published but not
   yet proven.
+- **The 21 days only cover a withdrawal.** The contract does not know who is behind a school. An agency that also
+  controls a school can sign a promise to an account of its own. If that application is refused, the refund takes
+  ready money without the notice, also while another family waits.
 - **One checker alone cannot move money.** Two of three must confirm the same list, and anyone can compare it with the
   published file. If two of them confirm a wrong list together, money goes to the wrong place, and the contract cannot
   take it back.
 - **The refund goes only to the account in the promise.** Nobody can redirect it, and so nobody can change it later: a
   family that loses the key of that account loses access to the refund. The account must keep its trustline open. If
-  it does not, the payment fails, nothing is lost, and it can be repeated.
+  it does not, the payment fails and can be repeated once the account is ready. Until then the refusal is not
+  on record, so the agency can still withdraw that money after its notice. With the standard times, a refusal can be
+  proven until 30 days after the end of the promise.
 - **Anyone can prove a refusal, not only the family.** It takes the refund file, because the contract keeps no copy.
 - **A missing application is never read as a refusal.** If it is not in a list, it has no decision.
+- **The first answer proven counts.** If two lists give different answers for one application, the later proof
+  changes nothing.
 - **A promise counts from the day it is signed.** A list only counts if it starts after the signature, so a school
-  should sign before the application is decided.
+  should sign before the period of that list begins.
 
 ## What protects the agency
 

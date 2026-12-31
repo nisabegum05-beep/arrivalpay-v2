@@ -79,7 +79,7 @@ Many families face the same question. They pay a school before they know if the 
   </picture>
 </p>
 
-**We looked for the evidence.** We found cases in nine countries, in the news and on official pages. In Ireland alone, more than 100 students had contacted the Irish Council for International Students about late or missing refunds after a refusal by July 2026 ([The Irish Times](https://www.irishtimes.com/ireland/education/2026/07/18/language-schools-face-sanctions-after-inquiry-into-alleged-failure-to-return-student-fees/)).
+**We looked for the evidence.** We found cases in eight countries, in the news and on official pages. In Ireland alone, more than 100 students had contacted the Irish Council for International Students about late or missing refunds after a refusal by July 2026 ([The Irish Times](https://www.irishtimes.com/ireland/education/2026/07/18/language-schools-face-sanctions-after-inquiry-into-alleged-failure-to-return-student-fees/)).
 
 | Where                        | What happened                                                                                                                    | Source                                                                                                                          |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

@@ -131,7 +131,7 @@ it restores it and pays for that.
 
 Every write extends the contract instance and the records it touches. Only the deployment extends
 the code, because its rent is by far the largest part: on Testnet, creating the first contract cost
-40.3 XLM, and a second one from the same Wasm 0.18 XLM.
+40.3 XLM, and a second one from the same Wasm 0.19 XLM.
 
 **Renew the code, the instance and every open promise at least every 150 days.** Nothing does this
 on its own; it is up to whoever deployed the contract. Anyone can run these commands, and they
