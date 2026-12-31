@@ -21,7 +21,8 @@ Each point first says what holds, and then where it ends. Everything runs on Ste
   family that loses the key of that account loses access to the refund. The account must keep its trustline open. If
   it does not, the payment fails and can be repeated once the account is ready. Until then the refusal is not
   on record, so the agency can still withdraw that money after its notice. With the standard times, a refusal can be
-  proven until 30 days after the end of the promise.
+  proven until 30 days after the end of the promise. A list that starts in those 30 days still counts, so a refusal
+  in it is paid too.
 - **Anyone can prove a refusal, not only the family.** It takes the refund file, because the contract keeps no copy.
 - **A missing application is never read as a refusal.** If it is not in a list, it has no decision.
 - **The first answer proven counts.** If two lists give different answers for one application, the later proof
