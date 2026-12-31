@@ -299,6 +299,7 @@ Two things to know: this works as long as two of the three checkers are honest, 
 - **More than examples:** after 1,000 random sequences of contract calls, the money added up. With the answer changed, all 1,029 real decisions were rejected.
 - **The payments on this page:** `npm run verify:evidence` asks Stellar about each one.
 - **The same program:** building the contract from this source gives the same Wasm hash as the contract on Stellar. GitHub checks this on every push.
+- **The list itself:** GitHub's machine also downloaded the official Ankara list and got the same fingerprint. [The run](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/runs/52970656391) and [its signed record](https://github.com/nisabegum05-beep/arrivalpay-v2/attestations/89395721)
 - **No silent change:** nobody can upgrade the contract, not even us.
 
 ## Where this goes next

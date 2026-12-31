@@ -39,6 +39,9 @@ Each point first says what holds, and then where it ends. Everything runs on Ste
 
 - **Real lists are read and checked. Test money moves with made-up lists and with a copy of a real one.** Ireland and Czechia are two examples.
   The refund needs a visa office that publishes its decisions, and a reader for its files.
+- **[GitHub's record](FACTS.md#the-list-on-githubs-machine) shows that its machine downloaded this file from the
+  official address and got the same fingerprint.** It was made after the two confirmations. The visa office did not
+  sign it.
 - **A list needs days.** With the standard times it may cover at most 14, so an office that publishes once a month
   needs a contract with other times. The list of the Czech consulate in Los Angeles holds all decisions so far without
   their days. It can be checked, but it could not move money, because nobody can tell whether a decision came before

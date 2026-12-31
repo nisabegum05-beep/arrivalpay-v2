@@ -211,6 +211,28 @@ three.
 The command also checks every row. In the three lists together, 1,029 of 1,029 published decisions are proven,
 and with the answer changed, 1,029 of 1,029 are rejected. Measured on 29 December 2026.
 
+## The list on GitHub's machine
+
+The workflow `.github/workflows/witness.yml` runs `npm run list:witness` on GitHub's machine and signs what it saw. It is
+started by hand. Nothing of the file is stored or uploaded, and the visa office did not sign it.
+
+| What                           | Value                                                                                                                                                                          | Checked     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| The run                        | [Witness, 18 seconds](https://github.com/nisabegum05-beep/arrivalpay-v2/actions/runs/52970656391)                                                                              | 31 Dec 2026 |
+| The signed record              | [For the hash of the file](https://github.com/nisabegum05-beep/arrivalpay-v2/attestations/89395721). It also holds the address, the time, the root, the list id and the counts | 31 Dec 2026 |
+| Downloaded by GitHub's machine | 31 December 2026, 13:11:16, from the official address                                                                                                                          | 31 Dec 2026 |
+| File hash                      | `eed4c8c224725756dfee7266ba613df72efca01f152b45388227f55d77f9d4ab`, the confirmed one                                                                                          | 31 Dec 2026 |
+| Root, list id and counts       | The confirmed ones: 224 decisions, 183 approved and 41 refused                                                                                                                 | 31 Dec 2026 |
+| Confirmations in the contract  | 2 of 3 checkers                                                                                                                                                                | 31 Dec 2026 |
+
+Anyone can check the record. It needs the GitHub CLI, signed in, and a folder outside the repository. Checked on 31 December
+2026: the official file is accepted, and another file is refused.
+
+```sh
+curl -fsSo list.pdf https://assets.ireland.ie/documents/Ankara_Visa_Decisions_13_June_to_20_June_2026.pdf
+gh attestation verify list.pdf -R nisabegum05-beep/arrivalpay-v2 --predicate-type https://github.com/nisabegum05-beep/arrivalpay-v2/blob/main/scripts/list-witness.ts
+```
+
 ## A copy of a real list
 
 `npm run replay:testnet` pays a refund on Testnet with a copy of the list that the lasting contract holds. It reads the
