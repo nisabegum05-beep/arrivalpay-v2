@@ -1,0 +1,20 @@
+[
+  {
+    "what": "The first checker confirms the list",
+    "transaction": "284637ea13d4ee4becbcde82dc1a8a9c8b759b03a7c81048088ee709d8b9ced6"
+  },
+  {
+    "what": "The promise closes, and no money moves",
+    "transaction": "a4ee9f12a237f0f730db2aa9586f39a04585c604d0531f0816a9d6fac7a26ba2"
+  },
+  {
+    "what": "The agency adds 90",
+    "transaction": "b13e1cda55c297caf2e213457636bd59448c6d788039f4c50a13b37a09a99e61",
+    "amount": "90",
+    "asset": "TESTUSD"
+  },
+  {
+    "what": "The contract that stays is put on the network",
+    "transaction": "30d6828be723ae65dca2464ecc45fefc72dd840cba09c3d19ec23295a2633645"
+  }
+]

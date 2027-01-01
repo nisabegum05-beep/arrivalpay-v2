@@ -1,9 +1,10 @@
 import { expect, it } from "vitest";
-import { dayOf, lengthOf, momentOf } from "./date.ts";
+import { dayOf, exactMomentOf, lengthOf, momentOf } from "./date.ts";
 
 it("shows a moment on the chain as a day, or with its time", () => {
   expect(dayOf(1_800_000_000)).toBe("15 Jan 2027");
   expect(momentOf(1_800_000_000)).toBe("15 Jan 2027, 08:00 UTC");
+  expect(exactMomentOf(1_800_000_005)).toBe("15 Jan 2027, 08:00:05 UTC");
 });
 
 it.each([

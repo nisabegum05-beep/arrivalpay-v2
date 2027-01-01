@@ -13,6 +13,9 @@ let goBack: () => void;
 let places: string[];
 /** The first page is drawn only after its address is known. Before that it has no parts. */
 let isDrawn: boolean;
+/** What a visitor does with the page, and the moment when the letters have come. */
+let does: (sign: string) => void;
+let lettersCome: () => void;
 let navigation: typeof import("./navigation.ts");
 
 /** A small browser: an address, a way back, and a window that remembers where it was moved to. */
@@ -38,16 +41,20 @@ beforeEach(async () => {
       return address.hash;
     },
   });
-  vi.stubGlobal("addEventListener", (_: string, listener: () => void) => {
-    goBack = () => {
-      address = new URL(before.pop()!);
-      listener();
-    };
+  const listeners: [sign: string, listener: () => void][] = [];
+  does = (sign) => listeners.filter(([name]) => name === sign).forEach(([, listen]) => listen());
+  vi.stubGlobal("addEventListener", (sign: string, listener: () => void) => {
+    listeners.push([sign, listener]);
   });
+  goBack = () => {
+    address = new URL(before.pop()!);
+    does("popstate");
+  };
   vi.stubGlobal("scrollTo", () => places.push("top"));
   const getElementById = (id: string) =>
     isDrawn && id === SECTION ? { scrollIntoView: () => places.push(id) } : null;
-  vi.stubGlobal("document", { getElementById, title: "", documentElement: { dataset: {} } });
+  const fonts = { ready: new Promise<void>((resolve) => (lettersCome = resolve)) };
+  vi.stubGlobal("document", { getElementById, fonts, title: "", documentElement: { dataset: {} } });
   navigation = await import("./navigation.ts");
 });
 
@@ -55,7 +62,7 @@ async function open(first: string) {
   address = new URL(first, "https://arrivalpay.vercel.app");
   await navigation.openFirstPage();
   isDrawn = true;
-  navigation.goToPart();
+  navigation.openPart();
 }
 
 it("opens the first page at its top", async () => {
@@ -101,3 +108,22 @@ it("goes back to the part that the address before names", async () => {
   goBack();
   await vi.waitFor(() => expect(places.at(-1)).toBe(SECTION));
 });
+
+it("goes to its part again when the letters have come, because they move the page", async () => {
+  await open(`/#${SECTION}`);
+  places = [];
+  lettersCome();
+  await vi.waitFor(() => expect(places).toEqual([SECTION]));
+});
+
+it.each(["wheel", "touchstart", "keydown"])(
+  "does not pull back a visitor who has moved on (%s)",
+  async (sign) => {
+    await open(`/#${SECTION}`);
+    places = [];
+    does(sign);
+    lettersCome();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(places).toEqual([]);
+  },
+);

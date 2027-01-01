@@ -113,3 +113,15 @@ export const PROOFS: { title: string; steps: Step[] }[] = [
     ],
   },
 ];
+
+const isTransaction = (page: string) => page.startsWith(transactionPage(""));
+export const transactionOf = (page: string) => page.slice(transactionPage("").length);
+
+/** Every transaction that this part of the page links to. */
+export const TRANSACTIONS = [
+  ...PROOFS.flatMap(({ steps }) => steps.map(([, hash]) => hash)),
+  ...REAL_LISTS.flatMap(({ links }) => links.map(([, page]) => page))
+    .filter(isTransaction)
+    .map(transactionOf),
+  CONTRACT,
+];

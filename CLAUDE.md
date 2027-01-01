@@ -60,7 +60,8 @@ Before each commit `npm run check`, `cargo test --locked` and `npm run scan:secr
 | `scripts`                   | Thin commands. They call the packages, no business rules                          |
 | `config/sources`            | One settings file for each visa office                                            |
 | `config/made-up-lists.json` | The made-up application numbers of the demo and the website                       |
-| `config/evidence.json`      | Every transaction of the README and the amount it moved, for `verify:evidence`    |
+| `config/evidence.json`      | Every transaction of the README and what it did, for `verify:evidence`            |
+| `config/site-evidence.json` | The same for the four transactions that only the website links to                 |
 | `config/first-days.json`    | Example cities and demo merchants for the first payments                          |
 | `test-vectors`              | Expected hashes that the Rust and TypeScript tests share                          |
 

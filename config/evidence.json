@@ -11,13 +11,21 @@
     "what": "The family gets its refund",
     "transaction": "25c9c29fd8099714a1fb566b02142e4417dcc434ba71c8aa093781b3c26797a7",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2",
+    "to": "GBU3YSSX76RKSR3K4XYJAEJKGXIFSNOFGXIBQ6LAPMDPXINUL4OKRRV2",
+    "contract": "CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2",
+    "call": "settle"
   },
   {
     "what": "The school repays the agency",
     "transaction": "244a6c7a4d2f2d943ee686c0800debff12e9f2ba0a85f425a469072eea8e0f91",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "GD3B4QKD7LAZENUWRWSWG6XQ6LEULNDUVYTQ36OFUO2W7I5OIUXCP6R5",
+    "to": "CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2",
+    "contract": "CB3K4ZN3KW5MFJ25QL44FTODP4MHI5NALNE5EUWPPJJVTNV5NRPON2T2",
+    "call": "pay"
   },
   {
     "what": "The family pays a new school",
@@ -63,13 +71,21 @@
     "what": "That debt is paid after the agency added money",
     "transaction": "ef9582397e148bb5e028dd120a47ccef732028d99f55cfdd8c45dd17fc2630a6",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "CCAOABOMMB5J2DEJBMNMQXUTKKAUKYWCVCRTQMXGVQKMMN4H4MQWCTJX",
+    "to": "GCUK3VMZVAKG3HV7DEJJOAAY4VBYZYCLLME35QFHXARRVHM7WE57CJHE",
+    "contract": "CCAOABOMMB5J2DEJBMNMQXUTKKAUKYWCVCRTQMXGVQKMMN4H4MQWCTJX",
+    "call": "settle"
   },
   {
     "what": "A school that repays late adds 1%",
     "transaction": "a142d481827aedd1b82f13ad6cb8a6d9a7073d25240091601ad7ca45c4296e27",
     "amount": "25.25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "GDBQEN3VRZU6HOALXC4SFKMZWNQ4EEQQOHHE5CGOLUZKQEDJNUYAR55E",
+    "to": "CCYOGVIMO57ZOQF5B6QSDC3K5JSRJURZZ4ZRKYAHNNWK5JKVP7DMVEU4",
+    "contract": "CCYOGVIMO57ZOQF5B6QSDC3K5JSRJURZZ4ZRKYAHNNWK5JKVP7DMVEU4",
+    "call": "pay"
   },
   {
     "what": "A checker confirms a real decision list",
@@ -83,19 +99,31 @@
     "what": "A copy of a real list opens a refund",
     "transaction": "36c81fc4be908f03212f487d3d0ae832d1e9f5d4405614699592c67042e2a513",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "CB57PDJX5GVSWZD7QUDRRDBUC2OOTTB5XWVK5T24NMPQLUUSITTL7G7R",
+    "to": "GCSP7GQ7O2JW6U2QPMCV7AN4OAGYKXOCUFZGGQRQFQZDZ7L4F32T3YBQ",
+    "contract": "CB57PDJX5GVSWZD7QUDRRDBUC2OOTTB5XWVK5T24NMPQLUUSITTL7G7R",
+    "call": "settle"
   },
   {
     "what": "A browser wallet signs, and the family gets its refund",
     "transaction": "7df2345448a5e31cdf3a86e72802f77a77959e3399d960a00d012fab24266b8b",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "CCG6JQZCZZXEZGGFOLKVJKY2NZVMJZ23UXIE2JDZDALOHBFN34Z3TFYX",
+    "to": "GAKXR5KR5Z6H6CJ7C6I5GJZFWURWHW2I7AIQS2RHXH2LYZCNCWB6YJV5",
+    "contract": "CCG6JQZCZZXEZGGFOLKVJKY2NZVMJZ23UXIE2JDZDALOHBFN34Z3TFYX",
+    "call": "settle"
   },
   {
     "what": "A refund with the list of a made-up third country",
     "transaction": "e5fc2a97df5f69af9408134a24ead02f5e5acafd05fcb8fdd7e2d5e1ca080a5f",
     "amount": "25",
-    "asset": "TESTUSD"
+    "asset": "TESTUSD",
+    "from": "CBSMR2N6SM2SPECU3UWK4PKY4URGWOIHP6UX6OO2DOBVIGOKYVW5V7RS",
+    "to": "GAQW76EUOHQ74K3APVS4DSFQVRBJF3TFQFZQ6SBR5MTWMOCNXJ3Q2BFN",
+    "contract": "CBSMR2N6SM2SPECU3UWK4PKY4URGWOIHP6UX6OO2DOBVIGOKYVW5V7RS",
+    "call": "settle"
   },
   {
     "what": "XLM is changed into the test dollar",
@@ -108,6 +136,10 @@
     "transaction": "a31aa3a2e1865a4742ced67c41d426e0c32560bfaf5b11f73f6bab57fe11b76e",
     "amount": "25",
     "asset": "USDC",
-    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "from": "CBIMWJFGTZG6PQRGXJOQTIEELGL5CL23SWWLCZGZRKAEHJSWZBC7H563",
+    "to": "GASGRADWSIW2ZW7IJQ7MSBN6SSEYM3HVSATELTUDVWKR2AGGTQCSA43G",
+    "contract": "CBIMWJFGTZG6PQRGXJOQTIEELGL5CL23SWWLCZGZRKAEHJSWZBC7H563",
+    "call": "settle"
   }
 ]

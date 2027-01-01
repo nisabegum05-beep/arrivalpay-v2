@@ -96,3 +96,22 @@ async function show(page: Page, start?: Start): Promise<void> {
 export function goToPart(): void {
   if (shown?.page === "home") document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+
+/** What a visitor does to move the page. */
+const MOVES = ["wheel", "touchstart", "keydown"];
+
+/**
+ * Goes to the part when the page has just been drawn, and once more when the letters have come: they change
+ * the height of everything above it. Nobody who has moved on is pulled back.
+ */
+export function openPart(): void {
+  goToPart();
+  const waiting = new AbortController();
+  const { signal } = waiting;
+  for (const move of MOVES)
+    addEventListener(move, () => waiting.abort(), { signal, passive: true });
+  void document.fonts.ready.then(() => {
+    if (!signal.aborted) goToPart();
+    waiting.abort();
+  });
+}

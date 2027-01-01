@@ -3,6 +3,7 @@ export * from "./accounts/account.ts";
 export * from "./accounts/trustline.ts";
 export * from "./errors/contract-error.ts";
 export * from "./errors/stellar-error.ts";
+export { type Claim, secondsBetween, type Verdict, verifyAll } from "./evidence/verify.ts";
 export { findPayment, type PaymentSearch } from "./first-days/find-payment.ts";
 export { type KnownOffer, offerMadeBy } from "./first-days/market.ts";
 export * from "./first-days/pay.ts";

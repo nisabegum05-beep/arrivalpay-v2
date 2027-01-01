@@ -1,0 +1,93 @@
+/* So that the address of this part shows its headline with some air above it. */
+#proofs {
+  scroll-margin-top: 40px;
+}
+.stellar-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 22px;
+}
+.check-mouse {
+  display: grid;
+  align-items: end;
+  width: 7.4rem;
+  height: 7rem;
+}
+.stellar-check p {
+  flex: 1 1 11rem;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.stellar-check p span {
+  display: block;
+  font-weight: 500;
+}
+.checked {
+  display: block;
+  padding-bottom: 11px;
+  color: var(--teal-deep);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.proofs li .checked {
+  margin-top: -7px;
+}
+.checked::before {
+  content: "✓ " / "";
+}
+.checked[data-state="false"] {
+  color: var(--red);
+}
+.checked[data-state="false"]::before {
+  content: "✕ " / "";
+}
+.checked[data-state="unknown"] {
+  color: var(--soft-ink);
+}
+.checked[data-state="unknown"]::before {
+  content: "? " / "";
+}
+
+/* The rows grow while the answers come. The button stays where it was pressed. */
+.band.proofs {
+  overflow-anchor: none;
+}
+
+/* Each answer drops into its row as it comes, and the mouse changes with a little jump. */
+@media (prefers-reduced-motion: no-preference) {
+  .checked {
+    animation: answer-drops 0.5s var(--bounce);
+  }
+  .check-mouse {
+    transform-origin: 50% 100%;
+    animation: mouse-pops 0.45s var(--bounce);
+  }
+}
+@keyframes answer-drops {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+@keyframes mouse-pops {
+  from {
+    scale: 0.7;
+  }
+}
+
+@media (max-width: 860px) {
+  .stellar-check {
+    gap: 14px 12px;
+  }
+  .check-mouse {
+    width: 5.2rem;
+    height: 5rem;
+  }
+  .stellar-check p {
+    flex-basis: 8rem;
+    font-size: 1rem;
+  }
+}

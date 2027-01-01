@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { goToPart, shownPage, subscribe } from "./navigation.ts";
+import { openPart, shownPage, subscribe } from "./navigation.ts";
 import { SidePages } from "./SidePages.tsx";
 import { TopBar } from "./TopBar.tsx";
 
@@ -8,7 +8,7 @@ export function App() {
   const main = useRef<HTMLElement>(null);
   const lastAddress = useRef(address);
   // The first page was not drawn yet when its address was read.
-  useLayoutEffect(goToPart, []);
+  useLayoutEffect(openPart, []);
   // A screen reader starts to read at the new page, not at the button that was pressed before.
   useEffect(() => {
     if (lastAddress.current !== address) main.current?.focus({ preventScroll: true });

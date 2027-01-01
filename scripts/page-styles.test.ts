@@ -36,3 +36,11 @@ it("brings the style of everything that the first page shows", () => {
   expect(classes.size).toBeGreaterThan(10);
   expect(withoutStyle).toEqual([]);
 });
+
+it("brings no Stellar code with the first page, so that it opens fast", () => {
+  const files = [SHELL, FIRST_PAGE].flatMap((file) => [...comesWith(join(WEBSITE, file))]);
+  const withStellar = files.filter((file) =>
+    /^(?:import|export)(?! type)[^;]* from "@(?:arrivalpay|stellar)\/(?!core")/m.test(read(file)),
+  );
+  expect(withStellar).toEqual([]);
+});
