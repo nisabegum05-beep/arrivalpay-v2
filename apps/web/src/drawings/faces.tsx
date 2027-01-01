@@ -100,6 +100,27 @@ export function WorriedFace() {
   );
 }
 
+/** The money is gone: eyes shut, and a tear. */
+export function CryingFace() {
+  return (
+    <>
+      <Line d="M-88 -26C-76 4 -40 6 -25 -20" width={11} />
+      <Line d="M32 -22C46 4 82 2 94 -28" width={11} />
+      <g className="brows">
+        <Line d="M-98 -58C-82 -74 -62 -82 -40 -84" />
+        <Line d="M44 -86C66 -84 88 -76 104 -60" />
+      </g>
+      <Nose x={4} y={28} />
+      <Shape
+        d="M-60 10C-46 28 -42 42 -50 52C-57 60 -69 59 -75 50C-81 40 -73 26 -60 10Z"
+        width={6}
+        color="var(--teal-light)"
+      />
+      <Line d="M-34 84C-22 60 30 58 46 80" />
+    </>
+  );
+}
+
 /** Running: eyes on the goal. */
 export function FastFace() {
   return (

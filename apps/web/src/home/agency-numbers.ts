@@ -65,3 +65,12 @@ export function wholeNumber(text: string, largest: number): number {
   if (!Number.isFinite(number)) return 0;
   return Math.min(Math.max(Math.round(number), 0), largest);
 }
+
+const GLAD_FACES = ["happy", "smug", "calm"] as const;
+const SAD_FACES = ["worried", "crying"] as const;
+
+/** The first face shows the result. Every touch brings the next one that fits it. */
+export function jarFace(left: number, touches: number) {
+  const faces = left < 0 ? SAD_FACES : GLAD_FACES;
+  return faces[touches % faces.length]!;
+}

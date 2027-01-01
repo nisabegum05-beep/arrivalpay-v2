@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import { words } from "../testing/demo-state.ts";
-import { agencyNumbers, FIRST_NUMBERS } from "./agency-numbers.ts";
+import { agencyNumbers, FIRST_NUMBERS, jarFace } from "./agency-numbers.ts";
 import { AgencyNumbers, Sums } from "./AgencyNumbers.tsx";
 
 const html = renderToStaticMarkup(<AgencyNumbers />);
@@ -69,6 +69,17 @@ describe("the numbers of an agency", () => {
     expect(keeps).toBe(faceOf(renderToStaticMarkup(<MoneyJar mood="happy" level={1} />)));
     expect(loses).toBe(faceOf(renderToStaticMarkup(<MoneyJar mood="worried" level={1} />)));
     expect(keeps).not.toBe(loses);
+  });
+
+  it("shows another face of the jar at every touch, and only faces that fit the result", () => {
+    const faces = (left: number) => [0, 1, 2, 3].map((touches) => jarFace(left, touches));
+    expect(faces(1_220)).toEqual(["happy", "smug", "calm", "happy"]);
+    expect(faces(0)).toEqual(faces(1_220));
+    expect(faces(-4_280)).toEqual(["worried", "crying", "worried", "crying"]);
+  });
+
+  it("lets the jar be touched with the keyboard, too", () => {
+    expect(html).toMatch(/<button[^>]*aria-label="Touch the jar"/);
   });
 
   it("speaks of one student as one", () => {

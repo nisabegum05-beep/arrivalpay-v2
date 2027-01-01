@@ -9,6 +9,11 @@
   gap: 14px 26px;
   margin-top: 22px;
 }
+/* The yellow of stellar.org, because Stellar gives the answer. */
+.stellar-check .button.second {
+  background: #fdda24;
+  color: var(--ink);
+}
 .check-mouse {
   display: grid;
   align-items: end;

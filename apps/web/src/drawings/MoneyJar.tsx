@@ -1,12 +1,18 @@
 import { type CSSProperties, memo, useId } from "react";
 import { Doodle } from "./Doodle.tsx";
-import { JoyFace, ProudFace, WorriedFace } from "./faces.tsx";
+import { CryingFace, JoyFace, ProudFace, SmugFace, WorriedFace } from "./faces.tsx";
 import { Dot, Fill, Line, Shape } from "./ink.tsx";
 import "./people.css";
 
 const GLASS =
   "M146 152C112 172 92 204 92 250C88 330 90 410 102 474C160 494 370 494 426 474C438 410 440 330 436 250C436 204 416 172 382 152Z";
-const FACES = { calm: <ProudFace />, worried: <WorriedFace />, happy: <JoyFace /> };
+const FACES = {
+  calm: <ProudFace />,
+  worried: <WorriedFace />,
+  happy: <JoyFace />,
+  smug: <SmugFace />,
+  crying: <CryingFace />,
+};
 
 type Props = {
   mood: keyof typeof FACES;

@@ -56,8 +56,18 @@
   gap: 24px;
   margin-top: 20px;
 }
-.agency-result .money-jar {
+/* A toy as well: every touch brings another face. */
+.jar-to-touch {
   flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: manipulation;
+}
+.jar-to-touch > span {
+  display: block;
+}
+.agency-result .money-jar {
   width: 10.5rem;
 }
 .agency-sums output {
@@ -78,6 +88,22 @@
 }
 .agency-sums p {
   margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jar-to-touch .giggles {
+    transform-origin: 50% 100%;
+    animation: jar-giggles 0.5s var(--enter);
+  }
+}
+@keyframes jar-giggles {
+  25% {
+    rotate: -7deg;
+    scale: 1.05 0.93;
+  }
+  60% {
+    rotate: 4deg;
+  }
 }
 
 @media (max-width: 860px) {

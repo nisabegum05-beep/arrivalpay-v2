@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MoneyJar } from "../drawings/MoneyJar.tsx";
 import {
   type AgencyInput,
   agencyNumbers,
@@ -7,6 +6,7 @@ import {
   LIMITS,
   wholeNumber,
 } from "./agency-numbers.ts";
+import { JarToTouch } from "./JarToTouch.tsx";
 import { Underlined } from "./Underlined.tsx";
 import "./agency-numbers.css";
 
@@ -102,7 +102,7 @@ export function Sums({ numbers, breakEven, left, ...sums }: SumsProps) {
         ))}
       </dl>
       <div className="agency-result">
-        <MoneyJar mood={left < 0 ? "worried" : "happy"} level={stillReady} />
+        <JarToTouch left={left} level={stillReady} />
         <output className={left < 0 ? "agency-loses" : undefined}>
           The agency {left < 0 ? "loses" : "keeps"} <strong>{euros(left)}</strong>
         </output>
