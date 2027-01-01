@@ -1,0 +1,172 @@
+.two-families > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+  margin: 48px 0 30px;
+}
+.two-families > p {
+  max-width: 44rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.two-families li {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px;
+}
+.two-families .our-demo {
+  background: var(--ice);
+}
+.two-families h3 {
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+}
+.two-families li > p {
+  font-size: 1.12rem;
+}
+.two-families li > p:last-child {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.92rem;
+}
+
+/* They stand on one line: the family, and beside it what it has. */
+.family-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+  align-items: end;
+  justify-items: center;
+  margin: 22px 0 20px;
+  border-bottom: var(--line);
+}
+.family-scene .mouse-family {
+  grid-row: 1 / span 2;
+  width: 100%;
+}
+.calendar {
+  display: grid;
+  align-self: center;
+  width: 78%;
+}
+.calendar > span {
+  display: none;
+  grid-area: 1 / 1;
+  z-index: calc(20 - var(--index));
+  padding: 4px 10px 8px;
+  border: var(--line);
+  border-top: 14px solid var(--red);
+  border-radius: 11px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+.calendar > span:last-child {
+  display: grid;
+}
+.calendar b {
+  font-size: 1.6rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.family-scene > .plane {
+  align-self: center;
+  width: 62%;
+}
+.family-wallet {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.family-wallet .purse {
+  width: 100%;
+}
+.family-wallet em,
+.family-wallet strong {
+  font-size: clamp(1.3rem, 2.3vw, 2.2rem);
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+/* In outline, like every number in this product that has not arrived yet. */
+.family-wallet em {
+  color: var(--paper);
+  -webkit-text-stroke: 3px var(--red);
+  paint-order: stroke;
+}
+.family-wallet strong {
+  color: var(--teal-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calendar > span {
+    display: grid;
+    transform-origin: 50% 0;
+  }
+  .family-scene[data-seen="true"] .calendar > span:not(:last-child) {
+    animation: month-leaves 0.5s calc(0.5s + var(--index) * 0.24s) ease-in both;
+  }
+  .family-scene[data-seen="false"] > .plane {
+    visibility: hidden;
+  }
+  .family-scene[data-seen="true"] > .plane {
+    animation: refund-lands 1s var(--enter) both;
+  }
+  .family-scene .digit > span {
+    transition-delay: 0.6s;
+  }
+  /* Three jumps for joy, and then they stand still. */
+  .our-demo [data-seen="true"] .member {
+    animation: family-jumps 0.24s calc(0.7s + var(--turn) * 0.09s) ease-out 6 alternate;
+  }
+}
+@keyframes month-leaves {
+  to {
+    opacity: 0;
+    translate: -26px 34px;
+    rotate: -24deg;
+  }
+}
+@keyframes refund-lands {
+  from {
+    opacity: 0;
+    translate: -260% -90%;
+    rotate: -30deg;
+  }
+}
+@keyframes family-jumps {
+  to {
+    transform: translateY(-38px);
+  }
+}
+
+@media (max-width: 860px) {
+  .two-families > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin: 30px 0 24px;
+  }
+  .two-families li {
+    padding: 18px;
+  }
+  .family-scene {
+    margin: 16px 0;
+  }
+  .calendar {
+    width: 92%;
+  }
+  .calendar > span {
+    padding: 3px 7px 5px;
+    border-top-width: 10px;
+    border-radius: 9px;
+    font-size: 0.66rem;
+  }
+  .calendar b {
+    font-size: 1.15rem;
+  }
+  .family-wallet {
+    font-size: 0.78rem;
+  }
+}

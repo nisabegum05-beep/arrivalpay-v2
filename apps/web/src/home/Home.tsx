@@ -7,6 +7,7 @@ import { Hero } from "./Hero.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
 import { Problem } from "./Problem.tsx";
 import { Proofs } from "./Proofs.tsx";
+import { TwoFamilies } from "./TwoFamilies.tsx";
 import { WhatIf } from "./WhatIf.tsx";
 import { WhoGains } from "./WhoGains.tsx";
 import "./sections.css";
@@ -20,6 +21,7 @@ export default function Home() {
       <Problem />
       <Cases />
       <HowItWorks />
+      <TwoFamilies />
       <WhatIf />
       <WhoGains />
       <AgencyNumbers />

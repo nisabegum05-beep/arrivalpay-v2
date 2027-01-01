@@ -141,6 +141,7 @@ describe("the first page", () => {
       "before",
       "other countries",
       "promise",
+      "one refusal",
       "if…",
       "gets",
       "earn",

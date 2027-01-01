@@ -1,0 +1,16 @@
+.mouse-family {
+  --hair-dark: #4a2418;
+  --hair-red: #b8482a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mouse-family .eyes {
+    transform-origin: 3px -16px;
+    animation: blink 3.9s infinite;
+    animation-delay: calc(var(--turn) * -1.1s);
+  }
+  .mouse-family .head {
+    transform-origin: 0 110px;
+    animation: nod 1.9s steps(5) infinite alternate;
+    animation-delay: calc(var(--turn) * -0.5s);
+  }
+}
